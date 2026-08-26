@@ -156,6 +156,17 @@ def test_title_is_the_first_h1_and_falls_back_when_there_is_none():
     assert title_of("no heading here\n", "fallback") == "fallback"
 
 
+def test_title_strips_markup_a_browser_tab_cannot_render():
+    """The corpus READMEs name themselves in code span, e.g. `benchmarks-cross`.
+
+    Left in, the backticks showed literally in the tab of the published page.
+    """
+    assert title_of("# `benchmarks-cross` - questions\n", "x") == (
+        "benchmarks-cross - questions"
+    )
+    assert title_of("# **Bold** and *italic*\n", "x") == "Bold and italic"
+
+
 def test_page_is_self_contained_and_escapes_its_title():
     out = page("Tom's study", "<p>body</p>")
     assert out.startswith("<!doctype html>")

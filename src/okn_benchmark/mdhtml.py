@@ -244,9 +244,15 @@ def page(title: str, body: str) -> str:
     )
 
 
+#: Inline markers to strip from a heading before it becomes a ``<title>``.
+#: A browser tab has no formatting to apply them to, so ``\`benchmarks-cross\```
+#: renders as literal backticks rather than as code.
+_TITLE_MARKUP = re.compile(r"[`*_]")
+
+
 def title_of(md: str, fallback: str) -> str:
-    """A document's first H1, which is what its `<title>` should be."""
+    """A document's first H1, stripped of markup, for its ``<title>``."""
     for line in md.splitlines():
         if line.startswith("# "):
-            return line[2:].strip()
+            return _TITLE_MARKUP.sub("", line[2:]).strip()
     return fallback
