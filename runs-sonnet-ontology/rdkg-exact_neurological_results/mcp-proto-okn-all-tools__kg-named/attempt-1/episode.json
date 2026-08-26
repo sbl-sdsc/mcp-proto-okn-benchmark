@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 248.77,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted. Given the exact phenotype term \"neurological involvement\" (matched to HP_0000707, \"Abnormality of the nervous system\", used without expanding to descendant/related terms), I found that none of the 183 rare diseases directly annotated with this phenotype in `rdkg` have a recorded causal variant (`causes_condition`/`has_gene`). Since the causal-gene criterion requires this variant-level evidence (not mere association/contribution), there are zero qualifying genes to cross-reference against the expression data in `gene-expression-atlas-okn`. I submitted the header-only CSV to reflect this empty-but-valid result.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

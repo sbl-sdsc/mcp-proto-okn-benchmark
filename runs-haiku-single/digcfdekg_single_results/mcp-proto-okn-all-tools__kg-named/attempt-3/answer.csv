@@ -1,0 +1,11 @@
+gene_symbol,gene_iri,weight
+INS,http://www.ncbi.nlm.nih.gov/gene/3630,10.3
+LEP,http://www.ncbi.nlm.nih.gov/gene/3952,9.77
+GCK,http://www.ncbi.nlm.nih.gov/gene/2645,9.73
+GCKR,http://www.ncbi.nlm.nih.gov/gene/2646,8.97
+WFS1,http://www.ncbi.nlm.nih.gov/gene/7466,8.62
+HNF1A,http://www.ncbi.nlm.nih.gov/gene/6927,8.6
+GIPR,http://www.ncbi.nlm.nih.gov/gene/2696,8.34
+IRS1,http://www.ncbi.nlm.nih.gov/gene/3667,8.29
+SLC2A2,http://www.ncbi.nlm.nih.gov/gene/6514,8.18
+KCNJ11,http://www.ncbi.nlm.nih.gov/gene/3767,8.13

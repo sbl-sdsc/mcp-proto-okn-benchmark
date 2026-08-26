@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 653.8,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted. The table lists the top 15 causal genes (variant→disease via `causes_condition`, gene via `has_gene`) whose diseases carry HPO features under *Abnormality of the nervous system* (HP:0000707, ontology-expanded), intersected with human Gene Expression Atlas contrasts at |log2FC| ≥ 2 and adjusted p < 1e-10, ranked by contrast count with alphabetical tie-breaks.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

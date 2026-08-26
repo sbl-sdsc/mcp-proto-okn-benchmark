@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_single",
+  "wall_s": 260.91,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the top 10 human genes associated with type 2 diabetes mellitus (MONDO_0005148) by descending weight, with gene symbol, gene IRI, and weight columns.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

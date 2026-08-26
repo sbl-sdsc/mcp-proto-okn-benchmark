@@ -527,7 +527,7 @@ def queries_grid_svg(root: Path) -> str | None:
     """The grid, shaded by how many queries each attempt ran.
 
     Nothing writes this into a runs root any more: the figures live in
-    ``results/``, built across all three models by ``build_comparison.py``, and a
+    ``results-*/``, built across all three models by ``build_comparison.py``, and a
     root holds data and tables only. Kept because it renders one root on its own,
     which is what a fourth model would need on the day it is added.
 
@@ -666,6 +666,7 @@ def _grid(
     desc: str,
     title: str,
     totals: tuple[str, list[str]] | None = None,
+    order: Callable[[str], Any] | None = None,
 ) -> str | None:
     """The shared grid: one square per attempt, questions across, rows down.
 
@@ -678,6 +679,10 @@ def _grid(
     a single model's arms, "by model" where three models are stacked — because a
     figure lifted out of its README arrives with no caption to say.
 
+    ``order`` is an optional sort key for the columns, defaulting to
+    alphabetical. It exists so a paired corpus can place each question beside its
+    own control rather than in two distant alphabetical clumps.
+
     ``totals`` is ``(heading, one string per row)``, drawn as a right-hand column.
     The squares say where an arm spent its time, money or accuracy but not how
     much, so without it the rows cannot be ranked without leaving the figure. The
@@ -686,12 +691,20 @@ def _grid(
     """
     if not rows:
         return None
-    ids = sorted({q for _, per in rows for q in per})
+    # Columns are alphabetical unless the caller supplies a key. A corpus whose
+    # records come in pairs wants the pair adjacent AND in a fixed order — the
+    # question, then the control that answers the same prompt with one sentence
+    # added. Alphabetically the control sorts first (`-exact` before `-expand`),
+    # which is the wrong way round, so those callers pass an explicit key.
+    ids = sorted({q for _, per in rows for q in per}, key=order or (lambda q: q))
     if not ids:
         return None
     labels = _axis_labels(ids)
 
-    model_w = 6.9 * max(len(m) for (m, _), _ in rows)
+    # A band label may carry a second line (e.g. the reasoning effort under the
+    # model name), so the gutter is measured against the widest LINE, not the
+    # widest label — otherwise the sub-line overhangs into the plot.
+    model_w = 6.9 * max(len(line) for (m, _), _ in rows for line in m.split("\n"))
     cond_w = 6.4 * max(len(c) for (_, c), _ in rows)
     banded = any(m for (m, _), _ in rows)
     pad_l = 22 + (model_w + 16 if banded else 0) + cond_w + 12
@@ -742,6 +755,13 @@ def _grid(
         )
 
     seen: list[str] = []
+    #: How many rows each band spans, so a band label can be centred on the whole
+    #: band. The old placement was tuned for three-condition bands and sat below
+    #: the row when a corpus has one condition per model.
+    span: dict[str, int] = {}
+    for (m, _), _ in rows:
+        span[m] = span.get(m, 0) + 1
+
     for ri, ((model, cond), per) in enumerate(rows):
         if model not in seen:
             seen.append(model)
@@ -753,11 +773,25 @@ def _grid(
                 f'stroke="{GRID}" stroke-width="1"/>'
             )
         if banded and (ri == 0 or rows[ri - 1][0][0] != model):
+            # vertical middle of the band: from the first row's squares to the
+            # last row's, so one-row and three-row bands both centre correctly
+            mid = y + ((span[model] - 1) * row_h + side) / 2
+            name, _, sub = model.partition("\n")
+            # a two-line label straddles the middle; a one-line label sits on it
+            b1 = mid - 2.0 if sub else mid + 4.4
             out.append(
-                f'<text x="{22 + model_w:.1f}" y="{y + row_h + side * 0.4:.1f}" '
+                f'<text x="{22 + model_w:.1f}" y="{b1:.1f}" '
                 f'text-anchor="end" font-size="12.5" font-weight="600" fill="{INK}">'
-                f"{escape(model)}</text>"
+                f"{escape(name)}</text>"
             )
+            if sub:
+                # the run-time setting belongs with the model it qualifies, not in
+                # the condition label, so every figure bands identically
+                out.append(
+                    f'<text x="{22 + model_w:.1f}" y="{mid + 12.0:.1f}" '
+                    f'text-anchor="end" font-size="10.5" fill="{SECONDARY}">'
+                    f"{escape(sub)}</text>"
+                )
         out.append(
             f'<text x="{pad_l - 12:.1f}" y="{y + side * 0.75:.1f}" text-anchor="end" '
             f'font-size="11" fill="{SECONDARY}">{escape(cond)}</text>'
@@ -1169,3 +1203,273 @@ def cost_grid_svg(root: Path) -> str | None:
             "shaded blue below the median cost and red above it."
         ),
     )
+
+
+def budget_curve_svg(
+    series: list[tuple[str, list[float]]],
+    *,
+    title: str,
+    desc: str,
+    x_label: str,
+    x_fmt: Callable[[float], str],
+    y_label: str = "answers correct",
+) -> str | None:
+    """Correct answers against the budget they needed, as a step curve.
+
+    The grid figures in this module put one square per attempt, which cannot
+    show a sweep: a budget is a continuous axis, not a condition. This draws the
+    other view — for each series, how many answers were both correct and within
+    a budget of x, as x sweeps.
+
+    Each series is ``(label, sorted resource use of its correct episodes)``. The
+    curve is therefore exact everywhere rather than sampled at chosen caps: one
+    step up per correct episode, plateauing at that series' uncapped total. That
+    matters because a table of four caps can hide a crossing between two of
+    them, and a crossing is the whole reason to draw this.
+
+    The x axis is logarithmic. Budgets that matter span orders of magnitude —
+    the interesting question is "twice as much" rather than "a dollar more" —
+    and a linear axis buries the tight-budget region where the ordering moves.
+    """
+    series = [(label, values) for label, values in series if values]
+    if not series:
+        return None
+
+    lo = min(v for _, vs in series for v in vs)
+    hi = max(v for _, vs in series for v in vs)
+    lo, hi = lo * 0.8, hi * 1.25
+    y_hi = max(len(vs) for _, vs in series)
+
+    pad_t = 74.0
+    plot_w = _W - _PAD_L - _PAD_R - 54  # room for the plateau labels
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_W} '
+        f'{pad_t + _PLOT_H + 58:.0f}" font-family={quoteattr(_SANS)} '
+        f'role="img" aria-label={quoteattr(title)}>',
+        f"<desc>{escape(desc)}</desc>",
+        f'<rect width="100%" height="100%" fill="{SURFACE}"/>',
+        f'<text x="22" y="26" font-size="15" font-weight="600" fill="{INK}">'
+        f"{escape(title)}</text>",
+    ]
+
+    def sx(v: float) -> float:
+        t = (math.log10(v) - math.log10(lo)) / (math.log10(hi) - math.log10(lo))
+        return _PAD_L + t * plot_w
+
+    def sy(n: float) -> float:
+        return pad_t + _PLOT_H - (n / y_hi) * _PLOT_H
+
+    # legend, above the plot so it never lands on a line
+    x = float(_PAD_L)
+    for i, (label, _vs) in enumerate(series):
+        out.append(
+            f'<rect x="{x:.1f}" y="44" width="11" height="11" rx="2.5" '
+            f'fill="{PALETTE[i]}"/>'
+        )
+        out.append(
+            f'<text x="{x + 17:.1f}" y="54" font-size="12" fill="{INK}">'
+            f"{escape(label)}</text>"
+        )
+        x += 17 + 6.6 * len(label) + 26
+
+    # y gridlines
+    # The top of the scale is always labelled. Without it a plateau sits between
+    # gridlines and its value has to be inferred, which is the one number a
+    # reader of this figure most wants.
+    step = max(1, round(y_hi / 6))
+    marks = list(range(0, y_hi + 1, step))
+    if marks[-1] != y_hi:
+        marks.append(y_hi)
+    for n in marks:
+        y = sy(n)
+        out.append(
+            f'<line x1="{_PAD_L}" x2="{_PAD_L + plot_w:.1f}" y1="{y:.1f}" '
+            f'y2="{y:.1f}" stroke="{GRID}" stroke-width="1"/>'
+        )
+        out.append(
+            f'<text x="{_PAD_L - 8:.1f}" y="{y + 4:.1f}" text-anchor="end" '
+            f'font-size="10.5" fill="{SECONDARY}" '
+            f"font-family={quoteattr(_MONO)}>{n}</text>"
+        )
+
+    # x ticks, log
+    majors, minors = _ticks(lo, hi)
+    for v in minors:
+        out.append(
+            f'<line x1="{sx(v):.1f}" x2="{sx(v):.1f}" y1="{pad_t:.1f}" '
+            f'y2="{pad_t + _PLOT_H:.1f}" stroke="{GRID}" stroke-width="0.6"/>'
+        )
+    for v in majors:
+        out.append(
+            f'<line x1="{sx(v):.1f}" x2="{sx(v):.1f}" y1="{pad_t:.1f}" '
+            f'y2="{pad_t + _PLOT_H:.1f}" stroke="{AXIS}" stroke-width="1"/>'
+        )
+        out.append(
+            f'<text x="{sx(v):.1f}" y="{pad_t + _PLOT_H + 17:.1f}" '
+            f'text-anchor="middle" font-size="10.5" fill="{SECONDARY}" '
+            f"font-family={quoteattr(_MONO)}>{escape(x_fmt(v))}</text>"
+        )
+
+    # the curves
+    for i, (label, vs) in enumerate(series):
+        pts = [f"{sx(lo):.1f},{sy(0):.1f}"]
+        for k, v in enumerate(vs, start=1):
+            pts.append(f"{sx(v):.1f},{sy(k - 1):.1f}")
+            pts.append(f"{sx(v):.1f},{sy(k):.1f}")
+        pts.append(f"{sx(hi):.1f},{sy(len(vs)):.1f}")
+        out.append(
+            f'<polyline points="{" ".join(pts)}" fill="none" '
+            f'stroke="{PALETTE[i]}" stroke-width="2" stroke-linejoin="round">'
+            f"<title>{escape(label)}: {len(vs)} correct, "
+            f"cheapest {x_fmt(vs[0])}, dearest {x_fmt(vs[-1])}</title></polyline>"
+        )
+        out.append(
+            f'<text x="{_PAD_L + plot_w + 7:.1f}" y="{sy(len(vs)) + 4:.1f}" '
+            f'font-size="11" font-weight="600" fill="{PALETTE[i]}" '
+            f"font-family={quoteattr(_MONO)}>{len(vs)}</text>"
+        )
+
+    out.append(
+        f'<text x="{_PAD_L + plot_w / 2:.1f}" y="{pad_t + _PLOT_H + 40:.1f}" '
+        f'text-anchor="middle" font-size="11" fill="{SECONDARY}">'
+        f"{escape(x_label)}</text>"
+    )
+    out.append(
+        f'<text x="14" y="{pad_t + _PLOT_H / 2:.1f}" text-anchor="middle" '
+        f'font-size="11" fill="{SECONDARY}" '
+        f'transform="rotate(-90 14 {pad_t + _PLOT_H / 2:.1f})">'
+        f"{escape(y_label)}</text>"
+    )
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def budget_panels_svg(
+    panels: list[tuple[str, list[tuple[str, list[float]]]]],
+    *,
+    title: str,
+    desc: str,
+    x_label: str,
+    x_fmt: Callable[[float], str],
+    y_label: str = "answers correct",
+) -> str | None:
+    """Affordability curves as small multiples: one panel per group.
+
+    :func:`budget_curve_svg` puts every series on one pair of axes, which works
+    while there are three. Nine — three models times three conditions — is a
+    thicket, and the question that matters is not "which of nine" but "does the
+    same thing happen inside each model". Splitting by model asks exactly that.
+
+    Every panel shares one x range and one y range. That is the whole discipline
+    of a small multiple: the panels are only comparable because nothing about the
+    axes changes between them, so a difference in shape is a difference in the
+    data. A per-panel scale would make each panel readable and the comparison
+    meaningless.
+    """
+    panels = [(g, [(lab, v) for lab, v in ss if v]) for g, ss in panels]
+    panels = [(g, ss) for g, ss in panels if ss]
+    if not panels:
+        return None
+
+    lo = min(v for _, ss in panels for _, vs in ss for v in vs)
+    hi = max(v for _, ss in panels for _, vs in ss for v in vs)
+    lo, hi = lo * 0.8, hi * 1.25
+    y_hi = max(len(vs) for _, ss in panels for _, vs in ss)
+
+    n = len(panels)
+    gap = 34.0
+    pad_t = 78.0
+    panel_h = 216.0
+    panel_w = (_W - _PAD_L - _PAD_R - gap * (n - 1)) / n
+
+    names = [lab for lab, _ in panels[0][1]]
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_W} '
+        f'{pad_t + panel_h + 66:.0f}" font-family={quoteattr(_SANS)} '
+        f'role="img" aria-label={quoteattr(title)}>',
+        f"<desc>{escape(desc)}</desc>",
+        f'<rect width="100%" height="100%" fill="{SURFACE}"/>',
+        f'<text x="22" y="26" font-size="15" font-weight="600" fill="{INK}">'
+        f"{escape(title)}</text>",
+    ]
+
+    x = float(_PAD_L)
+    for i, label in enumerate(names):
+        out.append(
+            f'<rect x="{x:.1f}" y="46" width="11" height="11" rx="2.5" '
+            f'fill="{PALETTE[i]}"/>'
+        )
+        out.append(
+            f'<text x="{x + 17:.1f}" y="56" font-size="12" fill="{INK}">'
+            f"{escape(label)}</text>"
+        )
+        x += 17 + 6.6 * len(label) + 26
+
+    majors, _ = _ticks(lo, hi)
+    for pi, (group, series) in enumerate(panels):
+        x0 = _PAD_L + pi * (panel_w + gap)
+
+        def sx(v: float, x0: float = x0) -> float:
+            t = (math.log10(v) - math.log10(lo)) / (math.log10(hi) - math.log10(lo))
+            return x0 + t * panel_w
+
+        def sy(k: float) -> float:
+            return pad_t + panel_h - (k / y_hi) * panel_h
+
+        out.append(
+            f'<text x="{x0 + panel_w / 2:.1f}" y="{pad_t - 10:.1f}" '
+            f'text-anchor="middle" font-size="12.5" font-weight="600" '
+            f'fill="{INK}">{escape(group)}</text>'
+        )
+        step = max(1, round(y_hi / 5))
+        marks = list(range(0, y_hi + 1, step))
+        if marks[-1] != y_hi:
+            marks.append(y_hi)
+        for k in marks:
+            y = sy(k)
+            out.append(
+                f'<line x1="{x0:.1f}" x2="{x0 + panel_w:.1f}" y1="{y:.1f}" '
+                f'y2="{y:.1f}" stroke="{GRID}" stroke-width="1"/>'
+            )
+            if pi == 0:
+                out.append(
+                    f'<text x="{x0 - 8:.1f}" y="{y + 4:.1f}" text-anchor="end" '
+                    f'font-size="10.5" fill="{SECONDARY}" '
+                    f"font-family={quoteattr(_MONO)}>{k}</text>"
+                )
+        for v in majors:
+            out.append(
+                f'<line x1="{sx(v):.1f}" x2="{sx(v):.1f}" y1="{pad_t:.1f}" '
+                f'y2="{pad_t + panel_h:.1f}" stroke="{AXIS}" stroke-width="0.9"/>'
+            )
+            out.append(
+                f'<text x="{sx(v):.1f}" y="{pad_t + panel_h + 16:.1f}" '
+                f'text-anchor="middle" font-size="10" fill="{SECONDARY}" '
+                f"font-family={quoteattr(_MONO)}>{escape(x_fmt(v))}</text>"
+            )
+        for i, (label, vs) in enumerate(series):
+            pts = [f"{sx(lo):.1f},{sy(0):.1f}"]
+            for k, v in enumerate(vs, start=1):
+                pts.append(f"{sx(v):.1f},{sy(k - 1):.1f}")
+                pts.append(f"{sx(v):.1f},{sy(k):.1f}")
+            pts.append(f"{sx(hi):.1f},{sy(len(vs)):.1f}")
+            out.append(
+                f'<polyline points="{" ".join(pts)}" fill="none" '
+                f'stroke="{PALETTE[i]}" stroke-width="1.9" stroke-linejoin="round">'
+                f"<title>{escape(group)} · {escape(label)}: {len(vs)} correct, "
+                f"cheapest {x_fmt(vs[0])}</title></polyline>"
+            )
+
+    out.append(
+        f'<text x="{_W / 2:.1f}" y="{pad_t + panel_h + 42:.1f}" '
+        f'text-anchor="middle" font-size="11" fill="{SECONDARY}">'
+        f"{escape(x_label)}</text>"
+    )
+    out.append(
+        f'<text x="14" y="{pad_t + panel_h / 2:.1f}" text-anchor="middle" '
+        f'font-size="11" fill="{SECONDARY}" '
+        f'transform="rotate(-90 14 {pad_t + panel_h / 2:.1f})">'
+        f"{escape(y_label)}</text>"
+    )
+    out.append("</svg>")
+    return "\n".join(out)

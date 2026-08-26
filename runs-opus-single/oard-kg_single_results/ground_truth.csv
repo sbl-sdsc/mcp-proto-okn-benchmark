@@ -1,0 +1,11 @@
+phenotype,phenotypeName,logOddsRatio,totalSampleSize
+http://purl.obolibrary.org/obo/HP_0012771,Increased arm span,7.35364,11
+http://purl.obolibrary.org/obo/HP_0001166,Arachnodactyly,6.54267,38
+http://purl.obolibrary.org/obo/HP_0001657,Prolonged QT interval,6.26843,423
+http://purl.obolibrary.org/obo/HP_0001519,Disproportionate tall stature,6.16881,30
+http://purl.obolibrary.org/obo/HP_0100775,Dural ectasia,5.98697,17
+http://purl.obolibrary.org/obo/HP_0001238,Slender finger,5.85969,15
+http://purl.obolibrary.org/obo/HP_0001083,Ectopia lentis,5.72587,44
+http://purl.obolibrary.org/obo/HP_0000678,Dental crowding,5.55086,18
+http://purl.obolibrary.org/obo/HP_0000098,Tall stature,5.11402,44
+http://purl.obolibrary.org/obo/HP_0001644,Dilated cardiomyopathy,5.02672,421

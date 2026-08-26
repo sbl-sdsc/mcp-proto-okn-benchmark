@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_single",
+  "wall_s": 37.7,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — 10 rows of mitochondrially-inherited rare diseases with sensorineural hearing impairment (HP:0000407), ranked by distinct phenotype count.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

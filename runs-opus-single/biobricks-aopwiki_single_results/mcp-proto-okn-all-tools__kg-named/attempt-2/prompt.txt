@@ -1,0 +1,6 @@
+List all adverse outcome pathways that record 2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD) as a stressor and that also record at least one adverse outcome, with one row per pathway-and-outcome pair. Return pathway title, adverse outcome title, and pathway IRI, ordered alphabetically by pathway title, then by adverse outcome title, then by pathway IRI to break ties.
+
+Use this knowledge graph: biobricks-aopwiki.
+
+Save the results as a csv file, no prose!
+Call the submit_csv tool with the complete result table. Use a header row of column names. If nothing satisfies the question, submit the header row on its own — an empty result is an answer, and is not the same as not answering. Write IRIs in full — the complete IRI, not a prefixed or abbreviated form.

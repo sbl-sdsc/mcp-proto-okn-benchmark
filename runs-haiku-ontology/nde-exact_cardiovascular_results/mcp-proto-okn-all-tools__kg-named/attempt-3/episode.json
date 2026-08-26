@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 474.7,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done. I've submitted the results showing 13 cardiovascular conditions that have both:\n- Catalogued research datasets in NDE\n- Electronic-health-record-derived associations to phenotypic features in OARD-KG\n\nResults are sorted by dataset count (highest first), with ties broken by IRI as requested.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 783.85,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: header row only (empty result).\n\n**Why the result is empty**, in brief:\n\n- **Phenotype anchor (rdkg):** \"neurological involvement\" resolves to the HPO term `http://purl.obolibrary.org/obo/HP_0000707` (\"Abnormality of the nervous system\"). No node labeled \"neurological involvement\" exists in rdkg or Ubergraph, and per your instruction I used the term exactly — no descendant/subtype expansion (that term has 6,030 descendants in Ubergraph, and auto-expansion is the server default, so I disabled it).\n- **Diseases carrying that exact annotation:** 183 (e.g., abetalipoproteinemia, aceruloplasminemia, GM1 gangliosidosis type 1, Niemann-Pick type B).\n- **Causal genes only:** `SequenceVariant --causes_condition--> Disease` plus `SequenceVariant --has_gene--> Gene`, deliberately excluding `gene_associated_with_condition`/`related_to` (association) and `contributes_to` (risk factor). In rdkg only 211 diseases and 94 genes have any such variant-level causal record.\n- **Intersection:** zero. None of the 183 diseases annotated directly with HP_0000707 has a variant on record causing it (verified three ways, including `FILTER EXISTS`; the same pattern returns 25 diseases for HP_0001250 \"Seizure\", so the join itself works).\n\nBecause the rdkg side yields no genes, the gene-expression-atlas-okn filters (|log2FC| ≥ 2, adjusted p < 1e-10 on `GeneExpressionMixin` via `log2fc`/`adj_p_value`) had nothing to match against.\n\nNote: had the phenotype term been expanded to its descendants, many causal genes would qualify (diseases such as Rett syndrome, Angelman syndrome, and developmental and epileptic encephalopathy carry only fine-grained nervous-system features, never the top-level term) — but that expansion is what you explicitly ruled out.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

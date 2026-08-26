@@ -1,0 +1,38 @@
+# CONTROL A -- no expansion: ask for the category term itself.
+#
+# Identical to the answer key except that the subClassOf* closure is replaced by the category
+# term used literally. Everything else -- the dataset join, the EHR association join, the count,
+# the ordering, the LIMIT -- is unchanged.
+#
+# Result: 0 rows (answer key: 15).
+#
+# MONDO_0007179 is NOT a dead end on the dataset side: 1,055 datasets are tagged at the root term
+# itself, so the SINGLE-GRAPH version of this question answers without any expansion and looks
+# fine. oard-kg, though, records ZERO phenotype associations for the root -- clinical records are
+# coded at specific conditions, never at the abstract category. So the join has nothing to meet
+# on and the whole table vanishes. Crossing to a second graph is what turns a merely incomplete
+# answer into no answer at all.
+
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX bl:     <https://w3id.org/biolink/vocab/>
+
+SELECT ?conditionName ?condition
+       (COUNT(DISTINCT ?dataset) AS ?datasetCount)
+WHERE {
+  # CONTROL A: the category term used literally, with no subClassOf* closure.
+  VALUES ?condition { <http://purl.obolibrary.org/obo/MONDO_0007179> }
+
+  GRAPH <https://purl.org/okn/frink/kg/nde> {
+    ?dataset   schema:healthCondition ?condition .
+    ?condition schema:name            ?conditionName .
+  }
+
+  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {
+    ?assoc a          bl:DiseaseToPhenotypicFeatureAssociation ;
+           bl:subject ?condition .
+  }
+}
+GROUP BY ?condition ?conditionName
+ORDER BY DESC(?datasetCount) ASC(?condition)
+LIMIT 15

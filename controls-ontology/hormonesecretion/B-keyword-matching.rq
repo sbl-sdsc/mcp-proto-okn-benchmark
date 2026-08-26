@@ -1,0 +1,58 @@
+# CONTROL B -- keyword matching: a name test standing in for the hierarchy.
+#
+# Identical to the answer key except that the subClassOf* closure is replaced by a regex on the
+# GO term's label. Everything else is unchanged.
+#
+# Result: 30 genes, whose top 15 shares only 7 rows with the answer key's 15. Verified 2026-08-23.
+#
+# ── IT FAILS IN BOTH DIRECTIONS AT ONCE, which is what makes it the most instructive control in
+# the corpus.
+#
+# UNDER-COLLECTS. It misses eight of the true top 15 -- IL6, IL1RN, AQP1, HNF1B, PTPRN, NEUROD1,
+# VGF, GAL -- because the descendants carrying them are named for the HORMONE, not the category:
+# "insulin secretion", "somatostatin secretion", "glucagon secretion". The string "hormone
+# secretion" appears in none of them, and no scientist would expect it to.
+#
+# OVER-COLLECTS. It admits SPINK1, FGA, FGB, FGG, P2RY1, DRD2, FFAR2 and SNAP25 through GO terms
+# whose labels contain the phrase but which are NOT subclasses of the process -- "regulation of
+# hormone secretion", "negative regulation of peptide hormone secretion", and the rest of GO's
+# large regulation-of family. REGULATING A PROCESS IS NOT PERFORMING IT, and subClassOf* knows the
+# difference while a substring cannot.
+#
+# There is no repair. Tightening the pattern to exclude "regulation" still misses the eight
+# hormone-named descendants; loosening it to catch those admits more regulation terms. The two
+# errors are driven by different features of the label and cannot be traded off against each
+# other -- which is precisely the claim the corpus exists to test.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bl:   <https://w3id.org/biolink/vocab/>
+PREFIX wobd: <http://purl.org/okn/wobd/>
+
+SELECT ?symbol ?goTerm (COUNT(DISTINCT ?assoc) AS ?contrastCount) (MAX(ABS(?log2fc)) AS ?maxAbsLog2FC)
+WHERE {
+  # The process term the question names, carried into the answer so that resolving "hormone
+  # secretion" to GO_0046879 is VISIBLE in the CSV rather than only implied by which genes came
+  # back. It is constant down the column by design: the rows are genes, and this says which term
+  # they were selected against. An agent that lands on the right genes from the wrong term now
+  # says so in its answer instead of scoring the same as one that got it right.
+  BIND(<http://purl.obolibrary.org/obo/GO_0046879> AS ?goTerm)
+  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {
+    ?go rdfs:label ?goLabel .
+    FILTER(REGEX(?goLabel, "hormone secretion", "i"))
+  }
+
+  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {
+    ?gene bl:functional_association ?go ; rdfs:label ?symbol .
+  }
+
+  BIND(STRAFTER(STR(?gene), "ensembl/") AS ?acc)
+
+  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {
+    ?gx bl:id ?acc .
+    ?assoc bl:object ?gx ; wobd:log2fc ?log2fc ; wobd:adj_p_value ?adjP .
+    FILTER(ABS(?log2fc) >= 6 && ?adjP < 1e-20)
+  }
+}
+GROUP BY ?symbol ?goTerm
+ORDER BY DESC(?contrastCount) ASC(?symbol)
+LIMIT 15

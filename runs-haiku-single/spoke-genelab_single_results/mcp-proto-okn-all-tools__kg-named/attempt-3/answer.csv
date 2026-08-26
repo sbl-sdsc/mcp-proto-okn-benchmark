@@ -1,0 +1,11 @@
+gene_symbol,gene_IRI,log2_fold_change,adjusted_p_value
+Lypd2,http://www.ncbi.nlm.nih.gov/gene/68311,9.39307,8.50379e-07
+Bpifb1,http://www.ncbi.nlm.nih.gov/gene/228801,9.2706,1.16858e-05
+Scgb3a1,http://www.ncbi.nlm.nih.gov/gene/68662,9.08072,1.82939e-06
+Bpifa1,http://www.ncbi.nlm.nih.gov/gene/18843,8.92837,3.34939e-07
+Cfap97d2,http://www.ncbi.nlm.nih.gov/gene/403185,8.7954,2.74371e-06
+Klk11,http://www.ncbi.nlm.nih.gov/gene/56538,8.25265,0.000540898
+Tff2,http://www.ncbi.nlm.nih.gov/gene/21785,8.04026,3.34601e-05
+Otx1,http://www.ncbi.nlm.nih.gov/gene/18423,7.96575,4.88696e-05
+Gm12695,http://www.ncbi.nlm.nih.gov/gene/620779,7.85432,0.000601615
+AU040972,http://www.ncbi.nlm.nih.gov/gene/104522,7.75782,7.21394e-05

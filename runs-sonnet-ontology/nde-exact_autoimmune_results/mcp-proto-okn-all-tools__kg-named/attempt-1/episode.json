@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_autoimmune",
+  "wall_s": 103.95,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted an empty result (header row only): under the strict, exact-term interpretation of \"autoimmune disease\" — without expanding to subtypes, descendants, or related terms — the disease node exists in **nde** as `http://purl.obolibrary.org/obo/MONDO_0007179` (linked to 1,055 catalogued datasets), but this exact term does **not** exist as a `Disease` node with any `DiseaseToPhenotypicFeatureAssociation` in **oard-kg**. The only OARD-KG entity matching related URIs (e.g., `HP_0002960`) is typed as a `PhenotypicFeature` (\"Autoimmunity\"), not a `Disease`, so it cannot satisfy the EHR-derived disease→phenotype association requirement. Therefore no condition satisfies both criteria for the exact term given.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

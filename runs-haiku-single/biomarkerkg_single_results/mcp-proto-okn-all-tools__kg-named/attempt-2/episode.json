@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_single",
+  "wall_s": 36.61,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Complete! I've submitted a CSV file containing all 40 biomarker-specimen pairs that are recorded as diagnostic for cirrhosis of the liver with anatomical sources. The results are ordered alphabetically by specimen name, then by biomarker name, then by biomarker IRI as requested.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

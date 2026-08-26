@@ -1,0 +1,16 @@
+gene_iri,symbol,distinct_neurological_features_count,distinct_diseases_caused_count,expression_contrasts_count,largest_absolute_log2_fold_change
+http://identifiers.org/ncbigene/8291,DYSF,4,1,56,7.5
+http://identifiers.org/ncbigene/672,BRCA1,2,8,48,9.6
+http://identifiers.org/ncbigene/100,ADA,1,3,43,8.1
+http://identifiers.org/ncbigene/675,BRCA2,2,14,35,6.0
+http://identifiers.org/ncbigene/2022,ENG,1,2,35,9.7
+http://identifiers.org/ncbigene/4647,MYO7A,2,3,34,8.3
+http://identifiers.org/ncbigene/3784,KCNQ1,1,3,33,6.1
+http://identifiers.org/ncbigene/203859,ANO5,2,2,32,9.4
+http://identifiers.org/ncbigene/4436,MSH2,2,8,30,4.3
+http://identifiers.org/ncbigene/2200,FBN1,2,3,29,8.0
+http://identifiers.org/ncbigene/3425,IDUA,1,4,24,6.5
+http://identifiers.org/ncbigene/6261,RYR1,6,5,21,9.1
+http://identifiers.org/ncbigene/2548,GAA,5,1,20,4.1
+http://identifiers.org/ncbigene/2593,GAMT,4,1,19,22.8
+http://identifiers.org/ncbigene/6323,SCN1A,15,1,19,5.4

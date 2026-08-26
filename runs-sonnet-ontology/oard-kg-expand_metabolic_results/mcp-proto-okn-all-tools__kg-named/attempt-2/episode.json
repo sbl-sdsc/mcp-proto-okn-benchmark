@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-expand_metabolic",
+  "wall_s": 199.31,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with the top 15 inborn-error-of-metabolism diseases (by EHR-derived phenotype count) that have both EHR-derived phenotype associations (oard-kg) and curated phenotype descriptions (rdkg), including disease name, full IRI, EHR phenotype count, and curated phenotype count.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

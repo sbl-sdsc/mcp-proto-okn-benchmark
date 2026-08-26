@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_autoimmune",
+  "wall_s": 51.48,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: an empty result (header row only).\n\n- **nde**: `http://purl.obolibrary.org/obo/MONDO_0007179` (\"autoimmune disease\") is a `schema:healthCondition` on 1,055 distinct datasets.\n- **oard-kg**: that exact IRI does not exist — no `DiseaseToPhenotypicFeatureAssociation` has it as subject, and no Disease node carries it (only subtypes like autoimmune hepatitis, autoimmune thrombocytopenia, etc., plus the HPO phenotype `HP_0002960` \"Autoimmunity\", which is a PhenotypicFeature, not the disease).\n\nSince you asked to use the term exactly without expanding to subtypes or descendants, nothing satisfies both criteria.",
+  "timed_out": false,
+  "agent_timeout_s": 480.0,
+  "source": "measured"
+}

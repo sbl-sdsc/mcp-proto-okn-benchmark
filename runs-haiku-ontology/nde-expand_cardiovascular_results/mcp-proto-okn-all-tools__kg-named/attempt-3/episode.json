@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 235.95,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Complete! I've identified and submitted 10 cardiovascular conditions that have both catalogued research datasets in NDE and EHR-derived phenotypic associations in OARD-KG. These conditions are ranked by dataset count (descending), with pulmonary arterial hypertension leading with 100 distinct datasets, down to 4 conditions with just 1 dataset each. The results show a mix of common and rare cardiovascular conditions suitable for pairing with real-world clinical evidence.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

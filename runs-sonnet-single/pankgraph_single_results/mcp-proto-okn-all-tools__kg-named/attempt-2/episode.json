@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_single",
+  "wall_s": 34.44,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the top 10 genes up-regulated in type 1 diabetes in pancreatic beta cells (adjusted p-value ≤ 0.05), ordered by descending log2 fold change, with ties broken by gene symbol then gene IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

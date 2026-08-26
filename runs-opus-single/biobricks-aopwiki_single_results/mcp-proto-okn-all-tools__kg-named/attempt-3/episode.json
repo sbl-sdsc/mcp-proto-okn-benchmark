@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_single",
+  "wall_s": 62.45,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — 7 rows.\n\n| pathway_title | adverse_outcome_title | pathway_iri |\n|---|---|---|\n| Activation of the AhR leading to metastatic breast cancer | metastatic breast cancer | https://identifiers.org/aop/439 |\n| AhR activation in the liver leading to Subsequent Adverse Neurodevelopmental Outcomes in Mammals | Cognitive function, decreased | https://identifiers.org/aop/458 |\n| AhR activation in the thyroid leading to Subsequent Adverse Neurodevelopmental Outcomes in Mammals | Cognitive function, decreased | https://identifiers.org/aop/459 |\n| AhR activation leading to liver fibrosis | N/A, Liver fibrosis | https://identifiers.org/aop/494 |\n| Aryl hydrocarbon receptor activation ... cardiovascular toxicity | Increase, Early Life Stage Mortality | https://identifiers.org/aop/456 |\n| Aryl hydrocarbon receptor activation ... craniofacial development | Facial cartilage structures are reduced in size and morphologically distorted | https://identifiers.org/aop/455 |\n| Aryl hydrocarbon receptor activation ... craniofacial development | Increase, Early Life Stage Mortality | https://identifiers.org/aop/455 |\n\nNotes on how the set was resolved:\n\n- **Stressor identification.** Stressors are `NCIT_C54571` nodes whose human-readable name lives in `dc:title` (`rdfs:label` is only a stub like \"Stressor 249\"). The exact match is `aop.stressor/249` — \"2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD)\". I checked four other dioxin-named stressors; the closest, `aop.stressor/20` \"Dioxin and dioxin-like compounds\", carries TCDD's CAS 1746-01-6 but names a compound *class*, not TCDD, so I kept the query to the specific stressor.\n- **Exclusion worth flagging.** `aop/21` links TCDD as a stressor but has no `has_adverse_outcome` triple at all, so it drops out under the \"at least one adverse outcome\" condition. Seven pathways carry the stressor; six survive.\n- **One pathway contributes two rows.** `aop/455` records two distinct adverse outcomes, which is why 6 pathways yield 7 pairs.\n- Titles a",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

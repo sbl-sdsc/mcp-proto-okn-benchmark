@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_single",
+  "wall_s": 29.72,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — top 10 genes for MONDO_0005148 (type 2 diabetes mellitus) by descending association weight.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

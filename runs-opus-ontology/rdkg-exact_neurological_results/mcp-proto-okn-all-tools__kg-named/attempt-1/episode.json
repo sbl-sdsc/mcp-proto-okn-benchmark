@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 478.24,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — an empty result (header row only).\n\n**Why:** In `rdkg`, the phenotype term \"neurological involvement\" resolves to HP:0000707 (*Abnormality of the nervous system*), used exactly, with no descendant/subtype expansion. Exactly 183 diseases carry that annotation directly. None of them has a `causes_condition` link from a `SequenceVariant` (the only causal relation in the graph — as opposed to `genetic_association`/`gene_associated_with_condition` for associated genes and `contributes_to` for risk factors). So the causal-gene set is empty before the `gene-expression-atlas-okn` join is even reached, and no gene can meet |log2FC| ≥ 2 with adjusted p < 1e-10.\n\nNote: those diseases do have 8 *associated* genes (PHOX2B, LBX1, MYO1H, ZFP57, KCNJ11, PLAGL1, HYMAI, ABCC8) — excluded, since none is on record with a disease-causing variant.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

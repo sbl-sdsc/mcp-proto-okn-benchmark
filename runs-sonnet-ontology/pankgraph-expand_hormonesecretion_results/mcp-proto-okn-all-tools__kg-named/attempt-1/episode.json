@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 237.06,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the results as CSV with columns: gene_symbol, process_iri, contrast_count, max_abs_log2fc.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

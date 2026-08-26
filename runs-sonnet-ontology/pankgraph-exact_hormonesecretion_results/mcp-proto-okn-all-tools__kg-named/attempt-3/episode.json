@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 89.36,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted. Results:\n\n| gene_symbol | process_iri | contrast_count | max_abs_log2fc |\n|---|---|---|---|\n| FFAR4 | http://purl.obolibrary.org/obo/GO_0046879 | 2 | 7.8 |\n| GLP1R | http://purl.obolibrary.org/obo/GO_0046879 | 1 | 7.1 |\n\nOf the 5 genes directly annotated to GO:0046879 \"hormone secretion\" in pankgraph (LTBP4, GHRHR, GLP1R, CREB1, FFAR4), only FFAR4 and GLP1R appear in human contrasts in gene-expression-atlas-okn meeting |log2FC|≥6 and adjusted p<1e-20.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

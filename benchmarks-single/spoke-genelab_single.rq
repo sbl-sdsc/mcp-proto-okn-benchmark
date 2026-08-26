@@ -1,0 +1,49 @@
+#+ summary: The study with accession OSD-244 contains several assays that compare a spaceflight
+#+          group against a ground-control group. Use the one in which all other experimental
+#+          factors are the same for both groups: setting aside the spaceflight and ground-control
+#+          labels themselves, neither group may carry any factor that the other does not. In that
+#+          assay spaceflight must be the first group, so a positive log2 fold change means higher
+#+          in spaceflight than in ground control. Take its model-organism genes whose differential
+#+          expression has an adjusted p-value at or below 0.05, and return gene symbol, gene IRI,
+#+          log2 fold change and adjusted p-value for the top 10 by descending log2 fold change,
+#+          breaking ties by ascending gene symbol and then ascending gene IRI.
+#+ tags:
+#+   - spoke-genelab
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gl:   <https://purl.org/okn/frink/kg/spoke-genelab/schema/>
+
+SELECT DISTINCT ?symbol ?gene ?log2fc ?adj_p
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> {
+    ?study rdfs:label "OSD-244" ;
+           gl:PERFORMED_SpAS ?assay .
+
+    ?assay gl:factor_space_1 "Space Flight" ;
+           gl:factor_space_2 "Ground Control" .
+
+    MINUS {
+      ?assay gl:factors_1 ?x .
+      FILTER(?x != "Space Flight")
+      MINUS { ?assay gl:factors_2 ?x }
+    }
+    MINUS {
+      ?assay gl:factors_2 ?y .
+      FILTER(?y != "Ground Control")
+      MINUS { ?assay gl:factors_1 ?y }
+    }
+
+    ?stmt rdf:subject    ?assay ;
+          rdf:predicate  gl:MEASURED_DIFFERENTIAL_EXPRESSION_ASmMG ;
+          rdf:object     ?gene ;
+          gl:log2fc      ?log2fc ;
+          gl:adj_p_value ?adj_p .
+
+    ?gene gl:symbol ?symbol .
+
+    FILTER(?adj_p <= 0.05)
+  }
+}
+ORDER BY DESC(?log2fc) ASC(?symbol) ASC(?gene)
+LIMIT 10

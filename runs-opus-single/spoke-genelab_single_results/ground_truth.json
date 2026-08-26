@@ -1,0 +1,82 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX gl:   <https://purl.org/okn/frink/kg/spoke-genelab/schema/>\n\nSELECT DISTINCT ?symbol ?gene ?log2fc ?adj_p\nWHERE {\n  GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> {\n    ?study rdfs:label \"OSD-244\" ;\n           gl:PERFORMED_SpAS ?assay .\n\n    ?assay gl:factor_space_1 \"Space Flight\" ;\n           gl:factor_space_2 \"Ground Control\" .\n\n    MINUS {\n      ?assay gl:factors_1 ?x .\n      FILTER(?x != \"Space Flight\")\n      MINUS { ?assay gl:factors_2 ?x }\n    }\n    MINUS {\n      ?assay gl:factors_2 ?y .\n      FILTER(?y != \"Ground Control\")\n      MINUS { ?assay gl:factors_1 ?y }\n    }\n\n    ?stmt rdf:subject    ?assay ;\n          rdf:predicate  gl:MEASURED_DIFFERENTIAL_EXPRESSION_ASmMG ;\n          rdf:object     ?gene ;\n          gl:log2fc      ?log2fc ;\n          gl:adj_p_value ?adj_p .\n\n    ?gene gl:symbol ?symbol .\n\n    FILTER(?adj_p <= 0.05)\n  }\n}\nORDER BY DESC(?log2fc) ASC(?symbol) ASC(?gene)\nLIMIT 10",
+  "answer_key_digest": "41b3646b958e6064",
+  "tags": [
+    "spoke-genelab"
+  ],
+  "id": "spoke-genelab_single",
+  "ok": true,
+  "row_count": 10,
+  "elapsed_s": 0.73,
+  "error": null,
+  "vars": [
+    "symbol",
+    "gene",
+    "log2fc",
+    "adj_p"
+  ],
+  "rows": [
+    {
+      "symbol": "Trav7d-2",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/100042410",
+      "log2fc": 20.5265,
+      "adj_p": 0.00798883
+    },
+    {
+      "symbol": "Sftpc",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/20389",
+      "log2fc": 9.37254,
+      "adj_p": 0.00630548
+    },
+    {
+      "symbol": "Cldn18",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/56492",
+      "log2fc": 6.76904,
+      "adj_p": 0.0113795
+    },
+    {
+      "symbol": "Sftpb",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/20388",
+      "log2fc": 6.76578,
+      "adj_p": 0.0103936
+    },
+    {
+      "symbol": "Cxcl15",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/20309",
+      "log2fc": 6.35094,
+      "adj_p": 0.0163216
+    },
+    {
+      "symbol": "Slc34a2",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/20531",
+      "log2fc": 5.12845,
+      "adj_p": 0.00708907
+    },
+    {
+      "symbol": "Prss27",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/213171",
+      "log2fc": 5.01079,
+      "adj_p": 0.00498665
+    },
+    {
+      "symbol": "Dbh",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/13166",
+      "log2fc": 4.99222,
+      "adj_p": 0.00961535
+    },
+    {
+      "symbol": "Ly6g6c",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/68468",
+      "log2fc": 4.33885,
+      "adj_p": 0.0114948
+    },
+    {
+      "symbol": "Lamp3",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/239739",
+      "log2fc": 4.28941,
+      "adj_p": 0.0116189
+    }
+  ]
+}

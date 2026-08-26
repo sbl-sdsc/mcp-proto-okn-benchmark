@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-expand_metabolic",
+  "wall_s": 178.81,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted.",
+  "timed_out": false,
+  "agent_timeout_s": 480.0,
+  "source": "measured"
+}

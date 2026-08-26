@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_single",
+  "wall_s": 88.52,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've submitted the results as a CSV file containing all 7 adverse outcome pathway-outcome pairs where TCDD is recorded as a stressor. The results are ordered alphabetically by pathway title, then by adverse outcome title, then by pathway IRI as requested.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

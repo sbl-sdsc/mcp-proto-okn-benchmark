@@ -1,6 +1,6 @@
 import pytest
 
-from okn_benchmark.rqfile import parse_rq, read_rq, tier_of
+from okn_benchmark.rqfile import header_problems, parse_rq, read_rq, tier_of
 
 MULTILINE = """\
 #+ summary: Among places in New Mexico with a recorded total population of at least 5,000, return
@@ -111,3 +111,101 @@ def test_read_rq_round_trip(tmp_path):
     assert rec.tags == ["spoke-okn"]
     assert rec.summary.startswith("Among places in New Mexico")
     assert rec.path == p.resolve()
+
+
+# --- an answer key that is meant to be empty --------------------------------
+
+
+def test_expect_empty_is_read_from_the_header():
+    from okn_benchmark.rqfile import expects_empty
+
+    assert expects_empty("#+ summary: x\n#+ expect-empty: true\n\nASK {}") is True
+    assert expects_empty("#+ summary: x\n#+ expect-empty: TRUE\n\nASK {}") is True
+    assert expects_empty("#+ summary: x\n#+ expect-empty: false\n\nASK {}") is False
+    assert expects_empty("#+ summary: x\n\nASK {}") is False
+
+
+def test_expect_empty_does_not_leak_into_the_prompt():
+    # The directive describes the key, not the question. If it reached the
+    # summary the agent would be told its answer is empty.
+    summary, _, _ = parse_rq(
+        "#+ summary: real summary\n#+ expect-empty: true\n\nASK {}\n"
+    )
+    assert summary == "real summary"
+
+
+def test_a_directive_after_the_body_is_not_read_as_a_header():
+    from okn_benchmark.rqfile import expects_empty
+
+    assert expects_empty("#+ summary: x\n\nASK {}\n#+ expect-empty: true\n") is False
+
+
+# --- header_problems -------------------------------------------------------
+#
+# Both shapes below silently truncate a prompt: the record parses, runs and
+# scores against a question that stops mid-sentence. Each was found in a real
+# record on 2026-08-23, which is why they are pinned here.
+
+
+def test_malformed_marker_truncates_and_is_reported():
+    """`#+.` stops matching the continuation regex, dropping the rest."""
+    text = "#+ summary: I want the first part\n#+. and the second part\nSELECT 1"
+    assert parse_rq(text)[0] == "I want the first part"  # the damage
+    problems = header_problems(text)
+    assert len(problems) == 1
+    assert "`#+.`" in problems[0]
+    assert "line 2" in problems[0]
+
+
+def test_wrapped_line_that_looks_like_a_directive_is_reported():
+    """A wrapped line whose first word ends in a colon reads as a new field."""
+    text = "#+ summary: work from the catalogue with phenotype\n#+ terms: and its genes\nSELECT 1"
+    assert parse_rq(text)[0] == "work from the catalogue with phenotype"  # the damage
+    problems = header_problems(text)
+    assert len(problems) == 1
+    assert "`terms:`" in problems[0]
+
+
+def test_known_directives_do_not_trip_the_guard():
+    """`expect-empty:` and `tags:` are modelled, so they end the block legitimately."""
+    text = (
+        "#+ summary: a complete sentence.\n"
+        "#+ tags:\n"
+        "#+   - nde\n"
+        "#+ expect-empty: true\n"
+        "SELECT 1"
+    )
+    assert header_problems(text) == []
+
+
+def test_wrapped_summary_over_several_lines_is_clean():
+    text = (
+        "#+ summary: one part\n"
+        "#+          two part\n"
+        "#+          three part.\n"
+        "#+ tags:\n"
+        "#+   - nde\n"
+        "SELECT 1"
+    )
+    assert parse_rq(text)[0] == "one part two part three part."
+    assert header_problems(text) == []
+
+
+def test_summary_ending_mid_sentence_is_flagged():
+    """The catch-all: a truncation this module cannot attribute to a line."""
+    problems = header_problems("#+ summary: stops abruptly with no full stop\nSELECT 1")
+    assert len(problems) == 1
+    assert "mid-sentence" in problems[0]
+
+
+def test_shipped_corpus_headers_are_all_clean():
+    """Every record in the repo parses to a complete prompt."""
+    from pathlib import Path
+
+    bad = {}
+    for d in ("benchmarks-cross", "benchmarks-ontology"):
+        for rq in sorted(Path(d).glob("*.rq")):
+            problems = header_problems(rq.read_text(encoding="utf-8"))
+            if problems:
+                bad[rq.name] = problems
+    assert not bad, bad

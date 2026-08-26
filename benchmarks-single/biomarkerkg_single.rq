@@ -1,0 +1,25 @@
+#+ summary: List every biomarker recorded as diagnostic for cirrhosis of the liver — as opposed to
+#+          indicating risk of developing it, its prognosis, or its ongoing status — and for which
+#+          an anatomical source of the assayed sample is recorded. Return biomarker IRI, biomarker
+#+          name, and specimen name for all matches, one row per biomarker-and-specimen pair,
+#+          ordered alphabetically by specimen name, then by biomarker name, then by biomarker IRI
+#+          to break ties.
+#+ tags:
+#+   - biomarkerkg
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+
+SELECT DISTINCT ?biomarker ?biomarkerName ?specimenName
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> {
+    ?disease rdfs:label "cirrhosis of liver" .
+
+    ?biomarker obo:OBCI_1000002 ?disease ;
+               obo:OBCI_1000018 ?specimen ;
+               rdfs:label ?biomarkerName .
+
+    ?specimen rdfs:label ?specimenName .
+  }
+}
+ORDER BY ASC(?specimenName) ASC(?biomarkerName) ASC(?biomarker)

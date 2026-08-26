@@ -1,0 +1,11 @@
+{
+  "id": "prokn_single",
+  "wall_s": 37.87,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the top 10 proteins by distinct Alzheimer's disease-associated natural sequence variant count, ordered as requested.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

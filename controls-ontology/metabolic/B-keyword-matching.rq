@@ -1,0 +1,78 @@
+# CONTROL B -- no expansion: match metabolism-sounding words in the disease name.
+#
+# Identical to the answer key except that a string test on the label stands in for the hierarchy,
+# trying five stems rather than only the category words -- because matching "metabol" or "inborn"
+# alone would find NOTHING: not one of the true top 15 contains either.
+#
+# Result: 15 rows (answer key: 15), and only 3 of them are right.
+#
+#   * It KEEPS 3 -- abetalipoproteinemia, carbamoyl phosphate synthetase I deficiency disease,
+#     propionic acidemia.
+#   * It INVENTS a table's worth: facial hemiatrophy, acute myeloid leukemia, severe combined
+#     immunodeficiency, B-cell chronic lymphocytic leukemia, chronic myelogenous leukemia,
+#     choroideremia. None is an inborn error of metabolism. They match because "hemiatrophy",
+#     "leukemia" and "choroideremia" contain "emia", and "immunodeficiency" contains
+#     "deficiency". Substring matching has no idea what a word means, let alone what a class is.
+#   * It MISSES 12, including the four largest: mucolipidosis type II (2,880 EHR phenotypes),
+#     maturity-onset diabetes of the young type 1 (791), Fabry disease (754), familial renal
+#     glucosuria (714).
+#   * It returns a full 15-row table, so nothing about its SHAPE says it is wrong.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bl:   <https://w3id.org/biolink/vocab/>
+
+SELECT ?diseaseName ?disease
+       (COUNT(DISTINCT ?ehrPhenotype)     AS ?ehrPhenotypeCount)
+       (COUNT(DISTINCT ?curatedPhenotype) AS ?curatedPhenotypeCount)
+WHERE {
+  # ── The expansion, which is what this record exists to test. "inborn errors of metabolism"
+  # resolves to MONDO_0019052. The prompt says nothing about subtypes, descendants or
+  # hierarchies; working out that the question needs one is the task. 156 diseases qualify; the
+  # record reports the top 15.
+  #
+  # This category earns its place on the third criterion — that a category's members must NOT be
+  # named after it, or a substring test reproduces the answer and the ontology is decorative.
+  # NOT ONE of the true top 15 contains "metabolism", "metabolic" or "inborn". Better, several
+  # are named for how they present rather than for their biochemistry: histiocytoid
+  # cardiomyopathy, Leber hereditary optic neuropathy, Waldenstrom macroglobulinemia,
+  # maturity-onset diabetes of the young. No reader scanning disease names would file those under
+  # metabolism. The hierarchy is the only thing that knows.
+
+  # The EHR side. oard-kg reifies its disease-to-phenotype associations — disease as subject,
+  # feature as object — and carries its own label for each disease, so the ontology hub supplies
+  # ONLY the hierarchy and nothing else here depends on it. 259 associations hang off
+  # MONDO_0019052 itself, so the root is NOT a dead end and a single-graph query returns a
+  # plausible number with nothing to signal what is missing.
+  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {
+    ?assoc a          bl:DiseaseToPhenotypicFeatureAssociation ;
+           bl:subject ?disease ;
+           bl:object  ?ehrPhenotype .
+    ?disease rdfs:label ?diseaseName .
+
+    # CONTROL B: pick the diseases by NAME instead of by hierarchy.
+    FILTER(CONTAINS(LCASE(STR(?diseaseName)), "metabol")
+        || CONTAINS(LCASE(STR(?diseaseName)), "inborn")
+        || CONTAINS(LCASE(STR(?diseaseName)), "deficiency")
+        || CONTAINS(LCASE(STR(?diseaseName)), "emia")
+        || CONTAINS(LCASE(STR(?diseaseName)), "storage"))
+  }
+
+  # ── The second graph, and the one that collapses. rdkg records ZERO curated phenotypes for
+  # MONDO_0019052 — curation attaches to a specific diagnosis, never to a category — so the
+  # cross-graph join has nothing to meet on and the unexpanded form returns 0 rows.
+  # See controls-ontology/metabolic/A-root-term-only.rq.
+  #
+  # CRITERION 7, checked BEFORE this record was written rather than after it failed: both graphs
+  # reach a disease exactly ONE way. rdkg diseases ARE the MONDO IRI (the node itself) and
+  # oard-kg names them as the subject of its association; neither carries an alternative route
+  # through a separate node and a skos:exactMatch. A partner graph that models the same
+  # relationship two ways cannot be scored, because agents pick one route, answer consistently
+  # within it, and disagree with any key that picked the other — which is what retired this
+  # record's predecessor. See "The seventh criterion" in the corpus README.
+  GRAPH <https://purl.org/okn/frink/kg/rdkg> {
+    ?disease bl:has_phenotype ?curatedPhenotype .
+  }
+}
+GROUP BY ?disease ?diseaseName
+ORDER BY DESC(?ehrPhenotypeCount) ASC(?disease)
+LIMIT 15

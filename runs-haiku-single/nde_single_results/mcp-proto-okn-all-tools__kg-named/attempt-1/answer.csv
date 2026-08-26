@@ -1,0 +1,21 @@
+Condition Name,Condition IRI,Dataset Count
+cardiac arrest,http://purl.obolibrary.org/obo/MONDO_0000745,1409
+heart disorder,http://purl.obolibrary.org/obo/MONDO_0005267,967
+atherosclerosis,http://purl.obolibrary.org/obo/MONDO_0005311,859
+heart failure,http://purl.obolibrary.org/obo/MONDO_0005252,677
+myocardial infarction,http://purl.obolibrary.org/obo/MONDO_0005068,525
+stroke disorder,http://purl.obolibrary.org/obo/MONDO_0005098,520
+cardiovascular disorder,http://purl.obolibrary.org/obo/MONDO_0004995,447
+pulmonary hypertension,http://purl.obolibrary.org/obo/MONDO_0005149,162
+pulmonary arterial hypertension,http://purl.obolibrary.org/obo/MONDO_0015924,100
+congenital heart disease,http://purl.obolibrary.org/obo/MONDO_0005453,88
+Abnormality of the cardiovascular system,http://purl.obolibrary.org/obo/HP_0001626,68
+ocular hypertension,http://purl.obolibrary.org/obo/MONDO_0006875,56
+Arrhythmia,http://purl.obolibrary.org/obo/HP_0011675,47
+essential hypertension,http://purl.obolibrary.org/obo/MONDO_0001134,41
+aortic valve stenosis,http://purl.obolibrary.org/obo/MONDO_0042981,35
+cardiac rhythm disease,http://purl.obolibrary.org/obo/MONDO_0007263,34
+ventricular septal defect,http://purl.obolibrary.org/obo/MONDO_0002070,30
+hypoplastic left heart syndrome,http://purl.obolibrary.org/obo/MONDO_0004933,24
+myocardial ischemia,http://purl.obolibrary.org/obo/MONDO_0024644,22
+heart valve disorder,http://purl.obolibrary.org/obo/MONDO_0002869,20

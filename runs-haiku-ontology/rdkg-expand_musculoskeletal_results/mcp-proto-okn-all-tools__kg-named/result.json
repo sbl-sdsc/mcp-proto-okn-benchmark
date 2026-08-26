@@ -1,0 +1,430 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "tier": "musculoskeletal",
+  "tags": [
+    "rdkg",
+    "biomarkerkg"
+  ],
+  "skipped": false,
+  "error": null,
+  "diagnosis": "0/3 columns align; no counterpart for diseaseName, disease, phenotypeCount; rows still differ on the remaining 0",
+  "runs": 3,
+  "attempted": 3,
+  "blocked": 0,
+  "blocked_reason": null,
+  "exact_count": 0,
+  "exact_rate": 0.0,
+  "flaky": false,
+  "f1": 0.0,
+  "ordered_exact": false,
+  "mean_queries": 16.3,
+  "mean_tool_calls": {
+    "get_schema": 2.0,
+    "lookup_uri": 0.3,
+    "multi_graph_query": 1.0,
+    "query": 15.3,
+    "submit_csv": 1.0
+  },
+  "comparison": {
+    "strict": {
+      "exact": false,
+      "ordered_exact": false,
+      "jaccard": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "normalized": {
+      "exact": false,
+      "ordered_exact": false,
+      "jaccard": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "iri_normalized": true,
+    "reference_rows": 15,
+    "candidate_rows": 15,
+    "precision_digits": 6,
+    "numeric_rel_tol": 0.0005,
+    "numeric_snapped": true,
+    "cells_snapped": 0,
+    "columns": {
+      "reference_columns": 3,
+      "candidate_columns": 3,
+      "aligned": 0,
+      "unaligned": [
+        "diseaseName",
+        "disease",
+        "phenotypeCount"
+      ],
+      "named_in_candidate": [],
+      "exact_on_aligned": false,
+      "summary": "0/3 columns align; no counterpart for diseaseName, disease, phenotypeCount; rows still differ on the remaining 0"
+    },
+    "control": null
+  },
+  "metrics": {
+    "tools_used": [
+      "get_schema",
+      "lookup_uri",
+      "multi_graph_query",
+      "query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_schema": 2,
+      "multi_graph_query": 1,
+      "lookup_uri": 1,
+      "query": 9,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_schema",
+      "get_schema",
+      "multi_graph_query",
+      "lookup_uri",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "submit_csv"
+    ],
+    "total_calls": 14,
+    "queries_run": 10,
+    "queries_ok": 10,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 35.549,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  },
+  "timing": {
+    "wall_s": 309.44,
+    "server_s": 107.97,
+    "agent_s": 201.47,
+    "reference_s": 1.01
+  },
+  "attempts": [
+    {
+      "index": 1,
+      "exact": false,
+      "ordered_exact": false,
+      "f1": 0.0,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": null,
+      "diagnosis": "0/3 columns align; no counterpart for diseaseName, disease, phenotypeCount; rows still differ on the remaining 0",
+      "comparison": {
+        "strict": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "normalized": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 15,
+        "candidate_rows": 15,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": {
+          "reference_columns": 3,
+          "candidate_columns": 3,
+          "aligned": 0,
+          "unaligned": [
+            "diseaseName",
+            "disease",
+            "phenotypeCount"
+          ],
+          "named_in_candidate": [],
+          "exact_on_aligned": false,
+          "summary": "0/3 columns align; no counterpart for diseaseName, disease, phenotypeCount; rows still differ on the remaining 0"
+        },
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_schema",
+          "lookup_uri",
+          "multi_graph_query",
+          "query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_schema": 2,
+          "multi_graph_query": 1,
+          "lookup_uri": 1,
+          "query": 9,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_schema",
+          "multi_graph_query",
+          "lookup_uri",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "submit_csv"
+        ],
+        "total_calls": 14,
+        "queries_run": 10,
+        "queries_ok": 10,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 35.549,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 235.72,
+        "server_s": 35.549,
+        "agent_s": 200.17
+      }
+    },
+    {
+      "index": 2,
+      "exact": false,
+      "ordered_exact": false,
+      "f1": 0.0,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": null,
+      "diagnosis": "0/3 columns align; no counterpart for diseaseName, disease, phenotypeCount; rows still differ on the remaining 0",
+      "comparison": {
+        "strict": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "normalized": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 15,
+        "candidate_rows": 2,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": {
+          "reference_columns": 3,
+          "candidate_columns": 3,
+          "aligned": 0,
+          "unaligned": [
+            "diseaseName",
+            "disease",
+            "phenotypeCount"
+          ],
+          "named_in_candidate": [],
+          "exact_on_aligned": false,
+          "summary": "0/3 columns align; no counterpart for diseaseName, disease, phenotypeCount; rows still differ on the remaining 0"
+        },
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_schema",
+          "multi_graph_query",
+          "query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_schema": 2,
+          "multi_graph_query": 1,
+          "query": 20,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_schema",
+          "multi_graph_query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "submit_csv"
+        ],
+        "total_calls": 24,
+        "queries_run": 21,
+        "queries_ok": 19,
+        "queries_errored": 2,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 267.908,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 514.99,
+        "server_s": 267.908,
+        "agent_s": 247.08
+      }
+    },
+    {
+      "index": 3,
+      "exact": false,
+      "ordered_exact": false,
+      "f1": 0.0,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": null,
+      "diagnosis": "0/3 columns align; no counterpart for diseaseName, disease, phenotypeCount; rows still differ on the remaining 0",
+      "comparison": {
+        "strict": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "normalized": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 15,
+        "candidate_rows": 4,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": {
+          "reference_columns": 3,
+          "candidate_columns": 3,
+          "aligned": 0,
+          "unaligned": [
+            "diseaseName",
+            "disease",
+            "phenotypeCount"
+          ],
+          "named_in_candidate": [],
+          "exact_on_aligned": false,
+          "summary": "0/3 columns align; no counterpart for diseaseName, disease, phenotypeCount; rows still differ on the remaining 0"
+        },
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_schema",
+          "multi_graph_query",
+          "query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_schema": 2,
+          "multi_graph_query": 1,
+          "query": 17,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_schema",
+          "multi_graph_query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "submit_csv"
+        ],
+        "total_calls": 21,
+        "queries_run": 18,
+        "queries_ok": 18,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 20.465,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 177.61,
+        "server_s": 20.465,
+        "agent_s": 157.15
+      }
+    }
+  ]
+}

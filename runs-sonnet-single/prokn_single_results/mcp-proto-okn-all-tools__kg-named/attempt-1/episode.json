@@ -1,0 +1,11 @@
+{
+  "id": "prokn_single",
+  "wall_s": 74.42,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the top 10 proteins by distinct annotated natural sequence variants causally linked (via RO_0002410 \"causally related to\") to Alzheimer's disease (DOID_10652):\n\n| protein | variantCount |\n|---|---|\n| http://purl.uniprot.org/uniprot/P02649 | 32 |\n| http://purl.uniprot.org/uniprot/P05067 | 13 |\n| http://purl.uniprot.org/uniprot/P49768 | 11 |\n| http://purl.uniprot.org/uniprot/Q13492 | 9 |\n| http://purl.uniprot.org/uniprot/Q92673 | 8 |\n| http://purl.uniprot.org/uniprot/P17927 | 6 |\n| http://purl.uniprot.org/uniprot/Q8IZY2 | 5 |\n| http://purl.uniprot.org/uniprot/P14735 | 4 |\n| http://purl.uniprot.org/uniprot/P35670 | 4 |\n| http://purl.uniprot.org/uniprot/Q9NZC2 | 4 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

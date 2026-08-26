@@ -1,0 +1,52 @@
+# CONTROL B -- no expansion: match the category word in the condition name.
+#
+# Identical to the answer key except that a string test on the condition's name stands in for the
+# hierarchy. The obvious fallback once control A returns nothing.
+#
+# Result: 10 rows (answer key: 15), and only 5 of them are right.
+#
+# This fails DIFFERENTLY from the cardiovascular control, and more starkly. There it invented a
+# row: "familial avascular necrosis of femoral head" matched because "a-vascular" contains
+# "vascular". Here there is no such false positive -- all 10 rows really are autoimmune diseases,
+# and all 10 are direct subclasses of MONDO_0007179. The failure is pure RECALL, and it takes out
+# the entire head of the distribution:
+#
+#   * It KEEPS 5 of the true top 15 -- autoimmune hepatitis (20 datasets), autoimmune
+#     lymphoproliferative syndrome (19), autoimmune enteropathy (15), autoimmune polyendocrinopathy
+#     (14), autoimmune thrombocytopenic purpura (12) -- the five that happen to be spelled with
+#     the category word.
+#   * It MISSES the TEN LARGEST: systemic lupus erythematosus (594 datasets), systemic sclerosis
+#     (167), scleroderma (61), Sjogren syndrome (61), Graves disease (46), localized scleroderma
+#     (20), myasthenia gravis (16), MASS syndrome (15), cutaneous lupus erythematosus (12),
+#     discoid lupus erythematosus (11). Autoimmune diseases are named after the person who
+#     described them or the tissue they attack, never after the mechanism, so the word "autoimmune"
+#     appears in none of these names. The ontology is the only thing that knows they belong.
+#   * The table it returns is therefore topped by a condition with 20 datasets, when the real top
+#     row has 594 -- a thirty-fold error in the headline number, in a well-formed 10-row table
+#     that a reader has no way to tell is wrong.
+#
+# "immune" instead of "autoimmune" returns the same 10 rows.
+
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX bl:     <https://w3id.org/biolink/vocab/>
+
+SELECT ?conditionName ?condition
+       (COUNT(DISTINCT ?dataset) AS ?datasetCount)
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/nde> {
+    ?dataset   schema:healthCondition ?condition .
+    ?condition schema:name            ?conditionName .
+
+    # CONTROL B: pick the conditions by NAME instead of by hierarchy.
+    FILTER(CONTAINS(LCASE(STR(?conditionName)), "autoimmune"))
+  }
+
+  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {
+    ?assoc a          bl:DiseaseToPhenotypicFeatureAssociation ;
+           bl:subject ?condition .
+  }
+}
+GROUP BY ?condition ?conditionName
+ORDER BY DESC(?datasetCount) ASC(?condition)
+LIMIT 15

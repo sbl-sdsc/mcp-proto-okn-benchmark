@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-exact_metabolic",
+  "wall_s": 54.02,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted. Restricting strictly to the exact term \"inborn errors of metabolism\" (MONDO_0019052, no expansion to subtypes/descendants), the disease has 257 distinct EHR-derived phenotypic features in oard-kg but zero curated phenotype associations (has_phenotype/has_onset/has_mode_of_inheritance) in rdkg — only related_to/subclass_of links to subtype diseases exist there. Since no disease satisfies both criteria under the exact-term constraint, I submitted the header row only, as an empty result.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,122 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX schema: <http://schema.org/>\n\nSELECT ?conditionName ?condition (COUNT(DISTINCT ?dataset) AS ?datasetCount)\nWHERE {\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\n    ?condition rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0004995> .\n  }\n  GRAPH <https://purl.org/okn/frink/kg/nde> {\n    ?dataset a schema:Dataset ;\n             schema:healthCondition ?condition .\n\n    ?condition schema:name ?conditionName .\n  }\n}\nGROUP BY ?condition ?conditionName\nORDER BY DESC(?datasetCount) ASC(?conditionName) ASC(?condition)\nLIMIT 20",
+  "answer_key_digest": "083f52b308f0a160",
+  "tags": [
+    "nde",
+    "ubergraph"
+  ],
+  "id": "nde_single",
+  "ok": true,
+  "row_count": 20,
+  "elapsed_s": 0.48,
+  "error": null,
+  "vars": [
+    "conditionName",
+    "condition",
+    "datasetCount"
+  ],
+  "rows": [
+    {
+      "conditionName": "cardiac arrest",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0000745",
+      "datasetCount": 1409
+    },
+    {
+      "conditionName": "atrial fibrillation",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0004981",
+      "datasetCount": 1096
+    },
+    {
+      "conditionName": "heart disorder",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005267",
+      "datasetCount": 967
+    },
+    {
+      "conditionName": "atherosclerosis",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005311",
+      "datasetCount": 859
+    },
+    {
+      "conditionName": "hypertensive disorder",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005044",
+      "datasetCount": 793
+    },
+    {
+      "conditionName": "heart failure",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005252",
+      "datasetCount": 677
+    },
+    {
+      "conditionName": "myocardial infarction",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005068",
+      "datasetCount": 525
+    },
+    {
+      "conditionName": "stroke disorder",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005098",
+      "datasetCount": 520
+    },
+    {
+      "conditionName": "cardiovascular disorder",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0004995",
+      "datasetCount": 447
+    },
+    {
+      "conditionName": "cardiomyopathy",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0004994",
+      "datasetCount": 384
+    },
+    {
+      "conditionName": "coronary artery disorder",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005010",
+      "datasetCount": 382
+    },
+    {
+      "conditionName": "ischemic disease",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005053",
+      "datasetCount": 259
+    },
+    {
+      "conditionName": "hypotensive disorder",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005468",
+      "datasetCount": 219
+    },
+    {
+      "conditionName": "dilated cardiomyopathy",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005021",
+      "datasetCount": 215
+    },
+    {
+      "conditionName": "pulmonary hypertension",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005149",
+      "datasetCount": 162
+    },
+    {
+      "conditionName": "preeclampsia",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005081",
+      "datasetCount": 144
+    },
+    {
+      "conditionName": "multifocal atrial tachycardia",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0017988",
+      "datasetCount": 143
+    },
+    {
+      "conditionName": "Kaposi's sarcoma",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005055",
+      "datasetCount": 123
+    },
+    {
+      "conditionName": "brain ischemia",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005299",
+      "datasetCount": 108
+    },
+    {
+      "conditionName": "situs inversus",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0010029",
+      "datasetCount": 101
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+{
+  "id": "rdkg-expand_neurological",
+  "tier": "neurological",
+  "tags": [
+    "rdkg",
+    "gene-expression-atlas-okn"
+  ],
+  "skipped": false,
+  "error": null,
+  "diagnosis": "4/5 columns align; no counterpart for phenotypeCount; rows match on the remaining 4",
+  "runs": 3,
+  "attempted": 3,
+  "blocked": 0,
+  "blocked_reason": null,
+  "exact_count": 1,
+  "exact_rate": 0.3333,
+  "flaky": true,
+  "f1": 0.6444,
+  "ordered_exact": false,
+  "mean_queries": 21.7,
+  "mean_tool_calls": {
+    "get_descendants": 2.0,
+    "get_join_strategy": 1.0,
+    "get_schema": 2.0,
+    "query": 21.7,
+    "submit_csv": 0.7
+  },
+  "comparison": {
+    "strict": {
+      "exact": true,
+      "ordered_exact": true,
+      "jaccard": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "normalized": {
+      "exact": true,
+      "ordered_exact": true,
+      "jaccard": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "iri_normalized": true,
+    "reference_rows": 15,
+    "candidate_rows": 15,
+    "precision_digits": 6,
+    "numeric_rel_tol": 0.0005,
+    "numeric_snapped": true,
+    "cells_snapped": 0,
+    "columns": null,
+    "control": null
+  },
+  "metrics": {
+    "tools_used": [
+      "get_descendants",
+      "get_join_strategy",
+      "get_schema",
+      "query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_schema": 2,
+      "query": 20,
+      "get_join_strategy": 1,
+      "get_descendants": 1,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_schema",
+      "get_schema",
+      "query",
+      "get_join_strategy",
+      "query",
+      "query",
+      "query",
+      "query",
+      "get_descendants",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "submit_csv"
+    ],
+    "total_calls": 25,
+    "queries_run": 20,
+    "queries_ok": 19,
+    "queries_errored": 1,
+    "queries_introspective": 3,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {
+      "query": 2
+    },
+    "server_time_s": 321.8,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  },
+  "timing": {
+    "wall_s": 767.48,
+    "server_s": 381.48,
+    "agent_s": 386.0,
+    "reference_s": 1.4
+  },
+  "attempts": [
+    {
+      "index": 1,
+      "exact": true,
+      "ordered_exact": true,
+      "f1": 1.0,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": null,
+      "diagnosis": null,
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 15,
+        "candidate_rows": 15,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null,
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_descendants",
+          "get_join_strategy",
+          "get_schema",
+          "query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_schema": 2,
+          "query": 20,
+          "get_join_strategy": 1,
+          "get_descendants": 1,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_schema",
+          "query",
+          "get_join_strategy",
+          "query",
+          "query",
+          "query",
+          "query",
+          "get_descendants",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "submit_csv"
+        ],
+        "total_calls": 25,
+        "queries_run": 20,
+        "queries_ok": 19,
+        "queries_errored": 1,
+        "queries_introspective": 3,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {
+          "query": 2
+        },
+        "server_time_s": 321.8,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 653.8,
+        "server_s": 321.8,
+        "agent_s": 332.0
+      }
+    },
+    {
+      "index": 2,
+      "exact": false,
+      "ordered_exact": false,
+      "f1": 0.9333,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": null,
+      "diagnosis": "4/5 columns align; no counterpart for phenotypeCount; rows match on the remaining 4",
+      "comparison": {
+        "strict": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.875,
+          "precision": 0.9333,
+          "recall": 0.9333,
+          "f1": 0.9333
+        },
+        "normalized": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.875,
+          "precision": 0.9333,
+          "recall": 0.9333,
+          "f1": 0.9333
+        },
+        "iri_normalized": true,
+        "reference_rows": 15,
+        "candidate_rows": 15,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": {
+          "reference_columns": 5,
+          "candidate_columns": 5,
+          "aligned": 4,
+          "unaligned": [
+            "phenotypeCount"
+          ],
+          "named_in_candidate": [],
+          "exact_on_aligned": true,
+          "summary": "4/5 columns align; no counterpart for phenotypeCount; rows match on the remaining 4"
+        },
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_descendants",
+          "get_join_strategy",
+          "get_schema",
+          "query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_schema": 2,
+          "get_join_strategy": 1,
+          "query": 22,
+          "get_descendants": 4,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_schema",
+          "get_join_strategy",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "get_descendants",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "get_descendants",
+          "get_descendants",
+          "query",
+          "query",
+          "query",
+          "get_descendants",
+          "query",
+          "query",
+          "submit_csv"
+        ],
+        "total_calls": 30,
+        "queries_run": 22,
+        "queries_ok": 21,
+        "queries_errored": 1,
+        "queries_introspective": 5,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 403.59,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 748.6,
+        "server_s": 403.59,
+        "agent_s": 345.01
+      }
+    },
+    {
+      "index": 3,
+      "exact": false,
+      "ordered_exact": false,
+      "f1": 0.0,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": "agent timed out after 900.0s",
+      "diagnosis": null,
+      "comparison": null,
+      "metrics": {
+        "tools_used": [
+          "get_descendants",
+          "get_join_strategy",
+          "get_schema",
+          "query"
+        ],
+        "tool_calls": {
+          "get_schema": 2,
+          "get_join_strategy": 1,
+          "query": 23,
+          "get_descendants": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_schema",
+          "get_join_strategy",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "get_descendants",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query"
+        ],
+        "total_calls": 27,
+        "queries_run": 23,
+        "queries_ok": 21,
+        "queries_errored": 2,
+        "queries_introspective": 2,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 419.042,
+        "submitted": false,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 900.03,
+        "server_s": 419.042,
+        "agent_s": 480.99
+      }
+    }
+  ]
+}

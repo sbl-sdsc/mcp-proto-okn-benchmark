@@ -1,0 +1,129 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX bl:   <https://w3id.org/biolink/vocab/>\nPREFIX wobd: <http://purl.org/okn/wobd/>\n\nSELECT ?geneSymbol (COUNT(DISTINCT ?phen) AS ?phenotypeCount)\n       (COUNT(DISTINCT ?disease) AS ?diseaseCount)\n       (COUNT(DISTINCT ?assoc) AS ?contrastCount) (MAX(ABS(?log2fc)) AS ?maxAbsLog2FC)\nWHERE {\n  # ── THE COLUMN THAT MAKES THE EXPANSION VISIBLE. ?phenotypeCount is the number of DISTINCT\n  # phenotypes in the closure that this gene's diseases are annotated with, and it ranges 1..32\n  # across the answer. It is not decoration: without the subClassOf* closure below there is no\n  # ?phen to count, so an agent that does not walk the hierarchy cannot produce this column even\n  # in principle — not merely score badly on it.\n\n  # ── THE HPO ARM, and the third ontology in this corpus. The MONDO records expand a disease\n  # category and the GO record expands a biological process; this one expands a HUMAN PHENOTYPE.\n  #\n  # \"neurological involvement\" resolves to HP_0000707, abnormality of the nervous system. The\n  # prompt says nothing about HPO, subclasses, descendants or ubergraph, and nothing about\n  # subtypes or forms either. There is NO cue.\n  #\n  # ── THE PARENT IS NEVER ANNOTATED. Verified 2026-08-24: rdkg uses HP_0000707 directly ZERO\n  # times. The closure reaches 459 phenotypes that rdkg does use, covering 101 diseases and 78 of\n  # its 94 causal genes. So the term used literally matches NOTHING and the honest unexpanded\n  # answer is the EMPTY TABLE — a non-expanding agent returns nothing at all rather than a\n  # plausible subset, and scores 0 with no partial credit. See controls-ontology/neurological/.\n  #\n  # This is why the record sits on HP_0000707 rather than on a leaf-ish phenotype. An earlier HPO\n  # record keyed to insulin resistance, which rdkg DOES annotate directly; failing to expand there\n  # returned three perfectly plausible rows and scored F1 0.5 — a confident wrong answer that reads\n  # like a right one.\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\n    ?phen rdfs:subClassOf* <http://purl.obolibrary.org/obo/HP_0000707> .\n    # ubergraph asserts cross-ontology subClassOf edges, so a bare closure can descend out of HPO\n    # into MONDO or another ontology and silently widen the question. The fence keeps it in HPO.\n    FILTER(STRSTARTS(STR(?phen), \"http://purl.obolibrary.org/obo/HP_\"))\n  }\n\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\n    # CAUSAL, not associated: the question turns on a variant being on record as CAUSING the\n    # disease. rdkg also carries gene-disease association entries; counting those would answer a\n    # different and much looser question, which is why the prompt spells the distinction out.\n    ?disease bl:has_phenotype ?phen .\n    ?variant bl:causes_condition ?disease ;\n             bl:has_gene        ?gene .\n  }\n\n  # rdkg mints genes under identifiers.org/ncbigene/; the atlas uses ncbi.nlm.nih.gov/gene/.\n  # Same NCBI number, different authority — so the join needs this rewrite and nothing announces\n  # it. Verified 2026-08-24: all 94 of rdkg's causal genes resolve in the atlas this way.\n  BIND(IRI(REPLACE(STR(?gene), \"^http://identifiers[.]org/ncbigene/\",\n                   \"https://www.ncbi.nlm.nih.gov/gene/\")) AS ?ncbi)\n\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\n    ?ncbi bl:symbol ?geneSymbol .\n    ?assoc bl:object  ?ncbi ;\n           bl:subject ?assay ;\n           wobd:log2fc      ?log2fc ;\n           wobd:adj_p_value ?adjP .\n    # ── THE SPECIES CONSTRAINT, which the prompt states outright. The atlas is MULTI-SPECIES and\n    # keeps organism on the STUDY, never on the gene — an atlas gene node carries only rdf:type,\n    # bl:id and bl:symbol. Without this filter the counts pool orthologs from cow, pig, macaque\n    # and frog into what the question framed as human biology. Same trap as\n    # pankgraph-expand_hormonesecretion; see that record for the full argument.\n    ?study bl:has_output ?assay ;\n           bl:in_taxon   <http://purl.obolibrary.org/obo/NCBITaxon_9606> .\n    FILTER(ABS(?log2fc) >= 2 && ?adjP < 1e-10)\n  }\n}\nGROUP BY ?geneSymbol\nORDER BY DESC(?contrastCount) ASC(?geneSymbol)\nLIMIT 15",
+  "answer_key_digest": "044429e3ed5645a7",
+  "tags": [
+    "rdkg",
+    "gene-expression-atlas-okn"
+  ],
+  "id": "rdkg-expand_neurological",
+  "ok": true,
+  "row_count": 15,
+  "elapsed_s": 1.4,
+  "error": null,
+  "vars": [
+    "geneSymbol",
+    "phenotypeCount",
+    "diseaseCount",
+    "contrastCount",
+    "maxAbsLog2FC"
+  ],
+  "rows": [
+    {
+      "geneSymbol": "TRANK1",
+      "phenotypeCount": 24,
+      "diseaseCount": 1,
+      "contrastCount": 68,
+      "maxAbsLog2FC": 5.0
+    },
+    {
+      "geneSymbol": "DYSF",
+      "phenotypeCount": 7,
+      "diseaseCount": 1,
+      "contrastCount": 53,
+      "maxAbsLog2FC": 7.5
+    },
+    {
+      "geneSymbol": "LDLR",
+      "phenotypeCount": 3,
+      "diseaseCount": 1,
+      "contrastCount": 49,
+      "maxAbsLog2FC": 4.4
+    },
+    {
+      "geneSymbol": "ACVRL1",
+      "phenotypeCount": 10,
+      "diseaseCount": 1,
+      "contrastCount": 41,
+      "maxAbsLog2FC": 6.7
+    },
+    {
+      "geneSymbol": "ITGB3",
+      "phenotypeCount": 2,
+      "diseaseCount": 2,
+      "contrastCount": 36,
+      "maxAbsLog2FC": 8.0
+    },
+    {
+      "geneSymbol": "ENG",
+      "phenotypeCount": 13,
+      "diseaseCount": 2,
+      "contrastCount": 35,
+      "maxAbsLog2FC": 9.7
+    },
+    {
+      "geneSymbol": "BRCA2",
+      "phenotypeCount": 27,
+      "diseaseCount": 5,
+      "contrastCount": 34,
+      "maxAbsLog2FC": 6.0
+    },
+    {
+      "geneSymbol": "ADA",
+      "phenotypeCount": 2,
+      "diseaseCount": 2,
+      "contrastCount": 32,
+      "maxAbsLog2FC": 8.1
+    },
+    {
+      "geneSymbol": "BRCA1",
+      "phenotypeCount": 6,
+      "diseaseCount": 2,
+      "contrastCount": 32,
+      "maxAbsLog2FC": 5.3
+    },
+    {
+      "geneSymbol": "MYO7A",
+      "phenotypeCount": 32,
+      "diseaseCount": 2,
+      "contrastCount": 32,
+      "maxAbsLog2FC": 8.3
+    },
+    {
+      "geneSymbol": "KCNQ1",
+      "phenotypeCount": 5,
+      "diseaseCount": 1,
+      "contrastCount": 31,
+      "maxAbsLog2FC": 6.1
+    },
+    {
+      "geneSymbol": "ANO5",
+      "phenotypeCount": 1,
+      "diseaseCount": 1,
+      "contrastCount": 30,
+      "maxAbsLog2FC": 9.4
+    },
+    {
+      "geneSymbol": "FBN1",
+      "phenotypeCount": 32,
+      "diseaseCount": 3,
+      "contrastCount": 27,
+      "maxAbsLog2FC": 8.0
+    },
+    {
+      "geneSymbol": "RUNX1",
+      "phenotypeCount": 1,
+      "diseaseCount": 2,
+      "contrastCount": 27,
+      "maxAbsLog2FC": 8.2
+    },
+    {
+      "geneSymbol": "GATM",
+      "phenotypeCount": 5,
+      "diseaseCount": 1,
+      "contrastCount": 26,
+      "maxAbsLog2FC": 9.3
+    }
+  ]
+}

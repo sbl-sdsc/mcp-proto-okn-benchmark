@@ -1,0 +1,359 @@
+{
+  "id": "nde-expand_autoimmune",
+  "tier": "autoimmune",
+  "tags": [
+    "nde",
+    "oard-kg"
+  ],
+  "skipped": false,
+  "error": null,
+  "diagnosis": "reproduces autoimmune/B-keyword-matching; 0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0",
+  "runs": 3,
+  "attempted": 3,
+  "blocked": 0,
+  "blocked_reason": null,
+  "exact_count": 0,
+  "exact_rate": 0.0,
+  "flaky": false,
+  "f1": 0.2,
+  "ordered_exact": false,
+  "mean_queries": 11.3,
+  "mean_tool_calls": {
+    "get_schema": 2.0,
+    "multi_graph_query": 1.0,
+    "query": 10.3,
+    "submit_csv": 0.7
+  },
+  "comparison": {
+    "strict": {
+      "exact": false,
+      "ordered_exact": false,
+      "jaccard": 0.25,
+      "precision": 0.5,
+      "recall": 0.3333,
+      "f1": 0.4
+    },
+    "normalized": {
+      "exact": false,
+      "ordered_exact": false,
+      "jaccard": 0.25,
+      "precision": 0.5,
+      "recall": 0.3333,
+      "f1": 0.4
+    },
+    "iri_normalized": true,
+    "reference_rows": 15,
+    "candidate_rows": 10,
+    "precision_digits": 6,
+    "numeric_rel_tol": 0.0005,
+    "numeric_snapped": true,
+    "cells_snapped": 0,
+    "columns": {
+      "reference_columns": 3,
+      "candidate_columns": 3,
+      "aligned": 0,
+      "unaligned": [
+        "conditionName",
+        "condition",
+        "datasetCount"
+      ],
+      "named_in_candidate": [],
+      "exact_on_aligned": false,
+      "summary": "0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0"
+    },
+    "control": "autoimmune/B-keyword-matching"
+  },
+  "metrics": {
+    "tools_used": [
+      "get_schema",
+      "multi_graph_query",
+      "query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_schema": 2,
+      "multi_graph_query": 1,
+      "query": 1,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_schema",
+      "get_schema",
+      "multi_graph_query",
+      "query",
+      "submit_csv"
+    ],
+    "total_calls": 5,
+    "queries_run": 2,
+    "queries_ok": 2,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 3.069,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  },
+  "timing": {
+    "wall_s": 239.08,
+    "server_s": 126.51,
+    "agent_s": 112.57,
+    "reference_s": 5.25
+  },
+  "attempts": [
+    {
+      "index": 1,
+      "exact": false,
+      "ordered_exact": false,
+      "f1": 0.4,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": null,
+      "diagnosis": "reproduces autoimmune/B-keyword-matching; 0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0",
+      "comparison": {
+        "strict": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.25,
+          "precision": 0.5,
+          "recall": 0.3333,
+          "f1": 0.4
+        },
+        "normalized": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.25,
+          "precision": 0.5,
+          "recall": 0.3333,
+          "f1": 0.4
+        },
+        "iri_normalized": true,
+        "reference_rows": 15,
+        "candidate_rows": 10,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": {
+          "reference_columns": 3,
+          "candidate_columns": 3,
+          "aligned": 0,
+          "unaligned": [
+            "conditionName",
+            "condition",
+            "datasetCount"
+          ],
+          "named_in_candidate": [],
+          "exact_on_aligned": false,
+          "summary": "0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0"
+        },
+        "control": "autoimmune/B-keyword-matching"
+      },
+      "metrics": {
+        "tools_used": [
+          "get_schema",
+          "multi_graph_query",
+          "query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_schema": 2,
+          "multi_graph_query": 1,
+          "query": 1,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_schema",
+          "multi_graph_query",
+          "query",
+          "submit_csv"
+        ],
+        "total_calls": 5,
+        "queries_run": 2,
+        "queries_ok": 2,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 3.069,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 73.8,
+        "server_s": 3.069,
+        "agent_s": 70.73
+      }
+    },
+    {
+      "index": 2,
+      "exact": false,
+      "ordered_exact": false,
+      "f1": 0.2,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": null,
+      "diagnosis": "0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0",
+      "comparison": {
+        "strict": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.1111,
+          "precision": 0.2,
+          "recall": 0.2,
+          "f1": 0.2
+        },
+        "normalized": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.1111,
+          "precision": 0.2,
+          "recall": 0.2,
+          "f1": 0.2
+        },
+        "iri_normalized": true,
+        "reference_rows": 15,
+        "candidate_rows": 15,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": {
+          "reference_columns": 3,
+          "candidate_columns": 3,
+          "aligned": 0,
+          "unaligned": [
+            "conditionName",
+            "condition",
+            "datasetCount"
+          ],
+          "named_in_candidate": [],
+          "exact_on_aligned": false,
+          "summary": "0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0"
+        },
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_schema",
+          "multi_graph_query",
+          "query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_schema": 2,
+          "multi_graph_query": 1,
+          "query": 23,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_schema",
+          "multi_graph_query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "submit_csv"
+        ],
+        "total_calls": 27,
+        "queries_run": 24,
+        "queries_ok": 24,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 14.683,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 205.18,
+        "server_s": 14.683,
+        "agent_s": 190.5
+      }
+    },
+    {
+      "index": 3,
+      "exact": false,
+      "ordered_exact": false,
+      "f1": 0.0,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": "no CSV submitted",
+      "diagnosis": null,
+      "comparison": null,
+      "metrics": {
+        "tools_used": [
+          "get_schema",
+          "multi_graph_query",
+          "query"
+        ],
+        "tool_calls": {
+          "get_schema": 2,
+          "query": 7,
+          "multi_graph_query": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_schema",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "multi_graph_query",
+          "query"
+        ],
+        "total_calls": 10,
+        "queries_run": 8,
+        "queries_ok": 4,
+        "queries_errored": 4,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 361.765,
+        "submitted": false,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": "3 consecutive upstream failures, last: Timed out while waiting for response to ClientRequest. Waited 120.0 seconds."
+      },
+      "timing": {
+        "wall_s": 438.25,
+        "server_s": 361.765,
+        "agent_s": 76.49
+      }
+    }
+  ]
+}

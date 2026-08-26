@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_single",
+  "wall_s": 38.9,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted. The qualifying assay was `OSD-244-57da8b7ca3c3b4af08d72a00029a2c70` (Space Flight vs Ground Control, both \"~30 day / Upon euthanasia / On Earth\"), the only Space-Flight-first comparison whose two groups differ solely by the spaceflight/ground-control label.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

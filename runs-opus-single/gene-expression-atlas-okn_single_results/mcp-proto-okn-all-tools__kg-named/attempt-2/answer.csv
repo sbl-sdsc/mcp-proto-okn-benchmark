@@ -1,0 +1,11 @@
+gene_symbol,gene_iri,log2_fold_change,adjusted_p_value
+IL36A,https://www.ncbi.nlm.nih.gov/gene/27179,10.7,0.0
+DEFB4A,https://www.ncbi.nlm.nih.gov/gene/1673,10.2,8.52931e-255
+SPRR2C,https://www.ncbi.nlm.nih.gov/gene/6702,9.4,0.0
+IL19,https://www.ncbi.nlm.nih.gov/gene/29949,9.3,4.21523e-185
+PI3,https://www.ncbi.nlm.nih.gov/gene/5266,8.9,0.0
+AC130360.2,https://www.ncbi.nlm.nih.gov/gene/3332,8.6,2.07047e-168
+HSPD1P3,https://www.ncbi.nlm.nih.gov/gene/3332,8.6,2.07047e-168
+CLEC3A,https://www.ncbi.nlm.nih.gov/gene/10143,8.5,1.57593e-98
+DEFB4B,https://www.ncbi.nlm.nih.gov/gene/100289462,8.3,4.88314e-96
+VNN3,https://www.ncbi.nlm.nih.gov/gene/55350,8.3,0.0

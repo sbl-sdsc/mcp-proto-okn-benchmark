@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "wall_s": 182.6,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted. The CSV contains the top 15 musculoskeletal-system diseases (MONDO_0002081 descendants) that have both HPO phenotype annotations in rdkg and at least one curated biomarker in biomarkerkg (diagnostic for / monitors status of / prognostic for / indicates risk of developing), ranked by distinct phenotype count with IRI as tiebreaker. 39 diseases met both criteria overall.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "prokn_single",
+  "wall_s": 172.97,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've queried the prokn knowledge graph and identified the proteins carrying natural sequence variants recorded as causing Alzheimer's disease. \n\nThe results show **8 proteins** with Alzheimer's-associated variants (fewer than the requested 10 exist in this knowledge graph), ordered by descending variant count and then by protein IRI:\n\n- **O43914**: 8 distinct variants (highest count)\n- **P10636** and **P49768**: 2 variants each  \n- **C0HM83, P05067, P49810, P53804, Q8IV08**: 1 variant each\n\nThe variants were identified by searching for natural sequence variant annotations whose descriptions, categories, or comments mention \"Alzheimer's disease\".",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

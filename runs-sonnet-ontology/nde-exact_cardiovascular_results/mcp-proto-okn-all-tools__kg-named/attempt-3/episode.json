@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 257.82,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted an empty result (header row only): for the exact disease term \"cardiovascular disease\" (MONDO_0004995), NDE has 447 catalogued datasets, but oard-kg contains no triples referencing that exact term at all (no disease-to-phenotypic-feature associations), so no condition satisfies both criteria without expanding to subtypes/descendants.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

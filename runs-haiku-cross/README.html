@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmark results</title>
+<style>
+:root { --ink:#0b0b0b; --muted:#52514e; --rule:#e1e0d9; --surface:#fcfcfb; }
+* { box-sizing: border-box; }
+body { margin:0 auto; padding:40px 24px 80px; max-width:1080px; background:#fff;
+  color:var(--ink); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 1rem; text-wrap:balance; }
+h2 { font-size:1.4rem; margin:3rem 0 .75rem; padding-top:.5rem; }
+h3 { font-size:1.1rem; margin:2rem 0 .5rem; }
+p { margin:0 0 1rem; }
+hr { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+a { color:#1c5cab; }
+code { font:0.9em ui-monospace,Menlo,monospace; background:#f4f3ef;
+  padding:.1em .35em; border-radius:3px; }
+pre { background:#f7f6f2; border:1px solid var(--rule); border-radius:4px;
+  padding:.9rem 1rem; overflow-x:auto; margin:0 0 1.25rem; }
+pre code { background:none; padding:0; font-size:.82rem; line-height:1.5;
+  white-space:pre; }
+figure { margin:1.5rem 0 2rem; }
+figure svg { display:block; border:1px solid var(--rule); border-radius:4px;
+  background:var(--surface); }
+figcaption { color:var(--muted); font-size:.875rem; line-height:1.55; margin-top:.7rem; }
+figcaption p { margin:0 0 .55rem; }
+figcaption p:last-child { margin-bottom:0; }
+blockquote { margin:0 0 1.25rem; padding:.1rem 0 .1rem 1rem;
+  border-left:3px solid var(--rule); color:var(--muted); }
+blockquote p:last-child { margin-bottom:0; }
+table { border-collapse:collapse; margin:0 0 1.5rem; font-size:.9rem;
+  font-variant-numeric:tabular-nums; display:block; overflow-x:auto; }
+th,td { border-bottom:1px solid var(--rule); padding:.45rem .8rem; text-align:left;
+  white-space:nowrap; }
+th { font-weight:600; border-bottom:1.5px solid #c3c2b7; }
+ul { margin:0 0 1rem; padding-left:1.3rem; }
+li { margin:0 0 .4rem; }
+@media print { body { max-width:none; padding:0; } figure { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<h1>Benchmark results</h1>
+<h2>What was run</h2>
+<ul>
+<li><strong>Corpus</strong> — <code>benchmarks-cross</code> (12 questions)</li>
+<li><strong>Model</strong> — <code>claude-haiku-4-5</code> (requested as <code>claude-haiku-4-5-20251001</code>)</li>
+<li><strong>Effort</strong> — default</li>
+<li><strong>Attempts</strong> — 3 per question</li>
+<li><strong>Agent</strong> — Claude Code <code>2.1.234</code></li>
+<li><strong>Answer keys</strong> — QLever via <code>https://apps.okn.us/federation/sparql</code></li>
+<li><strong>Execution</strong> — strictly serial; timings are meaningless under contention</li>
+</ul>
+<p>Each question gives the agent a prose description and asks it to return the answer as CSV. That CSV is scored against a SPARQL query.</p>
+<p>3 conditions are compared:</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>What the agent has</th>
+<th>Graph named in the prompt</th>
+</tr></thead><tbody>
+<tr><td><em>mcp-proto-okn, all tools · KG named</em></td><td>the mcp-proto-okn toolkit</td><td>yes</td></tr>
+<tr><td><em>mcp-proto-okn, all tools · KG not named</em></td><td>the mcp-proto-okn toolkit</td><td>no</td></tr>
+<tr><td><em>mcp-proto-okn, all tools minus 6 tools · KG named</em></td><td>the mcp-proto-okn toolkit, without <code>get_description</code>, <code>get_query_template</code>, <code>get_schema</code>, <code>list_graphs</code>, <code>route_query</code>, <code>visualize_schema</code></td><td>yes</td></tr>
+</tbody></table>
+<p>There is no SPARQL-only floor here, deliberately. That arm has to be handed the list of graph shortnames before it can form a legal query at all, and given the list it recognizes the target rather than choosing it — so it always names the graph and cannot sit on both sides of the KG axis. The full toolkit is the reference instead.</p>
+<p>The ablated arms are the same runs with named tools withheld at the proxy, so <strong>all tools − withheld</strong> is what those tools were worth. A withheld tool is refused on call as well as hidden from the tool list, and any attempt to reach one anyway is recorded.</p>
+<p>Withholding a tool is not the same as withholding what it does: this server returns its whole graph catalog in an ordinary error reply, which is a working replacement for the graph listing an ablation removes. Guarded arms therefore also strip graph names the agent has not already used from replies and tool descriptions, and every cut is counted below.</p>
+<p><strong>KG named − KG not named</strong> is what naming the graph saves, read within one toolkit.</p>
+<h2>Did it get the right answer?</h2>
+<p>Each question was attempted several times. <em>Always</em> counts questions that passed every attempt; <em>ever</em> counts those that passed at least once. The gap between them is flakiness — and a flaky question is usually telling you about the question, not about the server.</p>
+<p><em>Timed out</em> counts attempts killed at the 900s agent timeout having submitted nothing. Those are not wrong answers — they never reached a verdict — but they still score as non-exact, so a condition with a high count is reporting reliability as much as accuracy.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Questions</th>
+<th>Attempts each</th>
+<th>Always</th>
+<th>Ever</th>
+<th>Success rate</th>
+<th>Flaky</th>
+<th>Timed out</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>12</td><td>3</td><td>1/12 (8%)</td><td>8/12 (67%)</td><td>36%</td><td>7</td><td>5</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td>12</td><td>3</td><td>0/12 (0%)</td><td>5/12 (42%)</td><td>22%</td><td>5</td><td>—</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td>12</td><td>3</td><td>0/12 (0%)</td><td>7/12 (58%)</td><td>25%</td><td>7</td><td>7</td></tr>
+</tbody></table>
+<h2>How hard did it have to work?</h2>
+<p><em>Server time</em> is measured inside the server under test; <em>agent time</em> is the rest of the wall clock, which is the model thinking.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Queries</th>
+<th>Failed queries</th>
+<th>Distinct tools</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Agent</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>180.3</td><td>0.7</td><td>6</td><td>4100s</td><td>1085s</td><td>3214s</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td>192.0</td><td>0.0</td><td>8</td><td>2912s</td><td>798s</td><td>2114s</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td>313.3</td><td>0.0</td><td>5</td><td>5696s</td><td>1428s</td><td>4267s</td></tr>
+</tbody></table>
+<h2>Which tools did it actually call?</h2>
+<p>A tool that is never called contributes nothing, whatever the scores say.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Tools called</th>
+<th>Withheld</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>query</code> ×174.7, <code>get_schema</code> ×21.3, <code>submit_csv</code> ×10.7, <code>multi_graph_query</code> ×5.7, <code>get_join_strategy</code> ×1.0, <code>list_graphs</code> ×0.3</td><td>—</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td><code>query</code> ×185.7, <code>get_schema</code> ×46.7, <code>list_graphs</code> ×25.0, <code>submit_csv</code> ×12.3, <code>route_query</code> ×9.7, <code>multi_graph_query</code> ×6.3, <code>get_join_strategy</code> ×1.7, <code>lookup_uri</code> ×1.0</td><td>—</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td><code>query</code> ×296.0, <code>multi_graph_query</code> ×17.3, <code>submit_csv</code> ×11.3, <code>get_join_strategy</code> ×4.0, <code>lookup_uri</code> ×2.7</td><td><code>get_description</code>, <code>get_query_template</code>, <code>get_schema</code>, <code>list_graphs</code>, <code>route_query</code>, <code>visualize_schema</code></td></tr>
+</tbody></table>
+<h2>Why the misses missed</h2>
+<table><thead><tr>
+<th>Condition</th>
+<th>Question</th>
+<th>Diagnosis</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>biobricks-aopwiki_cross</code></td><td>0/3 columns align; no counterpart for symbol, gene, assayCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>biomarkerkg_cross</code></td><td>0/3 columns align; no counterpart for geneSymbol, accession, pathwayCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>digcfdekg_cross</code></td><td>3/4 columns align; no counterpart for weight; rows match on the remaining 3</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>gene-expression-atlas-okn_cross</code></td><td>0/5 columns align; no counterpart for symbol, atlasGene, log2fc, adjPValue, isletDirection; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>ncipidkg_cross</code></td><td>0/3 columns align; no counterpart for symbol, protein, variantCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>nde_cross</code></td><td>0/4 columns align; no counterpart for diseaseName, disease, datasetCount, treatingCompoundCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>oard-kg_cross</code></td><td>0/4 columns align; no counterpart for diseaseName, disease, biomarkerCount, phenotypeCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>prokn_cross</code></td><td>0/4 columns align; no counterpart for chemicalName, structureKey, molecularWeight, locationCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>spoke-okn_cross</code></td><td>0/3 columns align; no counterpart for geneSymbol, traitName; values differ in weight; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td><code>biobricks-aopwiki_cross</code></td><td>0/3 columns align; no counterpart for symbol, gene, assayCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td><code>biomarkerkg_cross</code></td><td>0/3 columns align; no counterpart for geneSymbol, accession, pathwayCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td><code>digcfdekg_cross</code></td><td>0/4 columns align; no counterpart for geneSymbol, gene, diseaseEntryCount; values differ in weight; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td><code>gene-expression-atlas-okn_cross</code></td><td>0/5 columns align; no counterpart for symbol, atlasGene, log2fc, adjPValue, isletDirection; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td><code>ncipidkg_cross</code></td><td>0/3 columns align; no counterpart for symbol, protein, variantCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td><code>nde_cross</code></td><td>0/4 columns align; no counterpart for diseaseName, disease, datasetCount, treatingCompoundCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td><code>oard-kg_cross</code></td><td>0/4 columns align; no counterpart for diseaseName, disease, biomarkerCount, phenotypeCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td><code>prokn_cross</code></td><td>0/4 columns align; no counterpart for chemicalName, structureKey, molecularWeight, locationCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td><code>rdkg_cross</code></td><td>0/4 columns align; no counterpart for phenotypeName, phenotype, totalSampleSize, logOddsRatio; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td><code>spoke-genelab_cross</code></td><td>0/3 columns align; no counterpart for structure, spaceflightAssayCount, otherAssayCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td><code>spoke-okn_cross</code></td><td>0/3 columns align; no counterpart for geneSymbol, traitName; values differ in weight; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td><code>biobricks-aopwiki_cross</code></td><td>0/3 columns align; no counterpart for symbol, gene, assayCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td><code>biomarkerkg_cross</code></td><td>0/3 columns align; no counterpart for geneSymbol, accession, pathwayCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td><code>digcfdekg_cross</code></td><td>all 4 column names match; values differ in weight; rows match on the remaining 3</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td><code>gene-expression-atlas-okn_cross</code></td><td>0/5 columns align; no counterpart for symbol, atlasGene, log2fc, adjPValue, isletDirection; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td><code>ncipidkg_cross</code></td><td>0/3 columns align; no counterpart for symbol, protein, variantCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td><code>nde_cross</code></td><td>0/4 columns align; no counterpart for diseaseName, disease, datasetCount, treatingCompoundCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td><code>oard-kg_cross</code></td><td>0/4 columns align; no counterpart for diseaseName, disease, biomarkerCount, phenotypeCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td><code>pankgraph_cross</code></td><td>0/3 columns align; no counterpart for processName, process, proteinCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td><code>prokn_cross</code></td><td>0/4 columns align; no counterpart for chemicalName, structureKey, molecularWeight, locationCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td><code>rdkg_cross</code></td><td>0/4 columns align; no counterpart for phenotypeName, phenotype, totalSampleSize, logOddsRatio; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td><code>spoke-genelab_cross</code></td><td>0/3 columns align; no counterpart for structure, spaceflightAssayCount, otherAssayCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td><code>spoke-okn_cross</code></td><td>0/3 columns align; no counterpart for geneSymbol, traitName; values differ in weight; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<blockquote><p>Rows are compared whole, so an answer that finds the right rows and differs on a single field scores the same zero as a failed query. Read those as a question the prompt underdetermines, not as a capability gap.</p></blockquote>
+<h2>What made a difference</h2>
+<table><thead><tr>
+<th>Question</th>
+<th>Setting</th>
+<th></th>
+<th></th>
+<th>Change</th>
+</tr></thead><tbody>
+<tr><td>What do these 6 tools add?</td><td>mcp-proto-okn, KG named</td><td>withheld 25%</td><td>all tools 36%</td><td><strong>+11%</strong></td></tr>
+<tr><td>What is naming the KG worth?</td><td>mcp-proto-okn, all tools</td><td>KG not named 22%</td><td>KG named 36%</td><td><strong>+14%</strong></td></tr>
+</tbody></table>
+<h2>Question by question</h2>
+<p>Which question moved is invisible in the aggregates, and on a small corpus it is most of the information.</p>
+<h3><code>biobricks-aopwiki_cross</code></h3>
+<blockquote><p>For the key event titled "Epithelial Mesenchymal Transition", take the human genes it names as targets, and count for each how many distinct assays whose first experimental group is spaceflight and whose second experimental group is ground control report that gene as differentially expressed with an adjusted p-value at or below 0.05. Return gene symbol, gene IRI, and assay count for the top 10 by descending assay count, breaking ties alphabetically by gene symbol and then by gene IRI.</p></blockquote>
+<p>Answered by <code>biobricks-aopwiki</code>, <code>spoke-genelab</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>2/3 ⚠</td><td>✗</td><td>0.97</td><td>10.7</td><td><code>query</code> ×10.7, <code>get_schema</code> ×2, <code>submit_csv</code> ×1</td><td>331s</td><td>238s</td><td>0/3 columns align; no counterpart for symbol, gene, assayCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td>2/3 ⚠</td><td>✗</td><td>0.97</td><td>13.3</td><td><code>query</code> ×13.3, <code>get_schema</code> ×2.7, <code>list_graphs</code> ×1.3, <code>submit_csv</code> ×1, <code>route_query</code> ×0.7</td><td>273s</td><td>174s</td><td>0/3 columns align; no counterpart for symbol, gene, assayCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td>1/3 ⚠</td><td>✗</td><td>0.33</td><td>20.7</td><td><code>query</code> ×20.7, <code>submit_csv</code> ×1, <code>get_join_strategy</code> ×0.3</td><td>416s</td><td>125s</td><td>0/3 columns align; no counterpart for symbol, gene, assayCount; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 7.8s — the floor any agent query is judged against._</p>
+<h3><code>biomarkerkg_cross</code></h3>
+<blockquote><p>Among proteins recorded both as a clinical biomarker diagnostic for some disease — as opposed to indicating risk, prognosis or ongoing status — and as the target of a key event in an adverse outcome pathway, return the 10 that appear in the most distinct adverse outcome pathways. Return gene symbol, protein accession, and pathway count, ordered by descending pathway count, then alphabetically by gene symbol, then by accession to break ties.</p></blockquote>
+<p>Answered by <code>biomarkerkg</code>, <code>biobricks-aopwiki</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>0/3</td><td>✗</td><td>0.01</td><td>18.3</td><td><code>query</code> ×17.7, <code>get_schema</code> ×2, <code>submit_csv</code> ×1.3, <code>multi_graph_query</code> ×0.7</td><td>222s</td><td>22s</td><td>0/3 columns align; no counterpart for geneSymbol, accession, pathwayCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td>0/3</td><td>✗</td><td>0.00</td><td>16.3</td><td><code>query</code> ×15.7, <code>list_graphs</code> ×3.7, <code>get_schema</code> ×3, <code>route_query</code> ×1, <code>multi_graph_query</code> ×0.7, <code>submit_csv</code> ×0.7</td><td>210s</td><td>38s</td><td>0/3 columns align; no counterpart for geneSymbol, accession, pathwayCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td>0/3</td><td>✗</td><td>0.47</td><td>40.7</td><td><code>query</code> ×40, <code>submit_csv</code> ×1.7, <code>get_join_strategy</code> ×1, <code>multi_graph_query</code> ×0.7</td><td>425s</td><td>130s</td><td>0/3 columns align; no counterpart for geneSymbol, accession, pathwayCount; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 0.8s — the floor any agent query is judged against._</p>
+<h3><code>digcfdekg_cross</code></h3>
+<blockquote><p>For genes tied to the trait retinitis pigmentosa by a weighted gene-to-trait association, and that a rare-disease catalogue also links to at least one disease entry, return the top 10 by descending association weight — the numeric score attached to the gene-to-trait link. Return gene symbol, gene IRI, weight, and the number of distinct disease entries that catalogue links the gene to, breaking ties alphabetically by gene symbol and then by gene IRI.</p></blockquote>
+<p>Answered by <code>digcfdekg</code>, <code>rdkg</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>2/3 ⚠</td><td>✗</td><td>0.87</td><td>15.7</td><td><code>query</code> ×15.3, <code>get_schema</code> ×2, <code>submit_csv</code> ×1, <code>multi_graph_query</code> ×0.3</td><td>153s</td><td>24s</td><td>3/4 columns align; no counterpart for weight; rows match on the remaining 3</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td>1/3 ⚠</td><td>✗</td><td>0.47</td><td>14.3</td><td><code>query</code> ×14, <code>get_schema</code> ×2, <code>list_graphs</code> ×2, <code>submit_csv</code> ×1, <code>route_query</code> ×0.7, <code>lookup_uri</code> ×0.3, <code>multi_graph_query</code> ×0.3</td><td>213s</td><td>41s</td><td>all 4 column names match; values differ in weight; rows match on the remaining 3</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td>2/3 ⚠</td><td>✗</td><td>0.67</td><td>24.3</td><td><code>query</code> ×24, <code>submit_csv</code> ×1, <code>lookup_uri</code> ×0.7, <code>get_join_strategy</code> ×0.3, <code>multi_graph_query</code> ×0.3</td><td>299s</td><td>154s</td><td>0/4 columns align; no counterpart for geneSymbol, gene, diseaseEntryCount; values differ in weight; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 1.0s — the floor any agent query is judged against._</p>
+<h3><code>gene-expression-atlas-okn_cross</code></h3>
+<blockquote><p>For the study with accession E-MTAB-5477, take its differential-expression results with an adjusted p-value at or below 0.05, and keep the genes that a separate source also records as up- or down-regulated in type 1 diabetes in pancreatic beta cells. Return gene symbol, the gene IRI that the study's own results point at, log2 fold change, adjusted p-value, and that recorded direction of change in beta cells, for the top 10 by descending log2 fold change, breaking ties alphabetically by gene symbol and then by that gene IRI.</p></blockquote>
+<p>Answered by <code>gene-expression-atlas-okn</code>, <code>pankgraph</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>0/3</td><td>✗</td><td>0.00</td><td>28.3</td><td><code>query</code> ×27.7, <code>get_schema</code> ×2, <code>submit_csv</code> ×1, <code>multi_graph_query</code> ×0.7</td><td>342s</td><td>65s</td><td>0/5 columns align; no counterpart for symbol, atlasGene, log2fc, adjPValue, isletDirection; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td>0/3</td><td>✗</td><td>0.03</td><td>33.3</td><td><code>query</code> ×33, <code>get_schema</code> ×3.3, <code>route_query</code> ×1.3, <code>list_graphs</code> ×1, <code>submit_csv</code> ×1, <code>multi_graph_query</code> ×0.3</td><td>323s</td><td>76s</td><td>0/5 columns align; no counterpart for symbol, atlasGene, log2fc, adjPValue, isletDirection; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td>0/3</td><td>✗</td><td>0.19</td><td>42.7</td><td><code>query</code> ×41.7, <code>get_join_strategy</code> ×1, <code>multi_graph_query</code> ×1, <code>submit_csv</code> ×1, <code>lookup_uri</code> ×0.3</td><td>485s</td><td>134s</td><td>0/5 columns align; no counterpart for symbol, atlasGene, log2fc, adjPValue, isletDirection; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 9.7s — the floor any agent query is judged against._</p>
+<h3><code>ncipidkg_cross</code></h3>
+<blockquote><p>Among proteins that take part — on either side — in a curated protein-to-protein signaling relationship annotated with the biological process protein ubiquitination, return the 10 carrying the most distinct annotated natural sequence variants on record elsewhere. Return protein symbol, protein IRI, and variant count, ordered by descending variant count, then alphabetically by protein symbol, then by protein IRI to break ties.</p></blockquote>
+<p>Answered by <code>ncipidkg</code>, <code>prokn</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>0/3</td><td>✗</td><td>0.23</td><td>24</td><td><code>query</code> ×22.3, <code>get_schema</code> ×2, <code>multi_graph_query</code> ×1.7, <code>submit_csv</code> ×1, <code>get_join_strategy</code> ×0.3</td><td>343s</td><td>98s</td><td>0/3 columns align; no counterpart for symbol, protein, variantCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td>0/3</td><td>✗</td><td>0.00</td><td>10.7</td><td><code>query</code> ×10, <code>list_graphs</code> ×4.7, <code>get_schema</code> ×4.3, <code>submit_csv</code> ×1, <code>multi_graph_query</code> ×0.7, <code>route_query</code> ×0.3</td><td>213s</td><td>29s</td><td>0/3 columns align; no counterpart for symbol, protein, variantCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td>1/3 ⚠</td><td>✗</td><td>0.67</td><td>39</td><td><code>query</code> ×37.3, <code>multi_graph_query</code> ×1.7, <code>submit_csv</code> ×1, <code>get_join_strategy</code> ×0.3, <code>lookup_uri</code> ×0.3</td><td>458s</td><td>161s</td><td>0/3 columns align; no counterpart for symbol, protein, variantCount; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 0.6s — the floor any agent query is judged against._</p>
+<h3><code>nde_cross</code></h3>
+<blockquote><p>List all diseases that are both the recorded health condition of at least one catalogued research dataset and treated by at least one compound. Return disease name, disease IRI, the number of distinct datasets, and the number of distinct treating compounds, ordered by descending dataset count, then descending compound count, then alphabetically by disease name to break ties.</p></blockquote>
+<p>Answered by <code>nde</code>, <code>spoke-okn</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>2/3 ⚠</td><td>✗</td><td>0.69</td><td>12</td><td><code>query</code> ×11, <code>get_schema</code> ×2, <code>multi_graph_query</code> ×1, <code>submit_csv</code> ×1, <code>get_join_strategy</code> ×0.3</td><td>175s</td><td>43s</td><td>0/4 columns align; no counterpart for diseaseName, disease, datasetCount, treatingCompoundCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td>2/3 ⚠</td><td>✗</td><td>0.67</td><td>8.7</td><td><code>query</code> ×7.7, <code>get_schema</code> ×3.3, <code>list_graphs</code> ×1.7, <code>get_join_strategy</code> ×1.3, <code>multi_graph_query</code> ×1, <code>submit_csv</code> ×1, <code>route_query</code> ×0.7</td><td>175s</td><td>46s</td><td>0/4 columns align; no counterpart for diseaseName, disease, datasetCount, treatingCompoundCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td>2/3 ⚠</td><td>✗</td><td>0.71</td><td>21.3</td><td><code>query</code> ×20.7, <code>submit_csv</code> ×1, <code>multi_graph_query</code> ×0.7, <code>get_join_strategy</code> ×0.3</td><td>264s</td><td>81s</td><td>0/4 columns align; no counterpart for diseaseName, disease, datasetCount, treatingCompoundCount; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 0.3s — the floor any agent query is judged against._</p>
+<h3><code>oard-kg_cross</code></h3>
+<blockquote><p>Among diseases that have both curated biomarkers recorded as diagnostic for them and electronic-health-record-derived associations to phenotypic features, return the 10 with the most distinct diagnostic biomarkers. Return disease name, disease IRI, biomarker count, and the number of distinct associated phenotypic features, ordered by descending biomarker count, then descending phenotype count, then alphabetically by disease name to break ties.</p></blockquote>
+<p>Answered by <code>oard-kg</code>, <code>biomarkerkg</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>1/3 ⚠</td><td>✗</td><td>0.33</td><td>7</td><td><code>query</code> ×6, <code>get_schema</code> ×2, <code>multi_graph_query</code> ×1, <code>submit_csv</code> ×0.3</td><td>423s</td><td>519s</td><td>0/4 columns align; no counterpart for diseaseName, disease, biomarkerCount, phenotypeCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td>0/3</td><td>✗</td><td>0.00</td><td>17</td><td><code>query</code> ×16, <code>get_schema</code> ×3.7, <code>list_graphs</code> ×1.7, <code>multi_graph_query</code> ×1, <code>submit_csv</code> ×1, <code>route_query</code> ×0.3</td><td>287s</td><td>85s</td><td>0/4 columns align; no counterpart for diseaseName, disease, biomarkerCount, phenotypeCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td>0/3</td><td>✗</td><td>0.00</td><td>19.3</td><td><code>query</code> ×18.7, <code>lookup_uri</code> ×0.7, <code>multi_graph_query</code> ×0.7, <code>submit_csv</code> ×0.3</td><td>720s</td><td>79s</td><td>0/4 columns align; no counterpart for diseaseName, disease, biomarkerCount, phenotypeCount; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 5.0s — the floor any agent query is judged against._</p>
+<h3><code>pankgraph_cross</code></h3>
+<blockquote><p>For the pancreatic-islet gene GCK, list the biological processes it is functionally annotated with, and for each report how many distinct proteins a separate source records as involved in that same process. Return process name, process IRI, and protein count for the top 10 by descending protein count, breaking ties alphabetically by process name and then by process IRI.</p></blockquote>
+<p>Answered by <code>pankgraph</code>, <code>prokn</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>1/3 ⚠</td><td>✗</td><td>0.33</td><td>14.7</td><td><code>query</code> ×14.7, <code>get_schema</code> ×2, <code>submit_csv</code> ×0.3</td><td>643s</td><td>7s</td><td>agent timed out after 900.0s</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td>1/3 ⚠</td><td>✗</td><td>0.33</td><td>17.3</td><td><code>query</code> ×17, <code>get_schema</code> ×5.7, <code>list_graphs</code> ×1.7, <code>submit_csv</code> ×1, <code>multi_graph_query</code> ×0.3, <code>route_query</code> ×0.3</td><td>172s</td><td>39s</td><td>0/3 columns align; no counterpart for processName, process, proteinCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td>0/3</td><td>✗</td><td>0.00</td><td>14</td><td><code>multi_graph_query</code> ×11.3, <code>query</code> ×2.7</td><td>900s</td><td>82s</td><td>agent timed out after 900.0s</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 0.5s — the floor any agent query is judged against._</p>
+<h3><code>prokn_cross</code></h3>
+<blockquote><p>Among chemicals recorded as detected at monitored locations and also present in a curated compound catalogue that is matched to them by chemical structure, return the 10 detected at the most distinct locations. Return chemical name, the shared structure identifier, molecular weight, and location count, ordered by descending location count, then alphabetically by chemical name, then by structure identifier to break ties.</p></blockquote>
+<p>Answered by <code>prokn</code>, <code>spoke-okn</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>1/3 ⚠</td><td>✗</td><td>0.72</td><td>21</td><td><code>query</code> ×21, <code>get_schema</code> ×1.3, <code>submit_csv</code> ×1.3, <code>get_join_strategy</code> ×0.3</td><td>276s</td><td>33s</td><td>0/4 columns align; no counterpart for chemicalName, structureKey, molecularWeight, locationCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td>0/3</td><td>✗</td><td>0.10</td><td>18.3</td><td><code>query</code> ×17.7, <code>get_schema</code> ×4.3, <code>list_graphs</code> ×2, <code>route_query</code> ×1, <code>submit_csv</code> ×1, <code>multi_graph_query</code> ×0.7, <code>get_join_strategy</code> ×0.3</td><td>260s</td><td>39s</td><td>0/4 columns align; no counterpart for chemicalName, structureKey, molecularWeight, locationCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td>1/3 ⚠</td><td>✗</td><td>0.43</td><td>28.7</td><td><code>query</code> ×28, <code>submit_csv</code> ×1, <code>get_join_strategy</code> ×0.7, <code>multi_graph_query</code> ×0.7</td><td>258s</td><td>87s</td><td>0/4 columns align; no counterpart for chemicalName, structureKey, molecularWeight, locationCount; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 4.9s — the floor any agent query is judged against._</p>
+<h3><code>rdkg_cross</code></h3>
+<blockquote><p>For Fabry disease, take the phenotypes curated as features of the disease and keep those that also appear in an electronic-health-record co-occurrence association between Fabry disease itself and that phenotype — not an association between the phenotype and some other disease — whose supporting study reports both a total sample size and a log odds ratio. Return phenotype name, phenotype IRI, total sample size, and log odds ratio for the 10 with the largest total sample size, one row per supporting study result, breaking ties alphabetically by phenotype name and then by phenotype IRI.</p></blockquote>
+<p>Answered by <code>rdkg</code>, <code>oard-kg</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>1/3 ⚠</td><td>✗</td><td>0.33</td><td>14</td><td><code>query</code> ×14, <code>get_schema</code> ×2, <code>submit_csv</code> ×0.3</td><td>661s</td><td>14s</td><td>agent timed out after 900.0s</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td>0/3</td><td>✗</td><td>0.47</td><td>6.3</td><td><code>get_schema</code> ×6.3, <code>query</code> ×6.3, <code>list_graphs</code> ×1.7, <code>submit_csv</code> ×1, <code>route_query</code> ×0.7, <code>lookup_uri</code> ×0.3</td><td>181s</td><td>33s</td><td>0/4 columns align; no counterpart for phenotypeName, phenotype, totalSampleSize, logOddsRatio; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td>1/3 ⚠</td><td>✗</td><td>0.54</td><td>21.7</td><td><code>query</code> ×21.3, <code>lookup_uri</code> ×0.7, <code>submit_csv</code> ×0.7, <code>multi_graph_query</code> ×0.3</td><td>536s</td><td>119s</td><td>0/4 columns align; no counterpart for phenotypeName, phenotype, totalSampleSize, logOddsRatio; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 5.1s — the floor any agent query is judged against._</p>
+<h3><code>spoke-genelab_cross</code></h3>
+<blockquote><p>Two sources record which anatomical structures — organs and tissues, not cell types — their experiments examined: a spaceflight research repository, and a separate collection of expression assays that records the structure as a sample attribute. For the structures both sources record, return the 10 appearing in the most distinct assays of the separate collection. Count assays on both sides, and count them as follows. In the spaceflight repository, count every assay recorded against the structure, including the ground, vivarium and basal control assays it runs alongside the flown ones — do not restrict to assays flagged as flown. In the separate collection, count only its assays: that collection records the same sample attribute on its studies as well as on its assays, and the studies must not be counted. Return structure IRI, repository assay count, and separate-collection assay count, ordered by descending separate-collection assay count, then by structure IRI to break ties.</p></blockquote>
+<p>Answered by <code>spoke-genelab</code>, <code>gene-expression-atlas-okn</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>3/3</td><td>✓</td><td>1.00</td><td>7</td><td><code>query</code> ×6.7, <code>get_schema</code> ×2, <code>submit_csv</code> ×1, <code>list_graphs</code> ×0.3, <code>multi_graph_query</code> ×0.3</td><td>127s</td><td>13s</td><td></td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td>2/3 ⚠</td><td>✗</td><td>0.87</td><td>8</td><td><code>query</code> ×7.3, <code>get_schema</code> ×4, <code>route_query</code> ×2.3, <code>list_graphs</code> ×1, <code>submit_csv</code> ×1, <code>multi_graph_query</code> ×0.7</td><td>214s</td><td>11s</td><td>0/3 columns align; no counterpart for structure, spaceflightAssayCount, otherAssayCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td>1/3 ⚠</td><td>✗</td><td>0.63</td><td>17.3</td><td><code>query</code> ×17.3, <code>submit_csv</code> ×0.7</td><td>567s</td><td>202s</td><td>0/3 columns align; no counterpart for structure, spaceflightAssayCount, otherAssayCount; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 0.5s — the floor any agent query is judged against._</p>
+<h3><code>spoke-okn_cross</code></h3>
+<blockquote><p>Take the genes recorded as associated with cardiomyopathy, and among the weighted gene-to-trait associations recorded for those same genes in a separate source, return the 10 with the highest weight — the numeric score attached to the gene-to-trait link. Return gene symbol, trait name, and weight, one row per gene-and-trait pair, ordered by descending weight, then alphabetically by gene symbol, then by trait name to break ties.</p></blockquote>
+<p>Answered by <code>spoke-okn</code>, <code>digcfdekg</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>0/3</td><td>✗</td><td>0.47</td><td>7.7</td><td><code>query</code> ×7.7, <code>submit_csv</code> ×1</td><td>404s</td><td>8s</td><td>0/3 columns align; no counterpart for geneSymbol, traitName; values differ in weight; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG not named</td><td>0/3</td><td>✗</td><td>0.00</td><td>28.3</td><td><code>query</code> ×27.7, <code>get_schema</code> ×4, <code>list_graphs</code> ×2.7, <code>submit_csv</code> ×1.7, <code>multi_graph_query</code> ×0.7, <code>lookup_uri</code> ×0.3, <code>route_query</code> ×0.3</td><td>391s</td><td>186s</td><td>0/3 columns align; no counterpart for geneSymbol, traitName; values differ in weight; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools minus 6 tools · KG named</td><td>0/3</td><td>✗</td><td>0.00</td><td>23.7</td><td><code>query</code> ×23.7, <code>submit_csv</code> ×2</td><td>369s</td><td>74s</td><td>0/3 columns align; no counterpart for geneSymbol, traitName; values differ in weight; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 18.0s — the floor any agent query is judged against._</p>
+<h2>Where the detail is</h2>
+<table><thead><tr>
+<th>Condition folder</th>
+<th>Condition</th>
+</tr></thead><tbody>
+<tr><td><code>mcp-proto-okn-all-tools__kg-named/</code></td><td>mcp-proto-okn, all tools · KG named</td></tr>
+<tr><td><code>mcp-proto-okn-all-tools__kg-not-named/</code></td><td>mcp-proto-okn, all tools · KG not named</td></tr>
+<tr><td><code>mcp-proto-okn-all-tools__kg-named__no-6-tools-130ff1/</code></td><td>mcp-proto-okn, all tools minus 6 tools · KG named</td></tr>
+</tbody></table>
+<p>Results are organized by <strong>question</strong>, not by condition:</p>
+<pre><code>&lt;question&gt;_results/
+  ground_truth.csv          expected rows
+  ground_truth.json         endpoint, engine, the answer key, its runtime
+  summary.csv               this question across every condition
+  &lt;condition&gt;/
+    result.json             the scored comparison, all attempts
+    attempt-1/</code></pre>
+<p>so <code>ground_truth.csv</code> can be diffed straight against any attempt's <code>answer.csv</code>. Each attempt directory holds:</p>
+<table><thead><tr>
+<th>File</th>
+<th>Contents</th>
+</tr></thead><tbody>
+<tr><td><code>prompt.txt</code></td><td>exactly what the agent was asked</td></tr>
+<tr><td><code>answer.csv</code></td><td>what it submitted</td></tr>
+<tr><td><code>calls.json</code></td><td>every tool call, timed — the metrics come from here</td></tr>
+<tr><td><code>agent.json</code></td><td>the agent's own transcript</td></tr>
+<tr><td><code>command.txt</code></td><td>the invocation, re-runnable <strong>in place</strong> (it embeds absolute log paths)</td></tr>
+</tbody></table>
+<p>_Generated by <code>okn-benchmark report --markdown</code>._</p>
+</body>
+</html>

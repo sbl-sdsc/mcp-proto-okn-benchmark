@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 153.03,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted. \n\nMethod: pulled the 71 pankgraph islet genes with a `functional_association` to GO:0046879 (hormone secretion) or any of its 54 descendants (insulin, glucagon, somatostatin secretion, etc.), joined to gene-expression-atlas-okn on Ensembl accession (the atlas has both Ensembl- and NCBI-IRI gene nodes, but both carry `biolink:id` = ENSG, so that key covers all associations), restricted to human studies (`in_taxon` NCBITaxon_9606), and kept contrasts with |log2FC| ≥ 6 and adjusted p < 1e-20. Contrast count = distinct assays; 28 genes qualified, top 15 reported.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

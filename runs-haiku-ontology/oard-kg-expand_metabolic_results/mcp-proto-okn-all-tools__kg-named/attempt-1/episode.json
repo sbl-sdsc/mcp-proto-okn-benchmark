@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-expand_metabolic",
+  "wall_s": 159.52,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've identified and submitted the 15 inborn errors of metabolism that have both EHR-derived phenotypes (from oard-kg) and curated phenotypes (from rdkg). The results are sorted by the number of distinct health record phenotypic features in descending order, with ties broken by IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

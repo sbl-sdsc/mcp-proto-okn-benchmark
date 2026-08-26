@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 54.69,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: header row only (empty result).\n\n- `nde`: `http://purl.obolibrary.org/obo/MONDO_0004995` (\"cardiovascular disorder\") has 447 distinct datasets.\n- `oard-kg`: that IRI does not exist at all — no disease-to-phenotypic-feature associations, and no node labeled \"cardiovascular disease\".\n\nRestricted to the exact term (no descendants/subtypes), nothing satisfies both conditions.",
+  "timed_out": false,
+  "agent_timeout_s": 480.0,
+  "source": "measured"
+}

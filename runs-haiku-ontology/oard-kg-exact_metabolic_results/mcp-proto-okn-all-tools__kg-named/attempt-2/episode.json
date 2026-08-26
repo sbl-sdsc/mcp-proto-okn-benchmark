@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-exact_metabolic",
+  "wall_s": 489.4,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "I was unable to complete the full analysis due to a server connectivity issue. I successfully queried oard-kg and retrieved 13 diseases related to inborn errors of metabolism with their EHR-derived phenotype counts. However, the rdkg service timed out repeatedly and became unavailable, preventing me from retrieving the curated phenotype data needed to identify diseases with **both** types of phenotype associations.\n\nThe submitted result contains only the header row, indicating that no diseases could be confirmed to have both EHR-derived and curated phenotype descriptions under the current circumstances.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

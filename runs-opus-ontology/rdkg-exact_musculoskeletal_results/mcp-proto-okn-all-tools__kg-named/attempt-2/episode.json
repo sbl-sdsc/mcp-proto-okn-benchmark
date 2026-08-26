@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_musculoskeletal",
+  "wall_s": 48.65,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: header row only (empty result).\n\n- Term used exactly as given: `musculoskeletal system disease` = `http://purl.obolibrary.org/obo/MONDO_0002081`, no descendant/subtype expansion.\n- rdkg: the node exists as a `biolink:Disease` but has **0** `has_phenotype` edges.\n- biomarkerkg: **0** biomarkers link to it via any biomarker–disease predicate.\n\nBoth required conditions fail, so no disease qualifies.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

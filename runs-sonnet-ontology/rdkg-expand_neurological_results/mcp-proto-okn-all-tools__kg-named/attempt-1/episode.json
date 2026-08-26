@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 667.74,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with the top 15 causal genes for neurological rare diseases, ranked by expression contrast count (with symbol tiebreaking), including their neurological feature counts, disease counts, contrast counts, and maximum absolute log2 fold changes.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

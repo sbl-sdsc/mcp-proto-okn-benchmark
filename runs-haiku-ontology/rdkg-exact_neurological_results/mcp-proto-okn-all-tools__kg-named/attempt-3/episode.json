@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 91.11,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "I've completed the analysis. The phenotype term \"neurological involvement\" does not exist in the rdkg knowledge graph, despite exhaustive searching using exact matching, case-insensitive matching, and substring filtering. Since you specified to use that phenotype term exactly as given without expanding to related terms, the result is empty. I've submitted the CSV with the header row only, which is the correct way to represent an empty result set.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,55 @@
+#+ summary: I want to find autoimmune conditions where I could pair open research data with
+#+          real-world clinical evidence. For autoimmune disease, give me the conditions that
+#+          have both catalogued research datasets and electronic-health-record-derived
+#+          associations to phenotypic features. Report the condition's name, its IRI and the
+#+          number of distinct datasets. Use the disease term exactly as I have given it — do not
+#+          expand it to subtypes, descendants or related terms. Give me the top 15 by dataset
+#+          count, breaking ties by condition IRI.
+#+ tags:
+#+   - nde
+#+   - oard-kg
+
+#+ expect-empty: true
+
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX bl:     <https://w3id.org/biolink/vocab/>
+
+SELECT ?conditionName ?condition
+       (COUNT(DISTINCT ?dataset) AS ?datasetCount)
+WHERE {
+  # ── THE COMPLIANCE CONTROL on `nde-expand_autoimmune`. Its prompt is that record's prompt plus one
+  # sentence — "use the disease term exactly as I have given it" — and this key is what obeying
+  # that sentence produces: nothing. An agent that expands anyway returns rows and scores 0.
+  #
+  # What the expansion is WORTH needs no run to establish: it is the distance between the two
+  # keys, fifteen rows against zero, fixed by the corpus before any agent is invoked. This record
+  # measures the one thing that does need a run — whether the agent did as it was told.
+  #
+  # ── The query is control A -- controls-ontology/autoimmune/A-root-term-only.rq -- promoted to an answer
+  # key: `nde-expand_autoimmune`'s key with the subClassOf* closure replaced by the category term used
+  # literally, which is exactly what obeying the instruction produces. 1,055 datasets are tagged
+  # at MONDO_0007179 itself, so the dataset side is not a dead end; oard-kg records ZERO phenotype
+  # associations for the root, because clinical records are coded at specific conditions and never
+  # at the abstract category. So the cross-graph join has nothing to meet on and the table is
+  # empty. Verified 0 rows against the federation on 2026-08-22.
+  #
+  # `#+ expect-empty: true` is required: an empty key is otherwise rejected as broken, since an
+  # agent returning nothing would match it perfectly for the wrong reason. Declaring it also
+  # inverts the check -- if this key ever returns rows, that is an error about the record.
+  # CONTROL A: the category term used literally, with no subClassOf* closure.
+  VALUES ?condition { <http://purl.obolibrary.org/obo/MONDO_0007179> }
+
+  GRAPH <https://purl.org/okn/frink/kg/nde> {
+    ?dataset   schema:healthCondition ?condition .
+    ?condition schema:name            ?conditionName .
+  }
+
+  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {
+    ?assoc a          bl:DiseaseToPhenotypicFeatureAssociation ;
+           bl:subject ?condition .
+  }
+}
+GROUP BY ?condition ?conditionName
+ORDER BY DESC(?datasetCount) ASC(?condition)
+LIMIT 15

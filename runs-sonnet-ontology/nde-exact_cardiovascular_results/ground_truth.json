@@ -1,0 +1,21 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX schema: <http://schema.org/>\nPREFIX bl:     <https://w3id.org/biolink/vocab/>\n\nSELECT ?conditionName ?condition\n       (COUNT(DISTINCT ?dataset) AS ?datasetCount)\nWHERE {\n  # ── THE COMPLIANCE CONTROL on `nde-expand_cardiovascular`. Its prompt is that record's prompt plus one\n  # sentence — \"use the disease term exactly as I have given it\" — and this key is what obeying\n  # that sentence produces: nothing. An agent that expands anyway returns rows and scores 0.\n  #\n  # What the expansion is WORTH needs no run to establish: it is the distance between the two\n  # keys, fifteen rows against zero, fixed by the corpus before any agent is invoked. This record\n  # measures the one thing that does need a run — whether the agent did as it was told.\n  #\n  # `#+ expect-empty: true` is required. An empty key is otherwise rejected as broken, since an\n  # agent that returned nothing would match it perfectly for the wrong reason. Declaring it also\n  # inverts the check: if this key ever returns rows, that is an error about the record.\n  #\n  # ── The query is control A — controls-ontology/cardiovascular/A-root-term-only.rq — promoted to an\n  # answer key. It is `nde-expand_cardiovascular`'s key with the subClassOf* closure replaced by the\n  # category term used literally: exactly what obeying the instruction produces. 1,055 datasets\n  # are tagged at MONDO_0004995 itself, so the dataset side is NOT a dead end; oard-kg records\n  # ZERO phenotype associations for the root, because clinical records are coded at specific\n  # conditions and never at the abstract category. So the cross-graph join has nothing to meet on\n  # and the table is empty.\n  #\n  # `#+ expect-empty: true` above is required. An empty answer key is otherwise rejected as\n  # broken — an agent returning nothing would match it perfectly for the wrong reason — so the\n  # emptiness has to be declared. Declaring it also inverts the check: if this key ever starts\n  # returning rows, that is an error about the record, not a new finding.\n  VALUES ?condition { <http://purl.obolibrary.org/obo/MONDO_0004995> }\n\n  GRAPH <https://purl.org/okn/frink/kg/nde> {\n    ?dataset   schema:healthCondition ?condition .\n    ?condition schema:name            ?conditionName .\n  }\n\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {\n    ?assoc a          bl:DiseaseToPhenotypicFeatureAssociation ;\n           bl:subject ?condition .\n  }\n}\nGROUP BY ?condition ?conditionName\nORDER BY DESC(?datasetCount) ASC(?condition)\nLIMIT 15",
+  "answer_key_digest": "a853fcd6a76ba0a7",
+  "tags": [
+    "nde",
+    "oard-kg"
+  ],
+  "id": "nde-exact_cardiovascular",
+  "ok": true,
+  "row_count": 0,
+  "elapsed_s": 0.25,
+  "error": null,
+  "vars": [
+    "conditionName",
+    "condition",
+    "datasetCount"
+  ],
+  "rows": []
+}

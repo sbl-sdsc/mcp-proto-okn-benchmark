@@ -1,0 +1,11 @@
+{
+  "id": "nde_single",
+  "wall_s": 141.97,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the top 20 cardiovascular disease conditions (including cardiovascular disease itself and all its subclasses at any depth) tagged on NDE dataset records, with condition name, full MONDO IRI, and distinct dataset count, ordered by descending count.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

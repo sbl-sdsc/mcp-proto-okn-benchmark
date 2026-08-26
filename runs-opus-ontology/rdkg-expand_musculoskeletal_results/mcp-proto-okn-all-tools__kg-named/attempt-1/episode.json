@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "wall_s": 190.02,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — top 15 musculoskeletal diseases (MONDO:0002081 subtree) having both `has_phenotype` links in rdkg and at least one curated biomarker relation (diagnostic/prognostic/monitoring/risk) in biomarkerkg.",
+  "timed_out": false,
+  "agent_timeout_s": 480.0,
+  "source": "measured"
+}

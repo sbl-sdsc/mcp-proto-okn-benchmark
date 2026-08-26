@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 479" width="1000" height="479" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img">
+<title>Server Time per Attempt, by Model — Cross Graph Corpus</title>
+<desc>Heatmap of seconds spent inside the server, three models x three conditions.</desc>
+<rect width="1000" height="479" fill="#fcfcfb"/>
+<text x="22" y="22" font-size="15" font-weight="600" fill="#0b0b0b">Server Time per Attempt, by Model — Cross Graph Corpus</text>
+<g transform="translate(0 30)">
+<rect x="266.8" y="10" width="20.0" height="10" fill="#184f95"/>
+<rect x="286.8" y="10" width="20.0" height="10" fill="#256abf"/>
+<rect x="306.8" y="10" width="20.0" height="10" fill="#3987e5"/>
+<rect x="326.8" y="10" width="20.0" height="10" fill="#86b6ef"/>
+<rect x="346.8" y="10" width="20.0" height="10" fill="#cde2fb"/>
+<rect x="366.8" y="10" width="20.0" height="10" fill="#f0efec"/>
+<rect x="386.8" y="10" width="20.0" height="10" fill="#fadbd9"/>
+<rect x="406.8" y="10" width="20.0" height="10" fill="#f2a9a6"/>
+<rect x="426.8" y="10" width="20.0" height="10" fill="#e87a76"/>
+<rect x="446.8" y="10" width="20.0" height="10" fill="#d64b47"/>
+<rect x="466.8" y="10" width="20.0" height="10" fill="#9e2b28"/>
+<text x="266.8" y="34" text-anchor="start" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace">1s</text>
+<text x="482.4" y="34" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace">1000s</text>
+<line x1="376.8" y1="20" x2="376.8" y2="38" stroke="#c3c2b7" stroke-width="1"/><text x="376.8" y="50" text-anchor="middle" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace">median 33.9s</text>
+<rect x="512.8" y="10" width="10" height="10" rx="2" fill="#e87a76" stroke="#0b0b0b" stroke-width="1.6"/><text x="528.8" y="19" font-size="12" fill="#52514e">hit the 900s timeout</text>
+</g>
+<text x="982.0" y="110.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace">total</text>
+<text x="118.6" y="140.8" text-anchor="end" font-size="12.5" font-weight="600" fill="#0b0b0b">Opus 5</text>
+<text x="118.6" y="154.8" text-anchor="end" font-size="10.5" fill="#52514e">effort high</text>
+<text x="249.8" y="125.9" text-anchor="end" font-size="11" fill="#52514e">KG named</text>
+<text x="982.0" y="125.9" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">501s</text>
+<rect class="cell" x="266.8" y="116.0" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · biobricks-aopwiki_cross · 7.6s</title></rect>
+<rect class="cell" x="283.0" y="116.0" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Opus 5 · KG named · biobricks-aopwiki_cross · 48.7s</title></rect>
+<rect class="cell" x="299.3" y="116.0" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · biobricks-aopwiki_cross · 7.4s</title></rect>
+<rect class="cell" x="322.5" y="116.0" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Opus 5 · KG named · biomarkerkg_cross · 67.3s</title></rect>
+<rect class="cell" x="338.7" y="116.0" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Opus 5 · KG named · biomarkerkg_cross · 68.4s</title></rect>
+<rect class="cell" x="355.0" y="116.0" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG named · biomarkerkg_cross · 34.3s</title></rect>
+<rect class="cell" x="378.2" y="116.0" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · digcfdekg_cross · 5.8s</title></rect>
+<rect class="cell" x="394.4" y="116.0" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG named · digcfdekg_cross · 4.8s</title></rect>
+<rect class="cell" x="410.7" y="116.0" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG named · digcfdekg_cross · 4.9s</title></rect>
+<rect class="cell" x="433.9" y="116.0" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG named · gene-expression-atlas-okn_cross · 43.8s</title></rect>
+<rect class="cell" x="450.1" y="116.0" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Opus 5 · KG named · gene-expression-atlas-okn_cross · 12.9s</title></rect>
+<rect class="cell" x="466.4" y="116.0" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Opus 5 · KG named · gene-expression-atlas-okn_cross · 14.9s</title></rect>
+<rect class="cell" x="489.6" y="116.0" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · ncipidkg_cross · 6.7s</title></rect>
+<rect class="cell" x="505.8" y="116.0" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · ncipidkg_cross · 7.7s</title></rect>
+<rect class="cell" x="522.1" y="116.0" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Opus 5 · KG named · ncipidkg_cross · 12.6s</title></rect>
+<rect class="cell" x="545.3" y="116.0" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · nde_cross · 6.5s</title></rect>
+<rect class="cell" x="561.5" y="116.0" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG named · nde_cross · 3.9s</title></rect>
+<rect class="cell" x="577.8" y="116.0" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG named · nde_cross · 3.9s</title></rect>
+<rect class="cell" x="601.0" y="116.0" width="13.2" height="13.2" rx="2" fill="#256abf"><title>Opus 5 · KG named · oard-kg_cross · 1.8s</title></rect>
+<rect class="cell" x="617.2" y="116.0" width="13.2" height="13.2" rx="2" fill="#256abf"><title>Opus 5 · KG named · oard-kg_cross · 2.6s</title></rect>
+<rect class="cell" x="633.5" y="116.0" width="13.2" height="13.2" rx="2" fill="#256abf"><title>Opus 5 · KG named · oard-kg_cross · 2.2s</title></rect>
+<rect class="cell" x="656.7" y="116.0" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG named · pankgraph_cross · 34.9s</title></rect>
+<rect class="cell" x="672.9" y="116.0" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG named · pankgraph_cross · 5.0s</title></rect>
+<rect class="cell" x="689.2" y="116.0" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG named · pankgraph_cross · 4.8s</title></rect>
+<rect class="cell" x="712.4" y="116.0" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · prokn_cross · 9.3s</title></rect>
+<rect class="cell" x="728.6" y="116.0" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG named · prokn_cross · 4.4s</title></rect>
+<rect class="cell" x="744.9" y="116.0" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG named · prokn_cross · 34.3s</title></rect>
+<rect class="cell" x="768.1" y="116.0" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG named · rdkg_cross · 4.3s</title></rect>
+<rect class="cell" x="784.3" y="116.0" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG named · rdkg_cross · 3.3s</title></rect>
+<rect class="cell" x="800.6" y="116.0" width="13.2" height="13.2" rx="2" fill="#256abf"><title>Opus 5 · KG named · rdkg_cross · 2.3s</title></rect>
+<rect class="cell" x="823.8" y="116.0" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG named · spoke-genelab_cross · 3.0s</title></rect>
+<rect class="cell" x="840.0" y="116.0" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG named · spoke-genelab_cross · 3.4s</title></rect>
+<rect class="cell" x="856.3" y="116.0" width="13.2" height="13.2" rx="2" fill="#256abf"><title>Opus 5 · KG named · spoke-genelab_cross · 2.1s</title></rect>
+<rect class="cell" x="879.5" y="116.0" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · spoke-okn_cross · 6.2s</title></rect>
+<rect class="cell" x="895.7" y="116.0" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · spoke-okn_cross · 6.4s</title></rect>
+<rect class="cell" x="912.0" y="116.0" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · spoke-okn_cross · 8.8s</title></rect>
+<text x="249.8" y="146.2" text-anchor="end" font-size="11" fill="#52514e">KG not named</text>
+<text x="982.0" y="146.2" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">1445s</text>
+<rect class="cell" x="266.8" y="136.2" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Opus 5 · KG not named · biobricks-aopwiki_cross · 64.0s</title></rect>
+<rect class="cell" x="283.0" y="136.2" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Opus 5 · KG not named · biobricks-aopwiki_cross · 59.2s</title></rect>
+<rect class="cell" x="299.3" y="136.2" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Opus 5 · KG not named · biobricks-aopwiki_cross · 286.2s</title></rect>
+<rect class="cell" x="322.5" y="136.2" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG not named · biomarkerkg_cross · 33.0s</title></rect>
+<rect class="cell" x="338.7" y="136.2" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG not named · biomarkerkg_cross · 8.3s</title></rect>
+<rect class="cell" x="355.0" y="136.2" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG not named · biomarkerkg_cross · 10.0s</title></rect>
+<rect class="cell" x="378.2" y="136.2" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Opus 5 · KG not named · digcfdekg_cross · 20.0s</title></rect>
+<rect class="cell" x="394.4" y="136.2" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG not named · digcfdekg_cross · 6.5s</title></rect>
+<rect class="cell" x="410.7" y="136.2" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG not named · digcfdekg_cross · 6.9s</title></rect>
+<rect class="cell" x="433.9" y="136.2" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG not named · gene-expression-atlas-okn_cross · 98.5s</title></rect>
+<rect class="cell" x="450.1" y="136.2" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG not named · gene-expression-atlas-okn_cross · 159.4s</title></rect>
+<rect class="cell" x="466.4" y="136.2" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG not named · gene-expression-atlas-okn_cross · 98.8s</title></rect>
+<rect class="cell" x="489.6" y="136.2" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Opus 5 · KG not named · ncipidkg_cross · 13.4s</title></rect>
+<rect class="cell" x="505.8" y="136.2" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG not named · ncipidkg_cross · 8.7s</title></rect>
+<rect class="cell" x="522.1" y="136.2" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG not named · ncipidkg_cross · 7.3s</title></rect>
+<rect class="cell" x="545.3" y="136.2" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG not named · nde_cross · 11.7s</title></rect>
+<rect class="cell" x="561.5" y="136.2" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG not named · nde_cross · 6.7s</title></rect>
+<rect class="cell" x="577.8" y="136.2" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Opus 5 · KG not named · nde_cross · 65.2s</title></rect>
+<rect class="cell" x="601.0" y="136.2" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG not named · oard-kg_cross · 2.9s</title></rect>
+<rect class="cell" x="617.2" y="136.2" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG not named · oard-kg_cross · 3.6s</title></rect>
+<rect class="cell" x="633.5" y="136.2" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG not named · oard-kg_cross · 3.2s</title></rect>
+<rect class="cell" x="656.7" y="136.2" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG not named · pankgraph_cross · 8.9s</title></rect>
+<rect class="cell" x="672.9" y="136.2" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG not named · pankgraph_cross · 3.9s</title></rect>
+<rect class="cell" x="689.2" y="136.2" width="13.2" height="13.2" rx="2" fill="#256abf"><title>Opus 5 · KG not named · pankgraph_cross · 2.7s</title></rect>
+<rect class="cell" x="712.4" y="136.2" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG not named · prokn_cross · 127.9s</title></rect>
+<rect class="cell" x="728.6" y="136.2" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG not named · prokn_cross · 176.4s</title></rect>
+<rect class="cell" x="744.9" y="136.2" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG not named · prokn_cross · 25.1s</title></rect>
+<rect class="cell" x="768.1" y="136.2" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG not named · rdkg_cross · 3.6s</title></rect>
+<rect class="cell" x="784.3" y="136.2" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG not named · rdkg_cross · 33.0s</title></rect>
+<rect class="cell" x="800.6" y="136.2" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Opus 5 · KG not named · rdkg_cross · 65.0s</title></rect>
+<rect class="cell" x="823.8" y="136.2" width="13.2" height="13.2" rx="2" fill="#256abf"><title>Opus 5 · KG not named · spoke-genelab_cross · 2.2s</title></rect>
+<rect class="cell" x="840.0" y="136.2" width="13.2" height="13.2" rx="2" fill="#256abf"><title>Opus 5 · KG not named · spoke-genelab_cross · 1.7s</title></rect>
+<rect class="cell" x="856.3" y="136.2" width="13.2" height="13.2" rx="2" fill="#256abf"><title>Opus 5 · KG not named · spoke-genelab_cross · 2.5s</title></rect>
+<rect class="cell" x="879.5" y="136.2" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG not named · spoke-okn_cross · 4.6s</title></rect>
+<rect class="cell" x="895.7" y="136.2" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG not named · spoke-okn_cross · 7.0s</title></rect>
+<rect class="cell" x="912.0" y="136.2" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG not named · spoke-okn_cross · 7.5s</title></rect>
+<text x="249.8" y="166.4" text-anchor="end" font-size="11" fill="#52514e">KG named, −6 tools</text>
+<text x="982.0" y="166.4" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">3697s</text>
+<rect class="cell" x="266.8" y="156.5" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Opus 5 · KG named, −6 tools · biobricks-aopwiki_cross · 246.1s</title></rect>
+<rect class="cell" x="283.0" y="156.5" width="13.2" height="13.2" rx="2" fill="#d64b47"><title>Opus 5 · KG named, −6 tools · biobricks-aopwiki_cross · 489.4s</title></rect>
+<rect class="cell" x="299.3" y="156.5" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named, −6 tools · biobricks-aopwiki_cross · 194.6s</title></rect>
+<rect class="cell" x="322.5" y="156.5" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Opus 5 · KG named, −6 tools · biomarkerkg_cross · 87.3s</title></rect>
+<rect class="cell" x="338.7" y="156.5" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named, −6 tools · biomarkerkg_cross · 168.1s</title></rect>
+<rect class="cell" x="355.0" y="156.5" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named, −6 tools · biomarkerkg_cross · 143.2s</title></rect>
+<rect class="cell" x="378.2" y="156.5" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Opus 5 · KG named, −6 tools · digcfdekg_cross · 60.8s</title></rect>
+<rect class="cell" x="394.4" y="156.5" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG named, −6 tools · digcfdekg_cross · 10.6s</title></rect>
+<rect class="cell" x="410.7" y="156.5" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named, −6 tools · digcfdekg_cross · 190.0s</title></rect>
+<rect class="cell" x="433.9" y="156.5" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named, −6 tools · gene-expression-atlas-okn_cross · 180.1s</title></rect>
+<rect class="cell" x="450.1" y="156.5" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG named, −6 tools · gene-expression-atlas-okn_cross · 34.0s</title></rect>
+<rect class="cell" x="466.4" y="156.5" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG named, −6 tools · gene-expression-atlas-okn_cross · 37.8s</title></rect>
+<rect class="cell" x="489.6" y="156.5" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named, −6 tools · ncipidkg_cross · 151.7s</title></rect>
+<rect class="cell" x="505.8" y="156.5" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG named, −6 tools · ncipidkg_cross · 34.7s</title></rect>
+<rect class="cell" x="522.1" y="156.5" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Opus 5 · KG named, −6 tools · ncipidkg_cross · 13.8s</title></rect>
+<rect class="cell" x="545.3" y="156.5" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Opus 5 · KG named, −6 tools · nde_cross · 279.6s</title></rect>
+<rect class="cell" x="561.5" y="156.5" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named, −6 tools · nde_cross · 117.2s</title></rect>
+<rect class="cell" x="577.8" y="156.5" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Opus 5 · KG named, −6 tools · nde_cross · 76.2s</title></rect>
+<rect class="cell" x="601.0" y="156.5" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named, −6 tools · oard-kg_cross · 104.4s</title></rect>
+<rect class="cell" x="617.2" y="156.5" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named, −6 tools · oard-kg_cross · 179.8s</title></rect>
+<rect class="cell" x="633.5" y="156.5" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG named, −6 tools · oard-kg_cross · 32.3s</title></rect>
+<rect class="cell" x="656.7" y="156.5" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG named, −6 tools · pankgraph_cross · 48.2s</title></rect>
+<rect class="cell" x="672.9" y="156.5" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG named, −6 tools · pankgraph_cross · 4.6s</title></rect>
+<rect class="cell" x="689.2" y="156.5" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Opus 5 · KG named, −6 tools · pankgraph_cross · 3.3s</title></rect>
+<rect class="cell" x="712.4" y="156.5" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG named, −6 tools · prokn_cross · 43.8s</title></rect>
+<rect class="cell" x="728.6" y="156.5" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG named, −6 tools · prokn_cross · 41.8s</title></rect>
+<rect class="cell" x="744.9" y="156.5" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG named, −6 tools · prokn_cross · 46.7s</title></rect>
+<rect class="cell" x="768.1" y="156.5" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Opus 5 · KG named, −6 tools · rdkg_cross · 55.6s</title></rect>
+<rect class="cell" x="784.3" y="156.5" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Opus 5 · KG named, −6 tools · rdkg_cross · 20.2s</title></rect>
+<rect class="cell" x="800.6" y="156.5" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG named, −6 tools · rdkg_cross · 8.9s</title></rect>
+<rect class="cell" x="823.8" y="156.5" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Opus 5 · KG named, −6 tools · spoke-genelab_cross · 211.8s</title></rect>
+<rect class="cell" x="840.0" y="156.5" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named, −6 tools · spoke-genelab_cross · 146.4s</title></rect>
+<rect class="cell" x="856.3" y="156.5" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named, −6 tools · spoke-genelab_cross · 128.0s</title></rect>
+<rect class="cell" x="879.5" y="156.5" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Opus 5 · KG named, −6 tools · spoke-okn_cross · 58.2s</title></rect>
+<rect class="cell" x="895.7" y="156.5" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Opus 5 · KG named, −6 tools · spoke-okn_cross · 7.0s</title></rect>
+<rect class="cell" x="912.0" y="156.5" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Opus 5 · KG named, −6 tools · spoke-okn_cross · 40.9s</title></rect>
+<line x1="22" x2="982" y1="187.7" y2="187.7" stroke="#e1e0d9" stroke-width="1"/>
+<text x="118.6" y="223.5" text-anchor="end" font-size="12.5" font-weight="600" fill="#0b0b0b">Sonnet 5</text>
+<text x="118.6" y="237.5" text-anchor="end" font-size="10.5" fill="#52514e">effort medium</text>
+<text x="249.8" y="208.6" text-anchor="end" font-size="11" fill="#52514e">KG named</text>
+<text x="982.0" y="208.6" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">≥1947s</text>
+<rect class="cell" x="266.8" y="198.7" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named · biobricks-aopwiki_cross · 96.5s</title></rect>
+<rect class="cell" x="283.0" y="198.7" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named · biobricks-aopwiki_cross · 86.9s</title></rect>
+<rect class="cell" x="299.3" y="198.7" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG named · biobricks-aopwiki_cross · 9.0s</title></rect>
+<rect class="cell" x="322.5" y="198.7" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named · biomarkerkg_cross · 13.5s</title></rect>
+<rect class="cell" x="338.7" y="198.7" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named · biomarkerkg_cross · 27.7s</title></rect>
+<rect class="cell" x="355.0" y="198.7" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named · biomarkerkg_cross · 23.7s</title></rect>
+<rect class="cell" x="378.2" y="198.7" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named · digcfdekg_cross · 14.6s</title></rect>
+<rect class="cell" x="394.4" y="198.7" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Sonnet 5 · KG named · digcfdekg_cross · 5.5s</title></rect>
+<rect class="cell" x="410.7" y="198.7" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Sonnet 5 · KG named · digcfdekg_cross · 3.7s</title></rect>
+<rect class="cell" x="433.9" y="198.7" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named · gene-expression-atlas-okn_cross · 87.5s</title></rect>
+<rect class="cell" x="450.1" y="198.7" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named · gene-expression-atlas-okn_cross · 19.3s</title></rect>
+<rect class="cell" x="466.4" y="198.7" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named · gene-expression-atlas-okn_cross · 33.9s</title></rect>
+<rect class="cell" x="489.6" y="198.7" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named · ncipidkg_cross · 18.7s</title></rect>
+<rect class="cell" x="505.8" y="198.7" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named · ncipidkg_cross · 12.0s</title></rect>
+<rect class="cell" x="522.1" y="198.7" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG named · ncipidkg_cross · 10.4s</title></rect>
+<rect class="cell" x="545.3" y="198.7" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named · nde_cross · 39.9s</title></rect>
+<rect class="cell" x="561.5" y="198.7" width="13.2" height="13.2" rx="2" fill="#d64b47" stroke="#0b0b0b" stroke-width="1.6"><title>Sonnet 5 · KG named · nde_cross · 718.3s</title></rect>
+<rect class="cell" x="577.8" y="198.7" width="13.2" height="13.2" rx="2" fill="#256abf"><title>Sonnet 5 · KG named · nde_cross · 2.7s</title></rect>
+<rect class="cell" x="601.0" y="198.7" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Sonnet 5 · KG named · oard-kg_cross · 4.6s</title></rect>
+<rect class="cell" x="617.2" y="198.7" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Sonnet 5 · KG named · oard-kg_cross · 3.8s</title></rect>
+<rect class="cell" x="633.5" y="198.7" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Sonnet 5 · KG named · oard-kg_cross · 3.9s</title></rect>
+<rect class="cell" x="656.7" y="198.7" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named · pankgraph_cross · 14.3s</title></rect>
+<rect class="cell" x="672.9" y="198.7" width="13.2" height="13.2" rx="2" fill="#cde2fb" stroke="#0b0b0b" stroke-width="1.6"><title>Sonnet 5 · KG named · pankgraph_cross · 19.5s</title></rect>
+<rect class="cell" x="689.2" y="198.7" width="13.2" height="13.2" rx="2" fill="#f0efec" stroke="#0b0b0b" stroke-width="1.6"><title>Sonnet 5 · KG named · pankgraph_cross · 24.6s</title></rect>
+<rect class="cell" x="712.4" y="198.7" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Sonnet 5 · KG named · prokn_cross · 252.3s</title></rect>
+<rect class="cell" x="728.6" y="198.7" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG named · prokn_cross · 6.6s</title></rect>
+<rect class="cell" x="744.9" y="198.7" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named · prokn_cross · 31.4s</title></rect>
+<rect class="cell" x="768.1" y="198.7" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Sonnet 5 · KG named · rdkg_cross · 5.1s</title></rect>
+<rect class="cell" x="784.3" y="198.7" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Sonnet 5 · KG named · rdkg_cross · 5.1s</title></rect>
+<rect class="cell" x="800.6" y="198.7" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Sonnet 5 · KG named · rdkg_cross · 4.0s</title></rect>
+<rect class="cell" x="823.8" y="198.7" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Sonnet 5 · KG named · spoke-genelab_cross · 209.7s</title></rect>
+<rect class="cell" x="840.0" y="198.7" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named · spoke-genelab_cross · 76.3s</title></rect>
+<rect class="cell" x="856.3" y="198.7" width="13.2" height="13.2" rx="2" fill="#256abf"><title>Sonnet 5 · KG named · spoke-genelab_cross · 2.4s</title></rect>
+<rect class="cell" x="879.5" y="198.7" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG named · spoke-okn_cross · 10.3s</title></rect>
+<rect class="cell" x="895.7" y="198.7" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named · spoke-okn_cross · 43.9s</title></rect>
+<rect class="cell" x="912.0" y="198.7" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Sonnet 5 · KG named · spoke-okn_cross · 5.8s</title></rect>
+<text x="249.8" y="228.9" text-anchor="end" font-size="11" fill="#52514e">KG not named</text>
+<text x="982.0" y="228.9" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">≥2476s</text>
+<rect class="cell" x="266.8" y="218.9" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG not named · biobricks-aopwiki_cross · 18.0s</title></rect>
+<rect class="cell" x="283.0" y="218.9" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Sonnet 5 · KG not named · biobricks-aopwiki_cross · 5.0s</title></rect>
+<rect class="cell" x="299.3" y="218.9" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG not named · biobricks-aopwiki_cross · 12.0s</title></rect>
+<rect class="cell" x="322.5" y="218.9" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG not named · biomarkerkg_cross · 25.8s</title></rect>
+<rect class="cell" x="338.7" y="218.9" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Sonnet 5 · KG not named · biomarkerkg_cross · 201.7s</title></rect>
+<rect class="cell" x="355.0" y="218.9" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG not named · biomarkerkg_cross · 20.8s</title></rect>
+<rect class="cell" x="378.2" y="218.9" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG not named · digcfdekg_cross · 39.0s</title></rect>
+<rect class="cell" x="394.4" y="218.9" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Sonnet 5 · KG not named · digcfdekg_cross · 3.3s</title></rect>
+<rect class="cell" x="410.7" y="218.9" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG not named · digcfdekg_cross · 21.7s</title></rect>
+<rect class="cell" x="433.9" y="218.9" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG not named · gene-expression-atlas-okn_cross · 96.3s</title></rect>
+<rect class="cell" x="450.1" y="218.9" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG not named · gene-expression-atlas-okn_cross · 51.2s</title></rect>
+<rect class="cell" x="466.4" y="218.9" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG not named · gene-expression-atlas-okn_cross · 24.3s</title></rect>
+<rect class="cell" x="489.6" y="218.9" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG not named · ncipidkg_cross · 45.0s</title></rect>
+<rect class="cell" x="505.8" y="218.9" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG not named · ncipidkg_cross · 46.1s</title></rect>
+<rect class="cell" x="522.1" y="218.9" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG not named · ncipidkg_cross · 11.2s</title></rect>
+<rect class="cell" x="545.3" y="218.9" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG not named · nde_cross · 44.5s</title></rect>
+<rect class="cell" x="561.5" y="218.9" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Sonnet 5 · KG not named · nde_cross · 294.8s</title></rect>
+<rect class="cell" x="577.8" y="218.9" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Sonnet 5 · KG not named · nde_cross · 282.5s</title></rect>
+<rect class="cell" x="601.0" y="218.9" width="13.2" height="13.2" rx="2" fill="#3987e5" stroke="#0b0b0b" stroke-width="1.6"><title>Sonnet 5 · KG not named · oard-kg_cross · 3.0s</title></rect>
+<rect class="cell" x="617.2" y="218.9" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Sonnet 5 · KG not named · oard-kg_cross · 5.1s</title></rect>
+<rect class="cell" x="633.5" y="218.9" width="13.2" height="13.2" rx="2" fill="#3987e5" stroke="#0b0b0b" stroke-width="1.6"><title>Sonnet 5 · KG not named · oard-kg_cross · 3.5s</title></rect>
+<rect class="cell" x="656.7" y="218.9" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG not named · pankgraph_cross · 34.5s</title></rect>
+<rect class="cell" x="672.9" y="218.9" width="13.2" height="13.2" rx="2" fill="#256abf" stroke="#0b0b0b" stroke-width="1.6"><title>Sonnet 5 · KG not named · pankgraph_cross · 1.8s</title></rect>
+<rect class="cell" x="689.2" y="218.9" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG not named · pankgraph_cross · 50.2s</title></rect>
+<rect class="cell" x="712.4" y="218.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Sonnet 5 · KG not named · prokn_cross · 183.4s</title></rect>
+<rect class="cell" x="728.6" y="218.9" width="13.2" height="13.2" rx="2" fill="#e87a76" stroke="#0b0b0b" stroke-width="1.6"><title>Sonnet 5 · KG not named · prokn_cross · 352.8s</title></rect>
+<rect class="cell" x="744.9" y="218.9" width="13.2" height="13.2" rx="2" fill="#d64b47" stroke="#0b0b0b" stroke-width="1.6"><title>Sonnet 5 · KG not named · prokn_cross · 498.3s</title></rect>
+<rect class="cell" x="768.1" y="218.9" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG not named · rdkg_cross · 6.5s</title></rect>
+<rect class="cell" x="784.3" y="218.9" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG not named · rdkg_cross · 20.1s</title></rect>
+<rect class="cell" x="800.6" y="218.9" width="13.2" height="13.2" rx="2" fill="#86b6ef" stroke="#0b0b0b" stroke-width="1.6"><title>Sonnet 5 · KG not named · rdkg_cross · 9.9s</title></rect>
+<rect class="cell" x="823.8" y="218.9" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Sonnet 5 · KG not named · spoke-genelab_cross · 3.5s</title></rect>
+<rect class="cell" x="840.0" y="218.9" width="13.2" height="13.2" rx="2" fill="#3987e5" stroke="#0b0b0b" stroke-width="1.6"><title>Sonnet 5 · KG not named · spoke-genelab_cross · 4.2s</title></rect>
+<rect class="cell" x="856.3" y="218.9" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG not named · spoke-genelab_cross · 8.8s</title></rect>
+<rect class="cell" x="879.5" y="218.9" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG not named · spoke-okn_cross · 12.0s</title></rect>
+<rect class="cell" x="895.7" y="218.9" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG not named · spoke-okn_cross · 14.6s</title></rect>
+<rect class="cell" x="912.0" y="218.9" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG not named · spoke-okn_cross · 20.1s</title></rect>
+<text x="249.8" y="249.1" text-anchor="end" font-size="11" fill="#52514e">KG named, −6 tools</text>
+<text x="982.0" y="249.1" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">≥4564s</text>
+<rect class="cell" x="266.8" y="239.2" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Sonnet 5 · KG named, −6 tools · biobricks-aopwiki_cross · 383.9s</title></rect>
+<rect class="cell" x="283.0" y="239.2" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named, −6 tools · biobricks-aopwiki_cross · 78.3s</title></rect>
+<rect class="cell" x="299.3" y="239.2" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Sonnet 5 · KG named, −6 tools · biobricks-aopwiki_cross · 280.8s</title></rect>
+<rect class="cell" x="322.5" y="239.2" width="13.2" height="13.2" rx="2" fill="#fadbd9" stroke="#0b0b0b" stroke-width="1.6"><title>Sonnet 5 · KG named, −6 tools · biomarkerkg_cross · 87.8s</title></rect>
+<rect class="cell" x="338.7" y="239.2" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named, −6 tools · biomarkerkg_cross · 37.4s</title></rect>
+<rect class="cell" x="355.0" y="239.2" width="13.2" height="13.2" rx="2" fill="#d64b47" stroke="#0b0b0b" stroke-width="1.6"><title>Sonnet 5 · KG named, −6 tools · biomarkerkg_cross · 555.4s</title></rect>
+<rect class="cell" x="378.2" y="239.2" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named, −6 tools · digcfdekg_cross · 63.7s</title></rect>
+<rect class="cell" x="394.4" y="239.2" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named, −6 tools · digcfdekg_cross · 43.5s</title></rect>
+<rect class="cell" x="410.7" y="239.2" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named, −6 tools · digcfdekg_cross · 27.8s</title></rect>
+<rect class="cell" x="433.9" y="239.2" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Sonnet 5 · KG named, −6 tools · gene-expression-atlas-okn_cross · 118.7s</title></rect>
+<rect class="cell" x="450.1" y="239.2" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named, −6 tools · gene-expression-atlas-okn_cross · 45.0s</title></rect>
+<rect class="cell" x="466.4" y="239.2" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Sonnet 5 · KG named, −6 tools · gene-expression-atlas-okn_cross · 110.0s</title></rect>
+<rect class="cell" x="489.6" y="239.2" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named, −6 tools · ncipidkg_cross · 84.1s</title></rect>
+<rect class="cell" x="505.8" y="239.2" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named, −6 tools · ncipidkg_cross · 41.1s</title></rect>
+<rect class="cell" x="522.1" y="239.2" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Sonnet 5 · KG named, −6 tools · ncipidkg_cross · 145.7s</title></rect>
+<rect class="cell" x="545.3" y="239.2" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named, −6 tools · nde_cross · 92.6s</title></rect>
+<rect class="cell" x="561.5" y="239.2" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named, −6 tools · nde_cross · 59.9s</title></rect>
+<rect class="cell" x="577.8" y="239.2" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named, −6 tools · nde_cross · 54.3s</title></rect>
+<rect class="cell" x="601.0" y="239.2" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named, −6 tools · oard-kg_cross · 79.2s</title></rect>
+<rect class="cell" x="617.2" y="239.2" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named, −6 tools · oard-kg_cross · 24.8s</title></rect>
+<rect class="cell" x="633.5" y="239.2" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named, −6 tools · oard-kg_cross · 14.6s</title></rect>
+<rect class="cell" x="656.7" y="239.2" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Sonnet 5 · KG named, −6 tools · pankgraph_cross · 149.9s</title></rect>
+<rect class="cell" x="672.9" y="239.2" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG named, −6 tools · pankgraph_cross · 6.0s</title></rect>
+<rect class="cell" x="689.2" y="239.2" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG named, −6 tools · pankgraph_cross · 9.9s</title></rect>
+<rect class="cell" x="712.4" y="239.2" width="13.2" height="13.2" rx="2" fill="#d64b47"><title>Sonnet 5 · KG named, −6 tools · prokn_cross · 545.0s</title></rect>
+<rect class="cell" x="728.6" y="239.2" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named, −6 tools · prokn_cross · 73.5s</title></rect>
+<rect class="cell" x="744.9" y="239.2" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Sonnet 5 · KG named, −6 tools · prokn_cross · 372.9s</title></rect>
+<rect class="cell" x="768.1" y="239.2" width="13.2" height="13.2" rx="2" fill="#f2a9a6" stroke="#0b0b0b" stroke-width="1.6"><title>Sonnet 5 · KG named, −6 tools · rdkg_cross · 97.8s</title></rect>
+<rect class="cell" x="784.3" y="239.2" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named, −6 tools · rdkg_cross · 39.0s</title></rect>
+<rect class="cell" x="800.6" y="239.2" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named, −6 tools · rdkg_cross · 57.7s</title></rect>
+<rect class="cell" x="823.8" y="239.2" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Sonnet 5 · KG named, −6 tools · spoke-genelab_cross · 236.0s</title></rect>
+<rect class="cell" x="840.0" y="239.2" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Sonnet 5 · KG named, −6 tools · spoke-genelab_cross · 282.6s</title></rect>
+<rect class="cell" x="856.3" y="239.2" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named, −6 tools · spoke-genelab_cross · 52.2s</title></rect>
+<rect class="cell" x="879.5" y="239.2" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Sonnet 5 · KG named, −6 tools · spoke-okn_cross · 138.1s</title></rect>
+<rect class="cell" x="895.7" y="239.2" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named, −6 tools · spoke-okn_cross · 38.7s</title></rect>
+<rect class="cell" x="912.0" y="239.2" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named, −6 tools · spoke-okn_cross · 36.1s</title></rect>
+<line x1="22" x2="982" y1="270.4" y2="270.4" stroke="#e1e0d9" stroke-width="1"/>
+<text x="118.6" y="306.2" text-anchor="end" font-size="12.5" font-weight="600" fill="#0b0b0b">Haiku 4.5</text>
+<text x="118.6" y="320.2" text-anchor="end" font-size="10.5" fill="#52514e">effort default</text>
+<text x="249.8" y="291.3" text-anchor="end" font-size="11" fill="#52514e">KG named</text>
+<text x="982.0" y="291.3" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">≥3256s</text>
+<rect class="cell" x="266.8" y="281.4" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · biobricks-aopwiki_cross · 40.7s</title></rect>
+<rect class="cell" x="283.0" y="281.4" width="13.2" height="13.2" rx="2" fill="#d64b47"><title>Haiku 4.5 · KG named · biobricks-aopwiki_cross · 648.1s</title></rect>
+<rect class="cell" x="299.3" y="281.4" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · biobricks-aopwiki_cross · 24.4s</title></rect>
+<rect class="cell" x="322.5" y="281.4" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG named · biomarkerkg_cross · 22.0s</title></rect>
+<rect class="cell" x="338.7" y="281.4" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG named · biomarkerkg_cross · 20.7s</title></rect>
+<rect class="cell" x="355.0" y="281.4" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · biomarkerkg_cross · 24.2s</title></rect>
+<rect class="cell" x="378.2" y="281.4" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Haiku 4.5 · KG named · digcfdekg_cross · 7.3s</title></rect>
+<rect class="cell" x="394.4" y="281.4" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · digcfdekg_cross · 24.2s</title></rect>
+<rect class="cell" x="410.7" y="281.4" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · digcfdekg_cross · 41.6s</title></rect>
+<rect class="cell" x="433.9" y="281.4" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG named · gene-expression-atlas-okn_cross · 67.2s</title></rect>
+<rect class="cell" x="450.1" y="281.4" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG named · gene-expression-atlas-okn_cross · 82.6s</title></rect>
+<rect class="cell" x="466.4" y="281.4" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · gene-expression-atlas-okn_cross · 46.5s</title></rect>
+<rect class="cell" x="489.6" y="281.4" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Haiku 4.5 · KG named · ncipidkg_cross · 7.6s</title></rect>
+<rect class="cell" x="505.8" y="281.4" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · ncipidkg_cross · 25.6s</title></rect>
+<rect class="cell" x="522.1" y="281.4" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Haiku 4.5 · KG named · ncipidkg_cross · 261.3s</title></rect>
+<rect class="cell" x="545.3" y="281.4" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · nde_cross · 42.1s</title></rect>
+<rect class="cell" x="561.5" y="281.4" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · nde_cross · 46.8s</title></rect>
+<rect class="cell" x="577.8" y="281.4" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · nde_cross · 39.2s</title></rect>
+<rect class="cell" x="601.0" y="281.4" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Haiku 4.5 · KG named · oard-kg_cross · 5.8s</title></rect>
+<rect class="cell" x="617.2" y="281.4" width="13.2" height="13.2" rx="2" fill="#9e2b28"><title>Haiku 4.5 · KG named · oard-kg_cross · 820.1s</title></rect>
+<rect class="cell" x="633.5" y="281.4" width="13.2" height="13.2" rx="2" fill="#d64b47" stroke="#0b0b0b" stroke-width="1.6"><title>Haiku 4.5 · KG named · oard-kg_cross · 730.1s</title></rect>
+<rect class="cell" x="656.7" y="281.4" width="13.2" height="13.2" rx="2" fill="#86b6ef" stroke="#0b0b0b" stroke-width="1.6"><title>Haiku 4.5 · KG named · pankgraph_cross · 6.3s</title></rect>
+<rect class="cell" x="672.9" y="281.4" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG named · pankgraph_cross · 12.8s</title></rect>
+<rect class="cell" x="689.2" y="281.4" width="13.2" height="13.2" rx="2" fill="#256abf" stroke="#0b0b0b" stroke-width="1.6"><title>Haiku 4.5 · KG named · pankgraph_cross · 2.6s</title></rect>
+<rect class="cell" x="712.4" y="281.4" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · prokn_cross · 31.8s</title></rect>
+<rect class="cell" x="728.6" y="281.4" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · prokn_cross · 24.5s</title></rect>
+<rect class="cell" x="744.9" y="281.4" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · prokn_cross · 43.9s</title></rect>
+<rect class="cell" x="768.1" y="281.4" width="13.2" height="13.2" rx="2" fill="#cde2fb" stroke="#0b0b0b" stroke-width="1.6"><title>Haiku 4.5 · KG named · rdkg_cross · 14.2s</title></rect>
+<rect class="cell" x="784.3" y="281.4" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Haiku 4.5 · KG named · rdkg_cross · 10.7s</title></rect>
+<rect class="cell" x="800.6" y="281.4" width="13.2" height="13.2" rx="2" fill="#cde2fb" stroke="#0b0b0b" stroke-width="1.6"><title>Haiku 4.5 · KG named · rdkg_cross · 15.9s</title></rect>
+<rect class="cell" x="823.8" y="281.4" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · spoke-genelab_cross · 32.4s</title></rect>
+<rect class="cell" x="840.0" y="281.4" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Haiku 4.5 · KG named · spoke-genelab_cross · 5.3s</title></rect>
+<rect class="cell" x="856.3" y="281.4" width="13.2" height="13.2" rx="2" fill="#256abf"><title>Haiku 4.5 · KG named · spoke-genelab_cross · 2.6s</title></rect>
+<rect class="cell" x="879.5" y="281.4" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG named · spoke-okn_cross · 13.6s</title></rect>
+<rect class="cell" x="895.7" y="281.4" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Haiku 4.5 · KG named · spoke-okn_cross · 8.2s</title></rect>
+<rect class="cell" x="912.0" y="281.4" width="13.2" height="13.2" rx="2" fill="#256abf"><title>Haiku 4.5 · KG named · spoke-okn_cross · 2.9s</title></rect>
+<text x="249.8" y="311.6" text-anchor="end" font-size="11" fill="#52514e">KG not named</text>
+<text x="982.0" y="311.6" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">2394s</text>
+<rect class="cell" x="266.8" y="301.6" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG not named · biobricks-aopwiki_cross · 46.0s</title></rect>
+<rect class="cell" x="283.0" y="301.6" width="13.2" height="13.2" rx="2" fill="#d64b47"><title>Haiku 4.5 · KG not named · biobricks-aopwiki_cross · 468.9s</title></rect>
+<rect class="cell" x="299.3" y="301.6" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Haiku 4.5 · KG not named · biobricks-aopwiki_cross · 7.1s</title></rect>
+<rect class="cell" x="322.5" y="301.6" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG not named · biomarkerkg_cross · 77.1s</title></rect>
+<rect class="cell" x="338.7" y="301.6" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG not named · biomarkerkg_cross · 20.8s</title></rect>
+<rect class="cell" x="355.0" y="301.6" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG not named · biomarkerkg_cross · 17.6s</title></rect>
+<rect class="cell" x="378.2" y="301.6" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG not named · digcfdekg_cross · 79.8s</title></rect>
+<rect class="cell" x="394.4" y="301.6" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Haiku 4.5 · KG not named · digcfdekg_cross · 6.6s</title></rect>
+<rect class="cell" x="410.7" y="301.6" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG not named · digcfdekg_cross · 36.6s</title></rect>
+<rect class="cell" x="433.9" y="301.6" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG not named · gene-expression-atlas-okn_cross · 152.8s</title></rect>
+<rect class="cell" x="450.1" y="301.6" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG not named · gene-expression-atlas-okn_cross · 33.2s</title></rect>
+<rect class="cell" x="466.4" y="301.6" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG not named · gene-expression-atlas-okn_cross · 41.4s</title></rect>
+<rect class="cell" x="489.6" y="301.6" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG not named · ncipidkg_cross · 76.2s</title></rect>
+<rect class="cell" x="505.8" y="301.6" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Haiku 4.5 · KG not named · ncipidkg_cross · 6.2s</title></rect>
+<rect class="cell" x="522.1" y="301.6" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Haiku 4.5 · KG not named · ncipidkg_cross · 3.9s</title></rect>
+<rect class="cell" x="545.3" y="301.6" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG not named · nde_cross · 44.0s</title></rect>
+<rect class="cell" x="561.5" y="301.6" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Haiku 4.5 · KG not named · nde_cross · 11.4s</title></rect>
+<rect class="cell" x="577.8" y="301.6" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG not named · nde_cross · 82.7s</title></rect>
+<rect class="cell" x="601.0" y="301.6" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG not named · oard-kg_cross · 74.4s</title></rect>
+<rect class="cell" x="617.2" y="301.6" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG not named · oard-kg_cross · 131.2s</title></rect>
+<rect class="cell" x="633.5" y="301.6" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG not named · oard-kg_cross · 48.2s</title></rect>
+<rect class="cell" x="656.7" y="301.6" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG not named · pankgraph_cross · 78.8s</title></rect>
+<rect class="cell" x="672.9" y="301.6" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Haiku 4.5 · KG not named · pankgraph_cross · 10.2s</title></rect>
+<rect class="cell" x="689.2" y="301.6" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG not named · pankgraph_cross · 28.2s</title></rect>
+<rect class="cell" x="712.4" y="301.6" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG not named · prokn_cross · 24.2s</title></rect>
+<rect class="cell" x="728.6" y="301.6" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG not named · prokn_cross · 13.1s</title></rect>
+<rect class="cell" x="744.9" y="301.6" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG not named · prokn_cross · 80.4s</title></rect>
+<rect class="cell" x="768.1" y="301.6" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG not named · rdkg_cross · 34.4s</title></rect>
+<rect class="cell" x="784.3" y="301.6" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Haiku 4.5 · KG not named · rdkg_cross · 4.5s</title></rect>
+<rect class="cell" x="800.6" y="301.6" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG not named · rdkg_cross · 61.5s</title></rect>
+<rect class="cell" x="823.8" y="301.6" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG not named · spoke-genelab_cross · 24.2s</title></rect>
+<rect class="cell" x="840.0" y="301.6" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Haiku 4.5 · KG not named · spoke-genelab_cross · 4.6s</title></rect>
+<rect class="cell" x="856.3" y="301.6" width="13.2" height="13.2" rx="2" fill="#3987e5"><title>Haiku 4.5 · KG not named · spoke-genelab_cross · 5.3s</title></rect>
+<rect class="cell" x="879.5" y="301.6" width="13.2" height="13.2" rx="2" fill="#d64b47"><title>Haiku 4.5 · KG not named · spoke-okn_cross · 466.7s</title></rect>
+<rect class="cell" x="895.7" y="301.6" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG not named · spoke-okn_cross · 82.0s</title></rect>
+<rect class="cell" x="912.0" y="301.6" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Haiku 4.5 · KG not named · spoke-okn_cross · 10.1s</title></rect>
+<text x="249.8" y="331.8" text-anchor="end" font-size="11" fill="#52514e">KG named, −6 tools</text>
+<text x="982.0" y="331.8" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">≥4285s</text>
+<rect class="cell" x="266.8" y="321.9" width="13.2" height="13.2" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG named, −6 tools · biobricks-aopwiki_cross · 19.2s</title></rect>
+<rect class="cell" x="283.0" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named, −6 tools · biobricks-aopwiki_cross · 182.0s</title></rect>
+<rect class="cell" x="299.3" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named, −6 tools · biobricks-aopwiki_cross · 172.4s</title></rect>
+<rect class="cell" x="322.5" y="321.9" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Haiku 4.5 · KG named, −6 tools · biomarkerkg_cross · 198.5s</title></rect>
+<rect class="cell" x="338.7" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named, −6 tools · biomarkerkg_cross · 134.5s</title></rect>
+<rect class="cell" x="355.0" y="321.9" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG named, −6 tools · biomarkerkg_cross · 57.6s</title></rect>
+<rect class="cell" x="378.2" y="321.9" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Haiku 4.5 · KG named, −6 tools · digcfdekg_cross · 319.2s</title></rect>
+<rect class="cell" x="394.4" y="321.9" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named, −6 tools · digcfdekg_cross · 40.0s</title></rect>
+<rect class="cell" x="410.7" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named, −6 tools · digcfdekg_cross · 101.7s</title></rect>
+<rect class="cell" x="433.9" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named, −6 tools · gene-expression-atlas-okn_cross · 104.0s</title></rect>
+<rect class="cell" x="450.1" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named, −6 tools · gene-expression-atlas-okn_cross · 167.9s</title></rect>
+<rect class="cell" x="466.4" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named, −6 tools · gene-expression-atlas-okn_cross · 131.1s</title></rect>
+<rect class="cell" x="489.6" y="321.9" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG named, −6 tools · ncipidkg_cross · 86.8s</title></rect>
+<rect class="cell" x="505.8" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named, −6 tools · ncipidkg_cross · 155.6s</title></rect>
+<rect class="cell" x="522.1" y="321.9" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Haiku 4.5 · KG named, −6 tools · ncipidkg_cross · 240.9s</title></rect>
+<rect class="cell" x="545.3" y="321.9" width="13.2" height="13.2" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named, −6 tools · nde_cross · 42.6s</title></rect>
+<rect class="cell" x="561.5" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named, −6 tools · nde_cross · 130.2s</title></rect>
+<rect class="cell" x="577.8" y="321.9" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG named, −6 tools · nde_cross · 70.0s</title></rect>
+<rect class="cell" x="601.0" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named, −6 tools · oard-kg_cross · 153.2s</title></rect>
+<rect class="cell" x="617.2" y="321.9" width="13.2" height="13.2" rx="2" fill="#3987e5" stroke="#0b0b0b" stroke-width="1.6"><title>Haiku 4.5 · KG named, −6 tools · oard-kg_cross · 3.1s</title></rect>
+<rect class="cell" x="633.5" y="321.9" width="13.2" height="13.2" rx="2" fill="#fadbd9" stroke="#0b0b0b" stroke-width="1.6"><title>Haiku 4.5 · KG named, −6 tools · oard-kg_cross · 81.1s</title></rect>
+<rect class="cell" x="656.7" y="321.9" width="13.2" height="13.2" rx="2" fill="#e87a76" stroke="#0b0b0b" stroke-width="1.6"><title>Haiku 4.5 · KG named, −6 tools · pankgraph_cross · 218.8s</title></rect>
+<rect class="cell" x="672.9" y="321.9" width="13.2" height="13.2" rx="2" fill="#cde2fb" stroke="#0b0b0b" stroke-width="1.6"><title>Haiku 4.5 · KG named, −6 tools · pankgraph_cross · 14.1s</title></rect>
+<rect class="cell" x="689.2" y="321.9" width="13.2" height="13.2" rx="2" fill="#cde2fb" stroke="#0b0b0b" stroke-width="1.6"><title>Haiku 4.5 · KG named, −6 tools · pankgraph_cross · 12.2s</title></rect>
+<rect class="cell" x="712.4" y="321.9" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG named, −6 tools · prokn_cross · 92.2s</title></rect>
+<rect class="cell" x="728.6" y="321.9" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG named, −6 tools · prokn_cross · 57.4s</title></rect>
+<rect class="cell" x="744.9" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named, −6 tools · prokn_cross · 112.8s</title></rect>
+<rect class="cell" x="768.1" y="321.9" width="13.2" height="13.2" rx="2" fill="#fadbd9" stroke="#0b0b0b" stroke-width="1.6"><title>Haiku 4.5 · KG named, −6 tools · rdkg_cross · 85.7s</title></rect>
+<rect class="cell" x="784.3" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named, −6 tools · rdkg_cross · 196.8s</title></rect>
+<rect class="cell" x="800.6" y="321.9" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG named, −6 tools · rdkg_cross · 73.4s</title></rect>
+<rect class="cell" x="823.8" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named, −6 tools · spoke-genelab_cross · 150.1s</title></rect>
+<rect class="cell" x="840.0" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6" stroke="#0b0b0b" stroke-width="1.6"><title>Haiku 4.5 · KG named, −6 tools · spoke-genelab_cross · 153.7s</title></rect>
+<rect class="cell" x="856.3" y="321.9" width="13.2" height="13.2" rx="2" fill="#e87a76"><title>Haiku 4.5 · KG named, −6 tools · spoke-genelab_cross · 302.9s</title></rect>
+<rect class="cell" x="879.5" y="321.9" width="13.2" height="13.2" rx="2" fill="#86b6ef"><title>Haiku 4.5 · KG named, −6 tools · spoke-okn_cross · 6.5s</title></rect>
+<rect class="cell" x="895.7" y="321.9" width="13.2" height="13.2" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG named, −6 tools · spoke-okn_cross · 53.9s</title></rect>
+<rect class="cell" x="912.0" y="321.9" width="13.2" height="13.2" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named, −6 tools · spoke-okn_cross · 163.0s</title></rect>
+<text x="289.7" y="354.1" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 289.7 354.1)">biobricks-aopwiki</text>
+<text x="345.4" y="354.1" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 345.4 354.1)">biomarkerkg</text>
+<text x="401.1" y="354.1" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 401.1 354.1)">digcfdekg</text>
+<text x="456.8" y="354.1" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 456.8 354.1)">gene-expression-atlas-okn</text>
+<text x="512.5" y="354.1" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 512.5 354.1)">ncipidkg</text>
+<text x="568.2" y="354.1" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 568.2 354.1)">nde</text>
+<text x="623.9" y="354.1" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 623.9 354.1)">oard-kg</text>
+<text x="679.6" y="354.1" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 679.6 354.1)">pankgraph</text>
+<text x="735.3" y="354.1" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 735.3 354.1)">prokn</text>
+<text x="791.0" y="354.1" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 791.0 354.1)">rdkg</text>
+<text x="846.7" y="354.1" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 846.7 354.1)">spoke-genelab</text>
+<text x="902.4" y="354.1" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 902.4 354.1)">spoke-okn</text>
+</svg>

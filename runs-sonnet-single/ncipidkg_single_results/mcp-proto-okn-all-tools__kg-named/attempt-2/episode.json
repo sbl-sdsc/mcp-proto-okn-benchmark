@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_single",
+  "wall_s": 35.35,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with 87 source/target protein pairs annotated with the biological process \"protein sumoylation\" (GO:0016925), ordered by descending evidence count, then alphabetically by source and target protein symbols.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 399" width="1000" height="399" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img">
+<title>Server Time per Attempt, by Model — Cross Graph Ontology Expansion</title>
+<desc>Heatmap of seconds spent inside the server, three models x 12 questions x three attempts.</desc>
+<rect width="1000" height="399" fill="#fcfcfb"/>
+<text x="22" y="22" font-size="15" font-weight="600" fill="#0b0b0b">Server Time per Attempt, by Model — Cross Graph Ontology Expansion</text>
+<g transform="translate(0 30)">
+<rect x="202.8" y="10" width="20.0" height="10" fill="#184f95"/>
+<rect x="222.8" y="10" width="20.0" height="10" fill="#256abf"/>
+<rect x="242.8" y="10" width="20.0" height="10" fill="#3987e5"/>
+<rect x="262.8" y="10" width="20.0" height="10" fill="#86b6ef"/>
+<rect x="282.8" y="10" width="20.0" height="10" fill="#cde2fb"/>
+<rect x="302.8" y="10" width="20.0" height="10" fill="#f0efec"/>
+<rect x="322.8" y="10" width="20.0" height="10" fill="#fadbd9"/>
+<rect x="342.8" y="10" width="20.0" height="10" fill="#f2a9a6"/>
+<rect x="362.8" y="10" width="20.0" height="10" fill="#e87a76"/>
+<rect x="382.8" y="10" width="20.0" height="10" fill="#d64b47"/>
+<rect x="402.8" y="10" width="20.0" height="10" fill="#9e2b28"/>
+<text x="205.0" y="34" text-anchor="start" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace">1s</text>
+<text x="422.8" y="34" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace">1000s</text>
+<line x1="312.8" y1="20" x2="312.8" y2="38" stroke="#c3c2b7" stroke-width="1"/><text x="312.8" y="50" text-anchor="middle" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace">median 30.5s</text>
+<rect x="448.8" y="10" width="10" height="10" rx="2" fill="#e87a76" stroke="#0b0b0b" stroke-width="1.6"/><text x="464.8" y="19" font-size="12" fill="#52514e">hit the 900s timeout</text>
+</g>
+<text x="982.0" y="110.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace">total</text>
+<text x="118.6" y="121.5" text-anchor="end" font-size="12.5" font-weight="600" fill="#0b0b0b">Opus 5</text>
+<text x="118.6" y="135.5" text-anchor="end" font-size="10.5" fill="#52514e">effort high</text>
+<text x="185.8" y="127.3" text-anchor="end" font-size="11" fill="#52514e">KG named</text>
+<text x="982.0" y="127.3" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">≥3296s</text>
+<rect class="cell" x="202.8" y="116.0" width="15.0" height="15.0" rx="2" fill="#f0efec"><title>Opus 5 · KG named · nde-expand_autoimmune · 33.2s</title></rect>
+<rect class="cell" x="220.8" y="116.0" width="15.0" height="15.0" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · nde-expand_autoimmune · 9.6s</title></rect>
+<rect class="cell" x="238.8" y="116.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Opus 5 · KG named · nde-expand_autoimmune · 12.8s</title></rect>
+<rect class="cell" x="263.8" y="116.0" width="15.0" height="15.0" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · nde-exact_autoimmune · 6.6s</title></rect>
+<rect class="cell" x="281.8" y="116.0" width="15.0" height="15.0" rx="2" fill="#3987e5"><title>Opus 5 · KG named · nde-exact_autoimmune · 3.6s</title></rect>
+<rect class="cell" x="299.9" y="116.0" width="15.0" height="15.0" rx="2" fill="#3987e5"><title>Opus 5 · KG named · nde-exact_autoimmune · 3.2s</title></rect>
+<rect class="cell" x="324.9" y="116.0" width="15.0" height="15.0" rx="2" fill="#e87a76"><title>Opus 5 · KG named · nde-expand_cardiovascular · 177.5s</title></rect>
+<rect class="cell" x="342.9" y="116.0" width="15.0" height="15.0" rx="2" fill="#e87a76"><title>Opus 5 · KG named · nde-expand_cardiovascular · 227.8s</title></rect>
+<rect class="cell" x="360.9" y="116.0" width="15.0" height="15.0" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named · nde-expand_cardiovascular · 149.7s</title></rect>
+<rect class="cell" x="385.9" y="116.0" width="15.0" height="15.0" rx="2" fill="#3987e5"><title>Opus 5 · KG named · nde-exact_cardiovascular · 4.1s</title></rect>
+<rect class="cell" x="403.9" y="116.0" width="15.0" height="15.0" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · nde-exact_cardiovascular · 5.7s</title></rect>
+<rect class="cell" x="421.9" y="116.0" width="15.0" height="15.0" rx="2" fill="#f0efec"><title>Opus 5 · KG named · nde-exact_cardiovascular · 34.2s</title></rect>
+<rect class="cell" x="446.9" y="116.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Opus 5 · KG named · pankgraph-expand_hormonesecretion · 21.2s</title></rect>
+<rect class="cell" x="464.9" y="116.0" width="15.0" height="15.0" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · pankgraph-expand_hormonesecretion · 9.9s</title></rect>
+<rect class="cell" x="483.0" y="116.0" width="15.0" height="15.0" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named · pankgraph-expand_hormonesecretion · 163.6s</title></rect>
+<rect class="cell" x="508.0" y="116.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Opus 5 · KG named · pankgraph-exact_hormonesecretion · 14.8s</title></rect>
+<rect class="cell" x="526.0" y="116.0" width="15.0" height="15.0" rx="2" fill="#86b6ef"><title>Opus 5 · KG named · pankgraph-exact_hormonesecretion · 7.4s</title></rect>
+<rect class="cell" x="544.0" y="116.0" width="15.0" height="15.0" rx="2" fill="#3987e5"><title>Opus 5 · KG named · pankgraph-exact_hormonesecretion · 5.3s</title></rect>
+<rect class="cell" x="569.0" y="116.0" width="15.0" height="15.0" rx="2" fill="#fadbd9"><title>Opus 5 · KG named · oard-kg-expand_metabolic · 85.8s</title></rect>
+<rect class="cell" x="587.0" y="116.0" width="15.0" height="15.0" rx="2" fill="#f0efec"><title>Opus 5 · KG named · oard-kg-expand_metabolic · 32.4s</title></rect>
+<rect class="cell" x="605.0" y="116.0" width="15.0" height="15.0" rx="2" fill="#fadbd9"><title>Opus 5 · KG named · oard-kg-expand_metabolic · 52.5s</title></rect>
+<rect class="cell" x="630.0" y="116.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Opus 5 · KG named · oard-kg-exact_metabolic · 18.6s</title></rect>
+<rect class="cell" x="648.0" y="116.0" width="15.0" height="15.0" rx="2" fill="#3987e5"><title>Opus 5 · KG named · oard-kg-exact_metabolic · 3.6s</title></rect>
+<rect class="cell" x="666.1" y="116.0" width="15.0" height="15.0" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named · oard-kg-exact_metabolic · 88.4s</title></rect>
+<rect class="cell" x="691.1" y="116.0" width="15.0" height="15.0" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named · rdkg-expand_musculoskeletal · 98.8s</title></rect>
+<rect class="cell" x="709.1" y="116.0" width="15.0" height="15.0" rx="2" fill="#e87a76"><title>Opus 5 · KG named · rdkg-expand_musculoskeletal · 217.9s</title></rect>
+<rect class="cell" x="727.1" y="116.0" width="15.0" height="15.0" rx="2" fill="#f2a9a6"><title>Opus 5 · KG named · rdkg-expand_musculoskeletal · 98.2s</title></rect>
+<rect class="cell" x="752.1" y="116.0" width="15.0" height="15.0" rx="2" fill="#3987e5"><title>Opus 5 · KG named · rdkg-exact_musculoskeletal · 3.3s</title></rect>
+<rect class="cell" x="770.1" y="116.0" width="15.0" height="15.0" rx="2" fill="#256abf"><title>Opus 5 · KG named · rdkg-exact_musculoskeletal · 2.3s</title></rect>
+<rect class="cell" x="788.1" y="116.0" width="15.0" height="15.0" rx="2" fill="#f0efec"><title>Opus 5 · KG named · rdkg-exact_musculoskeletal · 28.9s</title></rect>
+<rect class="cell" x="813.1" y="116.0" width="15.0" height="15.0" rx="2" fill="#e87a76"><title>Opus 5 · KG named · rdkg-expand_neurological · 321.8s</title></rect>
+<rect class="cell" x="831.1" y="116.0" width="15.0" height="15.0" rx="2" fill="#d64b47"><title>Opus 5 · KG named · rdkg-expand_neurological · 403.6s</title></rect>
+<rect class="cell" x="849.2" y="116.0" width="15.0" height="15.0" rx="2" fill="#d64b47" stroke="#0b0b0b" stroke-width="1.6"><title>Opus 5 · KG named · rdkg-expand_neurological · 419.0s</title></rect>
+<rect class="cell" x="874.2" y="116.0" width="15.0" height="15.0" rx="2" fill="#e87a76"><title>Opus 5 · KG named · rdkg-exact_neurological · 222.2s</title></rect>
+<rect class="cell" x="892.2" y="116.0" width="15.0" height="15.0" rx="2" fill="#f0efec"><title>Opus 5 · KG named · rdkg-exact_neurological · 27.5s</title></rect>
+<rect class="cell" x="910.2" y="116.0" width="15.0" height="15.0" rx="2" fill="#e87a76"><title>Opus 5 · KG named · rdkg-exact_neurological · 281.0s</title></rect>
+<line x1="22" x2="982" y1="149.0" y2="149.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="118.6" y="165.5" text-anchor="end" font-size="12.5" font-weight="600" fill="#0b0b0b">Sonnet 5</text>
+<text x="118.6" y="179.5" text-anchor="end" font-size="10.5" fill="#52514e">effort medium</text>
+<text x="185.8" y="171.3" text-anchor="end" font-size="11" fill="#52514e">KG named</text>
+<text x="982.0" y="171.3" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">≥3681s</text>
+<rect class="cell" x="202.8" y="160.0" width="15.0" height="15.0" rx="2" fill="#d64b47" stroke="#0b0b0b" stroke-width="1.6"><title>Sonnet 5 · KG named · nde-expand_autoimmune · 674.9s</title></rect>
+<rect class="cell" x="220.8" y="160.0" width="15.0" height="15.0" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG named · nde-expand_autoimmune · 8.7s</title></rect>
+<rect class="cell" x="238.8" y="160.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named · nde-expand_autoimmune · 19.7s</title></rect>
+<rect class="cell" x="263.8" y="160.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named · nde-exact_autoimmune · 18.6s</title></rect>
+<rect class="cell" x="281.8" y="160.0" width="15.0" height="15.0" rx="2" fill="#3987e5"><title>Sonnet 5 · KG named · nde-exact_autoimmune · 3.8s</title></rect>
+<rect class="cell" x="299.9" y="160.0" width="15.0" height="15.0" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG named · nde-exact_autoimmune · 6.8s</title></rect>
+<rect class="cell" x="324.9" y="160.0" width="15.0" height="15.0" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named · nde-expand_cardiovascular · 61.5s</title></rect>
+<rect class="cell" x="342.9" y="160.0" width="15.0" height="15.0" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named · nde-expand_cardiovascular · 86.4s</title></rect>
+<rect class="cell" x="360.9" y="160.0" width="15.0" height="15.0" rx="2" fill="#f2a9a6"><title>Sonnet 5 · KG named · nde-expand_cardiovascular · 112.7s</title></rect>
+<rect class="cell" x="385.9" y="160.0" width="15.0" height="15.0" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named · nde-exact_cardiovascular · 64.5s</title></rect>
+<rect class="cell" x="403.9" y="160.0" width="15.0" height="15.0" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named · nde-exact_cardiovascular · 55.8s</title></rect>
+<rect class="cell" x="421.9" y="160.0" width="15.0" height="15.0" rx="2" fill="#f2a9a6"><title>Sonnet 5 · KG named · nde-exact_cardiovascular · 91.6s</title></rect>
+<rect class="cell" x="446.9" y="160.0" width="15.0" height="15.0" rx="2" fill="#f2a9a6"><title>Sonnet 5 · KG named · pankgraph-expand_hormonesecretion · 129.8s</title></rect>
+<rect class="cell" x="464.9" y="160.0" width="15.0" height="15.0" rx="2" fill="#f0efec"><title>Sonnet 5 · KG named · pankgraph-expand_hormonesecretion · 27.1s</title></rect>
+<rect class="cell" x="483.0" y="160.0" width="15.0" height="15.0" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG named · pankgraph-expand_hormonesecretion · 9.4s</title></rect>
+<rect class="cell" x="508.0" y="160.0" width="15.0" height="15.0" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG named · pankgraph-exact_hormonesecretion · 5.4s</title></rect>
+<rect class="cell" x="526.0" y="160.0" width="15.0" height="15.0" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG named · pankgraph-exact_hormonesecretion · 9.4s</title></rect>
+<rect class="cell" x="544.0" y="160.0" width="15.0" height="15.0" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG named · pankgraph-exact_hormonesecretion · 7.8s</title></rect>
+<rect class="cell" x="569.0" y="160.0" width="15.0" height="15.0" rx="2" fill="#f2a9a6"><title>Sonnet 5 · KG named · oard-kg-expand_metabolic · 110.6s</title></rect>
+<rect class="cell" x="587.0" y="160.0" width="15.0" height="15.0" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named · oard-kg-expand_metabolic · 73.2s</title></rect>
+<rect class="cell" x="605.0" y="160.0" width="15.0" height="15.0" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named · oard-kg-expand_metabolic · 51.9s</title></rect>
+<rect class="cell" x="630.0" y="160.0" width="15.0" height="15.0" rx="2" fill="#86b6ef"><title>Sonnet 5 · KG named · oard-kg-exact_metabolic · 7.2s</title></rect>
+<rect class="cell" x="648.0" y="160.0" width="15.0" height="15.0" rx="2" fill="#3987e5"><title>Sonnet 5 · KG named · oard-kg-exact_metabolic · 5.1s</title></rect>
+<rect class="cell" x="666.1" y="160.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named · oard-kg-exact_metabolic · 16.5s</title></rect>
+<rect class="cell" x="691.1" y="160.0" width="15.0" height="15.0" rx="2" fill="#e87a76"><title>Sonnet 5 · KG named · rdkg-expand_musculoskeletal · 278.1s</title></rect>
+<rect class="cell" x="709.1" y="160.0" width="15.0" height="15.0" rx="2" fill="#f2a9a6"><title>Sonnet 5 · KG named · rdkg-expand_musculoskeletal · 113.0s</title></rect>
+<rect class="cell" x="727.1" y="160.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named · rdkg-expand_musculoskeletal · 11.8s</title></rect>
+<rect class="cell" x="752.1" y="160.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named · rdkg-exact_musculoskeletal · 16.8s</title></rect>
+<rect class="cell" x="770.1" y="160.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named · rdkg-exact_musculoskeletal · 19.2s</title></rect>
+<rect class="cell" x="788.1" y="160.0" width="15.0" height="15.0" rx="2" fill="#fadbd9"><title>Sonnet 5 · KG named · rdkg-exact_musculoskeletal · 77.4s</title></rect>
+<rect class="cell" x="813.1" y="160.0" width="15.0" height="15.0" rx="2" fill="#d64b47"><title>Sonnet 5 · KG named · rdkg-expand_neurological · 498.3s</title></rect>
+<rect class="cell" x="831.1" y="160.0" width="15.0" height="15.0" rx="2" fill="#d64b47"><title>Sonnet 5 · KG named · rdkg-expand_neurological · 399.8s</title></rect>
+<rect class="cell" x="849.2" y="160.0" width="15.0" height="15.0" rx="2" fill="#d64b47"><title>Sonnet 5 · KG named · rdkg-expand_neurological · 465.4s</title></rect>
+<rect class="cell" x="874.2" y="160.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Sonnet 5 · KG named · rdkg-exact_neurological · 20.1s</title></rect>
+<rect class="cell" x="892.2" y="160.0" width="15.0" height="15.0" rx="2" fill="#256abf"><title>Sonnet 5 · KG named · rdkg-exact_neurological · 2.4s</title></rect>
+<rect class="cell" x="910.2" y="160.0" width="15.0" height="15.0" rx="2" fill="#f2a9a6"><title>Sonnet 5 · KG named · rdkg-exact_neurological · 120.5s</title></rect>
+<line x1="22" x2="982" y1="193.0" y2="193.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="118.6" y="209.5" text-anchor="end" font-size="12.5" font-weight="600" fill="#0b0b0b">Haiku 4.5</text>
+<text x="118.6" y="223.5" text-anchor="end" font-size="10.5" fill="#52514e">effort default</text>
+<text x="185.8" y="215.3" text-anchor="end" font-size="11" fill="#52514e">KG named</text>
+<text x="982.0" y="215.3" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">4165s</text>
+<rect class="cell" x="202.8" y="204.0" width="15.0" height="15.0" rx="2" fill="#3987e5"><title>Haiku 4.5 · KG named · nde-expand_autoimmune · 3.1s</title></rect>
+<rect class="cell" x="220.8" y="204.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG named · nde-expand_autoimmune · 14.7s</title></rect>
+<rect class="cell" x="238.8" y="204.0" width="15.0" height="15.0" rx="2" fill="#d64b47"><title>Haiku 4.5 · KG named · nde-expand_autoimmune · 361.8s</title></rect>
+<rect class="cell" x="263.8" y="204.0" width="15.0" height="15.0" rx="2" fill="#86b6ef"><title>Haiku 4.5 · KG named · nde-exact_autoimmune · 9.5s</title></rect>
+<rect class="cell" x="281.8" y="204.0" width="15.0" height="15.0" rx="2" fill="#256abf"><title>Haiku 4.5 · KG named · nde-exact_autoimmune · 1.6s</title></rect>
+<rect class="cell" x="299.9" y="204.0" width="15.0" height="15.0" rx="2" fill="#3987e5"><title>Haiku 4.5 · KG named · nde-exact_autoimmune · 3.3s</title></rect>
+<rect class="cell" x="324.9" y="204.0" width="15.0" height="15.0" rx="2" fill="#3987e5"><title>Haiku 4.5 · KG named · nde-expand_cardiovascular · 3.4s</title></rect>
+<rect class="cell" x="342.9" y="204.0" width="15.0" height="15.0" rx="2" fill="#d64b47"><title>Haiku 4.5 · KG named · nde-expand_cardiovascular · 380.9s</title></rect>
+<rect class="cell" x="360.9" y="204.0" width="15.0" height="15.0" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named · nde-expand_cardiovascular · 127.1s</title></rect>
+<rect class="cell" x="385.9" y="204.0" width="15.0" height="15.0" rx="2" fill="#184f95"><title>Haiku 4.5 · KG named · nde-exact_cardiovascular · 1.3s</title></rect>
+<rect class="cell" x="403.9" y="204.0" width="15.0" height="15.0" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG named · nde-exact_cardiovascular · 76.6s</title></rect>
+<rect class="cell" x="421.9" y="204.0" width="15.0" height="15.0" rx="2" fill="#d64b47"><title>Haiku 4.5 · KG named · nde-exact_cardiovascular · 364.1s</title></rect>
+<rect class="cell" x="446.9" y="204.0" width="15.0" height="15.0" rx="2" fill="#d64b47"><title>Haiku 4.5 · KG named · pankgraph-expand_hormonesecretion · 380.5s</title></rect>
+<rect class="cell" x="464.9" y="204.0" width="15.0" height="15.0" rx="2" fill="#f2a9a6"><title>Haiku 4.5 · KG named · pankgraph-expand_hormonesecretion · 116.8s</title></rect>
+<rect class="cell" x="483.0" y="204.0" width="15.0" height="15.0" rx="2" fill="#d64b47"><title>Haiku 4.5 · KG named · pankgraph-expand_hormonesecretion · 371.4s</title></rect>
+<rect class="cell" x="508.0" y="204.0" width="15.0" height="15.0" rx="2" fill="#e87a76"><title>Haiku 4.5 · KG named · pankgraph-exact_hormonesecretion · 205.3s</title></rect>
+<rect class="cell" x="526.0" y="204.0" width="15.0" height="15.0" rx="2" fill="#fadbd9"><title>Haiku 4.5 · KG named · pankgraph-exact_hormonesecretion · 45.6s</title></rect>
+<rect class="cell" x="544.0" y="204.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG named · pankgraph-exact_hormonesecretion · 13.0s</title></rect>
+<rect class="cell" x="569.0" y="204.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG named · oard-kg-expand_metabolic · 13.0s</title></rect>
+<rect class="cell" x="587.0" y="204.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG named · oard-kg-expand_metabolic · 17.5s</title></rect>
+<rect class="cell" x="605.0" y="204.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG named · oard-kg-expand_metabolic · 20.0s</title></rect>
+<rect class="cell" x="630.0" y="204.0" width="15.0" height="15.0" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · oard-kg-exact_metabolic · 32.3s</title></rect>
+<rect class="cell" x="648.0" y="204.0" width="15.0" height="15.0" rx="2" fill="#d64b47"><title>Haiku 4.5 · KG named · oard-kg-exact_metabolic · 369.2s</title></rect>
+<rect class="cell" x="666.1" y="204.0" width="15.0" height="15.0" rx="2" fill="#d64b47"><title>Haiku 4.5 · KG named · oard-kg-exact_metabolic · 380.2s</title></rect>
+<rect class="cell" x="691.1" y="204.0" width="15.0" height="15.0" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · rdkg-expand_musculoskeletal · 35.5s</title></rect>
+<rect class="cell" x="709.1" y="204.0" width="15.0" height="15.0" rx="2" fill="#e87a76"><title>Haiku 4.5 · KG named · rdkg-expand_musculoskeletal · 267.9s</title></rect>
+<rect class="cell" x="727.1" y="204.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG named · rdkg-expand_musculoskeletal · 20.5s</title></rect>
+<rect class="cell" x="752.1" y="204.0" width="15.0" height="15.0" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · rdkg-exact_musculoskeletal · 32.1s</title></rect>
+<rect class="cell" x="770.1" y="204.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG named · rdkg-exact_musculoskeletal · 11.9s</title></rect>
+<rect class="cell" x="788.1" y="204.0" width="15.0" height="15.0" rx="2" fill="#86b6ef"><title>Haiku 4.5 · KG named · rdkg-exact_musculoskeletal · 9.1s</title></rect>
+<rect class="cell" x="813.1" y="204.0" width="15.0" height="15.0" rx="2" fill="#f0efec"><title>Haiku 4.5 · KG named · rdkg-expand_neurological · 36.4s</title></rect>
+<rect class="cell" x="831.1" y="204.0" width="15.0" height="15.0" rx="2" fill="#cde2fb"><title>Haiku 4.5 · KG named · rdkg-expand_neurological · 11.4s</title></rect>
+<rect class="cell" x="849.2" y="204.0" width="15.0" height="15.0" rx="2" fill="#d64b47"><title>Haiku 4.5 · KG named · rdkg-expand_neurological · 415.0s</title></rect>
+<rect class="cell" x="874.2" y="204.0" width="15.0" height="15.0" rx="2" fill="#3987e5"><title>Haiku 4.5 · KG named · rdkg-exact_neurological · 4.9s</title></rect>
+<rect class="cell" x="892.2" y="204.0" width="15.0" height="15.0" rx="2" fill="#3987e5"><title>Haiku 4.5 · KG named · rdkg-exact_neurological · 4.6s</title></rect>
+<rect class="cell" x="910.2" y="204.0" width="15.0" height="15.0" rx="2" fill="#3987e5"><title>Haiku 4.5 · KG named · rdkg-exact_neurological · 3.1s</title></rect>
+<text x="228.3" y="238.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 228.3 238.0)">nde-expand_autoimmune</text>
+<text x="289.4" y="238.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 289.4 238.0)">nde-exact_autoimmune</text>
+<text x="350.4" y="238.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 350.4 238.0)">nde-expand_cardiovascular</text>
+<text x="411.4" y="238.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 411.4 238.0)">nde-exact_cardiovascular</text>
+<text x="472.5" y="238.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 472.5 238.0)">pankgraph-expand_hormonesecretion</text>
+<text x="533.5" y="238.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 533.5 238.0)">pankgraph-exact_hormonesecretion</text>
+<text x="594.5" y="238.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 594.5 238.0)">oard-kg-expand_metabolic</text>
+<text x="655.6" y="238.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 655.6 238.0)">oard-kg-exact_metabolic</text>
+<text x="716.6" y="238.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 716.6 238.0)">rdkg-expand_musculoskeletal</text>
+<text x="777.6" y="238.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 777.6 238.0)">rdkg-exact_musculoskeletal</text>
+<text x="838.7" y="238.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 838.7 238.0)">rdkg-expand_neurological</text>
+<text x="899.7" y="238.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 899.7 238.0)">rdkg-exact_neurological</text>
+</svg>

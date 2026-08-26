@@ -1,0 +1,11 @@
+{
+  "id": "spoke-okn_single",
+  "wall_s": 45.05,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've submitted the CSV with the 10 New Mexico places with the highest age-adjusted COPD prevalence, all with populations of at least 5,000. The data is ordered by descending prevalence, then alphabetically by place name, then by place IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

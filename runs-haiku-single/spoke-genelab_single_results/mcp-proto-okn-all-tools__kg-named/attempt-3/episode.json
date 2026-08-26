@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_single",
+  "wall_s": 209.12,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've identified and extracted the differential gene expression data from the OSD-244 study. \n\n**Summary of what was found:**\n- Study: OSD-244\n- Assay: OSD-244-fcfe5c9b3a0285e1f37abc9c08872844\n- This assay compares **spaceflight vs. ground control** (the only experimental difference), with both groups having identical secondary factors (\"On Earth\" condition) and biological material (thymus from mouse)\n- The results show the top 10 model-organism genes (Mus musculus) with adjusted p-values ≤ 0.05\n- Sorted by descending log2 fold change, with positive values indicating upregulation in spaceflight conditions\n\nThe data has been submitted as a CSV file with columns for gene symbol, gene IRI, log2 fold change, and adjusted p-value.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-exact_metabolic",
+  "wall_s": 65.32,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: an empty result (header row only).\n\n`disease_name,disease_iri,ehr_phenotypic_feature_count,curated_phenotypic_feature_count`",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

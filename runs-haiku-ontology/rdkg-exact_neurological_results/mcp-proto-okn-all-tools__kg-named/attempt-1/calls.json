@@ -1,0 +1,202 @@
+{
+  "calls": [
+    {
+      "name": "get_schema",
+      "args": "{\"graph_name\": \"rdkg\"}",
+      "duration_s": 0.22,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"schema\": {\n    \"classes\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\"\n      ],\n      \"data\": [\n        [\n          \"https://w3id.org/biolink/vocab/AnatomicalEntity\",\n          \"Anatomical Entity\",\n          \"An anatomical structure or body part.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/BiologicalProcess\",\n          \"Biological Process\",\n          \"A biological process.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/ChemicalEntity\",\n          \"Chemical Entity\",\n          \"A chemical substance or entity.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/ChemicalExposure\",\n          \"Chemical Exposure\",\n          \"An exposure to a chemical, represented as a risk or contributing factor for disease.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"Disease\",\n          \"A rare disease or disorder, harmonized across MONDO, Orphanet/ORDO, OMIM, and UMLS identifiers.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Drug\",\n          \"Drug\",\n          \"A drug or pharmaceutical agent used to treat disease.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/ExposureEvent\",\n          \"Exposure Event\",\n          \"An exposure event associated with disease.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Gene\",\n          \"Gene\",\n          \"A gene associated with disease, identified by its NCBI Gene identifier.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          \"Phenotypic Feature\",\n          \"A phenotype or clinical feature, such as a sign, symptom, mode of inheritance, or onset (HPO terms).\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/SequenceVariant\",\n          \"Sequence Variant\",\n          \"A genomic sequence variant.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Treatment\",\n          \"Treatment\",\n          \"A treatment or therapeutic intervention.\",\n          \"Class\"\n        ]\n      ],\n      \"count\": 11\n    },\n    \"predicates\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"source_class\",\n        \"target_class\",\n        \"has_edge_properties\"\n      ],\n      \"data\": [\n        [\n          \"http://www.w3.org/2000/01/rdf-schema#comment\",\n          \"comment\",\n          \"A descriptive comment or definition for an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2000/01/rdf-schema#label\",\n          \"label\",\n          \"A human-readable label for an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2002/07/owl#versionInfo\",\n          \"versionInfo\",\n          \"Version information for the knowledge graph.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2004/02/skos/core#prefLabel\",\n          \"prefLabel\",\n          \"The preferred human-readable label for an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/associated_with\",\n          \"Associated With\",\n          \"A general association between a disease and a related entity such as a treatment.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Treatment\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/category\",\n          \"category\",\n          \"The Biolink category assigned to an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/causes_condition\",\n          \"Causes Condition\",\n          \"Relates a variant to the disease it causes.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/SequenceVariant\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/contraindicated_for\",\n          \"Contraindicated For\",\n          \"Indicates a drug or treatment that is contraindicated for a disease.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Drug|https://w3id.org/biolink/vocab/Treatment\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/contributes_to\",\n          \"Contributes To\",\n          \"Relates a contributing factor, such as a chemical exposure or gene, to a disease.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ChemicalExposure|https://w3id.org/biolink/vocab/Gene\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/disease_has_location\",\n          \"Disease Has Location\",\n          \"Relates a disease to the anatomical structure or biological process where it manifests.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/AnatomicalEntity|https://w3id.org/biolink/vocab/BiologicalProcess\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/gene_associated_with_condition\",\n          \"Gene Associated With Condition\",\n          \"Relates a gene to a disease condition.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Gene\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/genetic_association\",\n          \"Genetic Association\",\n          \"A genetic association between a disease and a gene.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Gene\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_gene\",\n          \"Has Gene\",\n          \"Relates a variant to its gene.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/SequenceVariant\",\n          \"https://w3id.org/biolink/vocab/Gene\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_mode_of_inheritance\",\n          \"Has Mode Of Inheritance\",\n          \"Relates a disease to its mode of inheritance (an HPO inheritance term).\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_onset\",\n          \"Has Onset\",\n          \"Relates a disease to its age or type of onset.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_phenotype\",\n          \"Has Phenotype\",\n          \"Relates a disease to its associated phenotypes.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/id\",\n          \"id\",\n          \"The compact identifier (CURIE) of an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/prevented_by\",\n          \"Prevented By\",\n          \"Relates a disease to a treatment that prevents it.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Treatment\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/related_to\",\n          \"Related To\",\n          \"A general association between entities.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/subclass_of\",\n          \"Subclass Of\",\n          \"Indicates a hierarchical relationship between diseases.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/treats\",\n          \"Treats\",\n          \"Relates a drug to the disease it treats.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Drug|https://w3id.org/biolink/vocab/Treatment\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ]\n      ],\n      \"count\": 21\n    },\n    \"edge_properties\": {},\n    \"node_properties\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"class\"\n      ],\n      \"data\": [],\n      \"count\": 0\n    }\n  }\n}",
+      "result_chars": 9114,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_schema",
+      "args": "{\"graph_name\": \"gene-expression-atlas-okn\"}",
+      "duration_s": 0.193,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"gene-expression-atlas-okn\",\n  \"schema\": {\n    \"classes\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\"\n      ],\n      \"data\": [\n        [\n          \"https://w3id.org/biolink/vocab/AnatomicalEntity\",\n          \"AnatomicalEntity\",\n          \"An anatomical entity from ontology (e.g. UBERON) describing anatomical structures examined in assays\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Assay\",\n          \"Assay\",\n          \"A unique assay instance representing differential gene expression measurements from Gene Expression Atlas\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Association\",\n          \"Association\",\n          \"A general association between entities in the knowledge graph\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Attribute\",\n          \"Attribute\",\n          \"An attribute or characteristic of an entity\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/BiologicalSex\",\n          \"BiologicalSex\",\n          \"The biological sex of study subjects\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Cell\",\n          \"Cell\",\n          \"A cell type from Cell Ontology (CL) examined in assays or studies\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"Disease\",\n          \"A disease studied in experiments\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Gene\",\n          \"Gene\",\n          \"A gene with unique identifier (NCBI Gene ID or Ensembl ID)\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/GeneExpressionMixin\",\n          \"GeneExpressionMixin\",\n          \"An association representing differential gene expression between an assay and a gene with quantitative properties\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/LifeStage\",\n          \"LifeStage\",\n          \"The life stage or developmental stage of study subjects\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/OntologyClass\",\n          \"Ontology Class\",\n          \"\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/OrganismTaxon\",\n          \"Organism Taxon\",\n          \"\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Pathway\",\n          \"Pathway\",\n          \"A biological pathway\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/PopulationOfIndividualOrganisms\",\n          \"PopulationOfIndividualOrganisms\",\n          \"A population or group of organisms\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/ProteinDomain\",\n          \"ProteinDomain\",\n          \"A protein domain\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Study\",\n          \"Study\",\n          \"A study from Gene Expression Atlas containing multiple assays\",\n          \"Class\"\n        ]\n      ],\n      \"count\": 16\n    },\n    \"predicates\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"source_class\",\n        \"target_class\",\n        \"has_edge_properties\"\n      ],\n      \"data\": [\n        [\n          \"https://w3id.org/biolink/vocab/has_attribute\",\n          \"has_attribute\",\n          \"Links a study to its population attribute\",\n          \"Predicate\",\n          \"Study\",\n          \"PopulationOfIndividualOrganisms\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_output\",\n          \"has_output\",\n          \"Links a study to its assay outputs\",\n          \"Predicate\",\n          \"Study\",\n          \"Assay\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/in_taxon\",\n          \"in_taxon\",\n          \"Links a study to its taxonomic organism\",\n          \"Predicate\",\n          \"Study\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/object\",\n          \"object\",\n          \"Links GeneExpressionMixin to its object gene\",\n          \"Predicate\",\n          \"GeneExpressionMixin\",\n          \"Gene\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/predicate\",\n          \"predicate\",\n          \"Defines the relationship type in an association (typically affects_expression_of)\",\n          \"Predicate\",\n          \"GeneExpressionMixin\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/studies\",\n          \"studies\",\n          \"Links a study to disease studied\",\n          \"Predicate\",\n          \"Study\",\n          \"Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/subject\",\n          \"subject\",\n          \"Links GeneExpressionMixin to its subject assay\",\n          \"Predicate\",\n          \"GeneExpressionMixin\",\n          \"Assay\",\n          false\n        ]\n      ],\n      \"count\": 7\n    },\n    \"edge_properties\": {},\n    \"node_properties\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"class\"\n      ],\n      \"data\": [\n        [\n          \"http://purl.org/okn/wobd/array_design\",\n          \"array_design\",\n          \"Array design identifier for the assay (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/contrast_id\",\n          \"contrast_id\",\n          \"Unique identifier for the contrast in an association (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/direction\",\n          \"Direction\",\n          \"The direction of differential expression (e.g., up- or down-regulated).\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/effect_size\",\n          \"effect_size\",\n          \"Effect size measure for the association (float)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/enrichment_source\",\n          \"Enrichment Source\",\n          \"The source ontology or database used for functional enrichment analysis.\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/experimental_factors\",\n          \"experimental_factors\",\n          \"Experimental factors applied in the study (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/organism\",\n          \"Organism\",\n          \"The organism in which gene expression was measured.\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/p_value\",\n          \"p_value\",\n          \"Unadjusted p-value for statistical significance (float)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/project_title\",\n          \"project_title\",\n          \"Title of the study/project (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/pubmed_id\",\n          \"pubmed_id\",\n          \"PubMed identifier for associated publication (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/secondary_accessions\",\n          \"secondary_accessions\",\n          \"Alternative accession identifiers for the study (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/source\",\n          \"source\",\n          \"Data source (Gene Expression Atlas) (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/submitter_name\",\n          \"submitter_name\",\n          \"Name of study submitter (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/technology\",\n          \"technology\",\n          \"Platform or technology used for the assay (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/description\",\n          \"description\",\n          \"Textual description of an entity (string)\",\n          \"NodeProperty\",\n          \"Assay\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/id\",\n          \"id\",\n          \"Unique identifier for an entity (string)\",\n          \"NodeProperty\",\n          \"ProteinDomain\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/name\",\n          \"name\",\n          \"Human-readable name for an entity (string)\",\n          \"NodeProperty\",\n          \"ProteinDomain\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/symbol\",\n          \"symbol\",\n          \"Gene symbol (string)\",\n          \"NodeProperty\",\n          \"Gene\"\n        ]\n      ],\n      \"count\": 18\n    }\n  }\n}",
+      "result_chars": 8925,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_join_strategy",
+      "args": "{\"graph_a\": \"rdkg\", \"graph_b\": \"gene-expression-atlas-okn\"}",
+      "duration_s": 0.002,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"can_join\": false,\n  \"common_identifiers\": [],\n  \"strategy\": \"No shared identifier namespaces found between rdkg and gene-expression-atlas-okn.\",\n  \"graph_a\": \"rdkg\",\n  \"graph_b\": \"gene-expression-atlas-okn\"\n}",
+      "result_chars": 213,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"rdkg\", \"query_string\": \"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT ?gene_uri ?gene_label ?disease_uri ?phenotype_uri ?phenotype_label\\nWHERE {\\n  # Find the \\\"neurological involvement\\\" phenotype (exact match)\\n  ?neurological_phenotype rdfs:label \\\"neurological involvement\\\" .\\n  \\n  # Find diseases with this phenotype\\n  ?disease biolink:has_phenotype ?neurological_phenotype .\\n  \\n  # Find variants that cause these diseases\\n  ?variant biolink:causes_condition ?disease .\\n  \\n  # Find genes in these variants\\n  ?variant biolink:has_gene ?gene_uri .\\n  \\n  # Get gene label/symbol\\n  ?gene_uri rdfs:label ?gene_label .\\n  \\n  # Get all phenotypes of the disease\\n  ?disease biolink:has_phenotype ?phenotype_uri .\\n  ?phenotype_uri rdfs:label ?phenotype_label .\\n}\\n\"}",
+      "duration_s": 0.648,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"columns\": [\n    \"gene_uri\",\n    \"gene_label\",\n    \"disease_uri\",\n    \"phenotype_uri\",\n    \"phenotype_label\"\n  ],\n  \"data\": [],\n  \"count\": 0\n}",
+      "result_chars": 170,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"gene-expression-atlas-okn\", \"query_string\": \"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX wobd: <http://purl.org/okn/wobd/>\\n\\nSELECT ?gene_uri ?gene_symbol ?contrast_id ?effect_size ?p_value\\nWHERE {\\n  ?gex biolink:object ?gene_uri .\\n  ?gex biolink:subject ?assay .\\n  ?gex wobd:effect_size ?effect_size .\\n  ?gex wobd:p_value ?p_value .\\n  ?gex wobd:contrast_id ?contrast_id .\\n  \\n  # Get gene symbol\\n  ?gene_uri biolink:symbol ?gene_symbol .\\n  \\n  FILTER(ABS(?effect_size) >= 2.0)\\n  FILTER(?p_value < 0.0000000001)\\n}\\n\"}",
+      "duration_s": 0.711,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"graph_name\": \"gene-expression-atlas-okn\",\n  \"columns\": [\n    \"gene_uri\",\n    \"gene_symbol\",\n    \"contrast_id\",\n    \"effect_size\",\n    \"p_value\"\n  ],\n  \"data\": [],\n  \"count\": 0\n}",
+      "result_chars": 182,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"rdkg\", \"query_string\": \"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\n\\nSELECT DISTINCT ?phenotype_label (COUNT(?phenotype) as ?count)\\nWHERE {\\n  ?phenotype a biolink:PhenotypicFeature .\\n  ?phenotype rdfs:label ?phenotype_label .\\n}\\nGROUP BY ?phenotype_label\\nORDER BY DESC(?count)\\nLIMIT 50\\n\"}",
+      "duration_s": 0.22,
+      "ok": true,
+      "error": null,
+      "row_count": 50,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"columns\": [\n    \"phenotype_label\",\n    \"count\"\n  ],\n  \"data\": [\n    [\n      \"Elevated circulating gamma-aminobutyric acid concentration\",\n      \"2\"\n    ],\n    [\n      \"Glucose intolerance\",\n      \"2\"\n    ],\n    [\n      \"Levotransposition of the great arteries\",\n      \"2\"\n    ],\n    [\n      \"Anti-phospholipase A2 receptor antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-nucleoporin 62 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-P/Q-type VGCC antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-p53 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-parotid secretory protein antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-phenylalanyl tRNA synthetase antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-phosphatidic acid antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-phosphatidyl choline antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-phosphatidyl ethanolamine antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-phosphatidyl glycerol antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-phosphatidyl inositol antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-phosphatidyl serine antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-nucleolus-organizing region antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-platelet antigen antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-platelet derived growth factor receptor\",\n      \"1\"\n    ],\n    [\n      \"Anti-PM-Scl antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-PM-Scl100 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-PM-Scl75 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-proteinase 3 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-reticulin antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-Ri antibody\",\n      \"1\"\n    ],\n    [\n      \"Anti-ribosome Po antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-RNA-polymerase-III-autoantibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-measles antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-isoleucyl tRNA-synthetase antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-Kelch like protein 12 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-Ku antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-Kv1.4 antibody\",\n      \"1\"\n    ],\n    [\n      \"Anti-La/SS-B antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-LABD97 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"anti-LAD-1 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-LGI1 antibody\",\n      \"1\"\n    ],\n    [\n      \"Anti-liver cytosolic antigen type 1 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-Lrp4 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-MDA5 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-Ro/SS-A antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-mGluR1 antibody\",\n      \"1\"\n    ],\n    [\n      \"Anti-Mi2 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-MIT3 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-myelin oligodendrocyte glycoprotein antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-myeloperoxidase antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-neurofascin 186 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-neurofascin-155 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-neutrophil elastase antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-NMDA receptor antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anti-nuclear matrix protein-2 antibody positivity\",\n      \"1\"\n    ],\n    [\n      \"Anticardiolipin IgM antibody positivity\",\n      \"1\"\n    ]\n  ],\n  \"count\": 50\n}",
+      "result_chars": 3671,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"rdkg\", \"query_string\": \"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT DISTINCT ?phenotype_label\\nWHERE {\\n  ?phenotype a biolink:PhenotypicFeature .\\n  ?phenotype rdfs:label ?phenotype_label .\\n  FILTER(CONTAINS(LCASE(?phenotype_label), \\\"neurolog\\\"))\\n}\\nORDER BY ?phenotype_label\\n\"}",
+      "duration_s": 0.46,
+      "ok": true,
+      "error": null,
+      "row_count": 3,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"columns\": [\n    \"phenotype_label\"\n  ],\n  \"data\": [\n    [\n      \"Neurological speech impairment\"\n    ],\n    [\n      \"Progressive neurologic deterioration\"\n    ],\n    [\n      \"Rapid neurologic deterioration\"\n    ]\n  ],\n  \"count\": 3\n}",
+      "result_chars": 260,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"rdkg\", \"query_string\": \"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT DISTINCT ?phenotype_label\\nWHERE {\\n  ?phenotype a biolink:PhenotypicFeature .\\n  ?phenotype rdfs:label ?phenotype_label .\\n  FILTER(?phenotype_label = \\\"neurological involvement\\\")\\n}\\n\"}",
+      "duration_s": 0.235,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"columns\": [\n    \"phenotype_label\"\n  ],\n  \"data\": [],\n  \"count\": 0\n}",
+      "result_chars": 96,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"rdkg\", \"query_string\": \"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\n\\nSELECT DISTINCT ?phenotype_uri ?label ?preflabel\\nWHERE {\\n  ?phenotype_uri a biolink:PhenotypicFeature .\\n  OPTIONAL { ?phenotype_uri rdfs:label ?label . }\\n  OPTIONAL { ?phenotype_uri skos:prefLabel ?preflabel . }\\n  FILTER(CONTAINS(LCASE(COALESCE(?label, ?preflabel)), \\\"neurolog\\\") OR \\n         CONTAINS(LCASE(COALESCE(?label, ?preflabel)), \\\"brain\\\"))\\n}\\nORDER BY ?label ?preflabel\\nLIMIT 30\\n\"}",
+      "duration_s": 0.131,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"error\": \"Query execution failed: QueryBadFormed: A bad request has been sent to the endpoint: probably the SPARQL query is badly formed. \\n\\nResponse:\\nb'{\\\\n    \\\"exception\\\": \\\"Invalid SPARQL query: Token \\\\\\\\\\\"OR\\\\\\\\\\\": mismatched input \\\\'OR\\\\' expecting \\\\')\\\\'\\\",\\\\n    \\\"metadata\\\": {\\\\n        \\\"line\\\": 11,\\\\n        \\\"positionInLine\\\": 67,\\\\n        \\\"startIndex\\\": 477,\\\\n        \\\"stopIndex\\\": 478\\\\n    },\\\\n    \\\"query\\\": \\\"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\\\\\\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\\\\\\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\\\\\\\n\\\\\\\\nSELECT DISTINCT ?phenotype_uri ?label ?preflabel\\\\\\\\nFROM <https://purl.org/okn/frink/kg/rdkg>\\\\\\\\nWHERE {\\\\\\\\n  ?phenotype_uri a biolink:PhenotypicFeature .\\\\\\\\n  OPTIONAL { ?phenotype_uri rdfs:label ?label . }\\\\\\\\n  OPTIONAL { ?phenotype_uri skos:prefLabel ?preflabel . }\\\\\\\\n  FILTER(CONTAINS(LCASE(COALESCE(?label, ?preflabel)), \\\\\\\\\\\"neurolog\\\\\\\\\\\") OR \\\\\\\\n         CONTAINS(LCASE(COALESCE(?label, ?preflabel)), \\\\\\\\\\\"brain\\\\\\\\\\\"))\\\\\\\\n}\\\\\\\\nORDER BY ?label ?preflabel\\\\\\\\nLIMIT 30\\\\\\\\n\\\",\\\\n    \\\"resultsize\\\": 0,\\\\n    \\\"status\\\": \\\"ERROR\\\",\\\\n    \\\"time\\\": {\\\\n        \\\"computeResult\\\": 0,\\\\n        \\\"total\\\": 0\\\\n    }\\\\n}'\",\n  \"query\": \"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\n\\nSELECT DISTINCT ?phenotype_uri ?label ?preflabel\\nFROM <https://purl.org/okn/frink/kg/rdkg>\\nWHERE {\\n  ?phenotype_uri a biolink:PhenotypicFeature .\\n  OPTIONAL { ?phenotype_uri rdfs:label ?label . }\\n  OPTIONAL { ?phenotype_uri skos:prefLabel ?preflabel . }\\n  FILTER(CONTAINS(LCASE(COALESCE(?label, ?preflabel)), \\\"neurolog\\\") OR \\n         CONTAINS(LCASE(COALESCE(?label, ?preflabel)), \\\"brain\\\"))\\n}\\nORDER BY ?label ?preflabel\\nLIMIT 30\\n\"\n}",
+      "result_chars": 1895,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"rdkg\", \"query_string\": \"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\n\\nSELECT DISTINCT ?phenotype_uri ?label ?preflabel\\nWHERE {\\n  ?phenotype_uri a biolink:PhenotypicFeature .\\n  OPTIONAL { ?phenotype_uri rdfs:label ?label . }\\n  OPTIONAL { ?phenotype_uri skos:prefLabel ?preflabel . }\\n  FILTER(CONTAINS(LCASE(COALESCE(?label, ?preflabel)), \\\"neurolog\\\"))\\n}\\nORDER BY ?label ?preflabel\\n\"}",
+      "duration_s": 1.41,
+      "ok": true,
+      "error": null,
+      "row_count": 3,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"columns\": [\n    \"phenotype_uri\",\n    \"label\",\n    \"preflabel\"\n  ],\n  \"data\": [\n    [\n      \"http://purl.obolibrary.org/obo/HP_0002167\",\n      \"Neurological speech impairment\",\n      \"Neurological speech impairment\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0002344\",\n      \"Progressive neurologic deterioration\",\n      \"Progressive neurologic deterioration\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0007307\",\n      \"Rapid neurologic deterioration\",\n      \"Rapid neurologic deterioration\"\n    ]\n  ],\n  \"count\": 3\n}",
+      "result_chars": 567,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"rdkg\", \"query_string\": \"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\n\\nSELECT DISTINCT ?preflabel\\nWHERE {\\n  ?phenotype_uri a biolink:PhenotypicFeature .\\n  ?phenotype_uri skos:prefLabel ?preflabel .\\n  FILTER(?preflabel = \\\"neurological involvement\\\")\\n}\\n\"}",
+      "duration_s": 0.421,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"columns\": [\n    \"preflabel\"\n  ],\n  \"data\": [],\n  \"count\": 0\n}",
+      "result_chars": 90,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"rdkg\", \"query_string\": \"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\n\\nSELECT DISTINCT ?label ?preflabel\\nWHERE {\\n  ?phenotype_uri a biolink:PhenotypicFeature .\\n  OPTIONAL { ?phenotype_uri rdfs:label ?label . }\\n  OPTIONAL { ?phenotype_uri skos:prefLabel ?preflabel . }\\n  FILTER(CONTAINS(LCASE(COALESCE(?label, ?preflabel)), \\\"involvement\\\"))\\n}\\nORDER BY ?label\\n\"}",
+      "duration_s": 0.292,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"columns\": [\n    \"label\",\n    \"preflabel\"\n  ],\n  \"data\": [\n    [\n      \"Retinal dystrophy with early macular involvement\",\n      \"Retinal dystrophy with early macular involvement\"\n    ]\n  ],\n  \"count\": 1\n}",
+      "result_chars": 233,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "116 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_join_strategy",
+      "get_schema",
+      "query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_schema": 2,
+      "get_join_strategy": 1,
+      "query": 9,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_schema",
+      "get_schema",
+      "get_join_strategy",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "submit_csv"
+    ],
+    "total_calls": 13,
+    "queries_run": 9,
+    "queries_ok": 9,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 4.944,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

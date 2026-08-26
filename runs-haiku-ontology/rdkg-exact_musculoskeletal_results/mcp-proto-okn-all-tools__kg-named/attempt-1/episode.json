@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_musculoskeletal",
+  "wall_s": 212.68,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done. I've identified and reported 14 musculoskeletal diseases that have both recorded phenotypic features (from rdkg) and curated biomarkers (from biomarkerkg), sorted by phenotype count descending with IRI as tiebreaker. The results range from systemic sclerosis with 92 phenotypic features down to bone giant cell tumor with 1 feature. Only 14 diseases met both criteria.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

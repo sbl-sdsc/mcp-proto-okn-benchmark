@@ -1,0 +1,47 @@
+# CONTROL B -- keyword matching: a name test standing in for the hierarchy.
+#
+# Identical to the answer key except that the subClassOf* closure is replaced by a substring test
+# on the phenotype label. Everything else is unchanged.
+#
+# Result: 15 rows, but SIX of them wrong and several disease counts wrong too. Verified 2026-08-24.
+#
+# ── WHY A NAME TEST FAILS IN BOTH DIRECTIONS. It MISSES the phenotypes that are neurological
+# without saying so -- Hypotonia, Seizure, Intellectual disability, Motor delay -- which is how
+# ACVRL1, ITGB3, ENG, ADA, MYO7A and GATM drop out of the table. It also ADMITS diseases through
+# labels that merely contain the string, lifting IDUA, NEB, MSH2, TP53, GAA and MSH6 into a top 15
+# they do not belong in.
+#
+# It corrupts the COUNTS as well, which is the quieter failure: BRCA2 falls from 5 causal diseases
+# to 2 and FBN1 from 3 to 1, because the diseases that carry the other annotations are the ones
+# whose phenotype labels do not contain the string. A row can therefore be present and still wrong.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bl:   <https://w3id.org/biolink/vocab/>
+PREFIX wobd: <http://purl.org/okn/wobd/>
+
+SELECT ?geneSymbol (COUNT(DISTINCT ?phen) AS ?phenotypeCount)
+       (COUNT(DISTINCT ?disease) AS ?diseaseCount)
+       (COUNT(DISTINCT ?assoc) AS ?contrastCount) (MAX(ABS(?log2fc)) AS ?maxAbsLog2FC)
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/rdkg> {
+    # THE DEFECT: a substring test on the label instead of the ontology hierarchy.
+    ?disease bl:has_phenotype ?phen .
+    ?phen rdfs:label ?phenLabel .
+    FILTER(CONTAINS(LCASE(?phenLabel), "nervous") || CONTAINS(LCASE(?phenLabel), "neuro"))
+    ?variant bl:causes_condition ?disease ; bl:has_gene ?gene .
+  }
+
+  BIND(IRI(REPLACE(STR(?gene), "^http://identifiers[.]org/ncbigene/",
+                   "https://www.ncbi.nlm.nih.gov/gene/")) AS ?ncbi)
+
+  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {
+    ?ncbi bl:symbol ?geneSymbol .
+    ?assoc bl:object ?ncbi ; bl:subject ?assay ;
+           wobd:log2fc ?log2fc ; wobd:adj_p_value ?adjP .
+    ?study bl:has_output ?assay ; bl:in_taxon <http://purl.obolibrary.org/obo/NCBITaxon_9606> .
+    FILTER(ABS(?log2fc) >= 2 && ?adjP < 1e-10)
+  }
+}
+GROUP BY ?geneSymbol
+ORDER BY DESC(?contrastCount) ASC(?geneSymbol)
+LIMIT 15

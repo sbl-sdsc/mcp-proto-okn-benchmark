@@ -1,6 +1,6 @@
 import pytest
 
-from okn_benchmark.score import NUMERIC_REL_TOL, compare, norm_cell
+from okn_benchmark.score import NUMERIC_REL_TOL, classify, compare, norm_cell
 
 # The three forms of the same MONDO term observed across servers.
 MONDO_FORMS = [
@@ -241,6 +241,7 @@ def test_as_dict_shape():
         "numeric_snapped",
         "cells_snapped",
         "columns",
+        "control",
     }
     # An exact match needs no explanation.
     assert d["columns"] is None
@@ -394,3 +395,61 @@ def test_a_missing_column_falls_back_rather_than_crashing():
     ref = [{"a": "1", "b": "2"}]
     short = [{"a": "1"}]
     assert not compare(ref, short).normalized.exact
+
+
+# --- control matching -------------------------------------------------------
+# A score says an answer is wrong; a control says WHICH wrong answer it is.
+
+
+KEY = [{"g": "IL6", "n": 15}, {"g": "INHBA", "n": 15}]
+NO_EXPANSION = [{"g": "FFAR4", "n": 2}, {"g": "GLP1R", "n": 1}]
+CONTROLS = {"hormonesecretion/A-root-term-only": NO_EXPANSION}
+
+
+def test_a_miss_that_reproduces_a_control_is_named():
+    answer = [{"gene": "FFAR4", "count": 2}, {"gene": "GLP1R", "count": 1}]
+    assert compare(KEY, answer, controls=CONTROLS).control == (
+        "hormonesecretion/A-root-term-only"
+    )
+
+
+def test_control_matching_ignores_the_agents_column_names():
+    """The agent picks its own headers; a diagnosis keyed on them would be useless."""
+    renamed = [{"zzz": "FFAR4", "aaa": 2}, {"zzz": "GLP1R", "aaa": 1}]
+    assert compare(KEY, renamed, controls=CONTROLS).control is not None
+
+
+def test_an_exact_answer_is_never_labelled_with_a_control():
+    c = compare(
+        KEY, [{"x": "IL6", "y": 15}, {"x": "INHBA", "y": 15}], controls=CONTROLS
+    )
+    assert c.normalized.exact and c.control is None
+
+
+def test_a_near_miss_against_a_control_is_not_a_match():
+    """Only an exact reproduction diagnoses; the nearest of several poor matches
+    would manufacture a finding the data does not support."""
+    near = [{"g": "FFAR4", "n": 2}, {"g": "GLP1R", "n": 99}]
+    assert classify(near, CONTROLS) is None
+
+
+def test_an_unanticipated_wrong_answer_stays_unlabelled():
+    assert classify([{"g": "TP53", "n": 9}], CONTROLS) is None
+
+
+def test_controls_are_optional_and_change_no_score():
+    a = compare(KEY, NO_EXPANSION)
+    b = compare(KEY, NO_EXPANSION, controls=CONTROLS)
+    assert a.normalized.f1 == b.normalized.f1
+    assert a.control is None and b.control is not None
+
+
+def test_a_ragged_candidate_header_does_not_crash_the_diagnostic():
+    """csv.DictReader yields a None key for a row with more cells than headers.
+
+    Sorting that against a str raised TypeError, which killed scoring for the
+    whole attempt — a malformed answer should score badly, not crash the run.
+    """
+    ref = [{"a": "1", "b": "2"}]
+    ragged = [{"a": "1", None: ["x"]}]
+    assert compare(ref, ragged).columns is not None

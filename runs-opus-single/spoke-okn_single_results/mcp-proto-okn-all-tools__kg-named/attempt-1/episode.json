@@ -1,0 +1,11 @@
+{
+  "id": "spoke-okn_single",
+  "wall_s": 43.18,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — 10 New Mexico places (population ≥ 5,000) with the highest age-adjusted COPD prevalence, led by Zuni Pueblo (11.8%) and Shiprock (10.2%).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

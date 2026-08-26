@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "wall_s": 390.63,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with the top 15 musculoskeletal disorders (per MONDO's musculoskeletal system disease classification in rdkg) that have both recorded phenotypic features and at least one curated biomarker relationship in biomarkerkg, ranked by distinct phenotype count (ties broken by disease IRI).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

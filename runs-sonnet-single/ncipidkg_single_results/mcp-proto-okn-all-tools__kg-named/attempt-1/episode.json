@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_single",
+  "wall_s": 27.84,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with 87 protein-to-protein relationships annotated with biological process \"protein SUMOylation\" (GO_0016925), including source symbol, target symbol, and evidence count, ordered by descending evidence count then alphabetically.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

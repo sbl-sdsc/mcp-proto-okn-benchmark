@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-exact_metabolic",
+  "wall_s": 296.18,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the top 15 inborn-errors-of-metabolism diseases (direct subclasses of MONDO_0019052 in rdkg) that have both EHR-derived phenotype associations (oard-kg) and curated phenotype descriptions (rdkg), ranked by EHR phenotype count.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

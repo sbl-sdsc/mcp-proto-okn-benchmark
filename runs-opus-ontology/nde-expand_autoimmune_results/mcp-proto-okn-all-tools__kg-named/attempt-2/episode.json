@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_autoimmune",
+  "wall_s": 126.75,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: 15 autoimmune conditions (MONDO:0007179 subtree) present in both nde (catalogued datasets via schema:healthCondition) and oard-kg (EHR-derived DiseaseToPhenotypicFeatureAssociation), ranked by distinct dataset count with IRI tie-breaks.",
+  "timed_out": false,
+  "agent_timeout_s": 480.0,
+  "source": "measured"
+}

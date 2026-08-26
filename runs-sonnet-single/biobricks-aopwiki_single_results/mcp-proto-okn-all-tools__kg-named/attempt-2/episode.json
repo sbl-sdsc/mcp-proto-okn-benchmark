@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_single",
+  "wall_s": 33.21,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with 7 pathway–adverse-outcome pairs for TCDD-associated AOPs, ordered alphabetically by pathway title, then adverse outcome title, then pathway IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

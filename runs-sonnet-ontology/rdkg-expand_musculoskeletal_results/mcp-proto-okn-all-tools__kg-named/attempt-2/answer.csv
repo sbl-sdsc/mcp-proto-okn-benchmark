@@ -1,0 +1,16 @@
+disease_name,disease_iri,phenotype_count
+Zellweger spectrum disorders,http://purl.obolibrary.org/obo/MONDO_0019609,227
+acromegaly,http://purl.obolibrary.org/obo/MONDO_0019933,106
+pyruvate dehydrogenase deficiency,http://purl.obolibrary.org/obo/MONDO_0019169,103
+Tay-Sachs disease,http://purl.obolibrary.org/obo/MONDO_0010100,92
+Krabbe disease,http://purl.obolibrary.org/obo/MONDO_0009499,84
+glutaryl-CoA dehydrogenase deficiency,http://purl.obolibrary.org/obo/MONDO_0009281,79
+meningioma,http://purl.obolibrary.org/obo/MONDO_0016642,78
+ataxia telangiectasia,http://purl.obolibrary.org/obo/MONDO_0008840,76
+fumaric aciduria,http://purl.obolibrary.org/obo/MONDO_0011730,75
+congenital myopathy 7A, myosin storage, autosomal dominant,http://purl.obolibrary.org/obo/MONDO_0008409,67
+tick-borne encephalitis,http://purl.obolibrary.org/obo/MONDO_0017572,65
+adrenoleukodystrophy,http://purl.obolibrary.org/obo/MONDO_0018544,61
+AL amyloidosis,http://purl.obolibrary.org/obo/MONDO_0019438,61
+Huntington disease,http://purl.obolibrary.org/obo/MONDO_0007739,60
+Sturge-Weber syndrome,http://purl.obolibrary.org/obo/MONDO_0008501,56

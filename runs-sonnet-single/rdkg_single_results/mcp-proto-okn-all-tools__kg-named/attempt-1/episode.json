@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_single",
+  "wall_s": 28.01,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with the top 10 rare diseases (mitochondrial inheritance, listing sensorineural hearing impairment) ranked by distinct phenotype count.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

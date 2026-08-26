@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_musculoskeletal",
+  "wall_s": 617.41,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with the top 15 musculoskeletal diseases that have both recorded phenotypic features (from rdkg) and at least one curated biomarker (from biomarkerkg), ranked by phenotype count and tie-broken by IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

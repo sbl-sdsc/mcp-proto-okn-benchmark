@@ -1,0 +1,36 @@
+#+ summary: Among places in New Mexico with a recorded total population of at least 5,000, return
+#+          the 10 with the highest age-adjusted prevalence of chronic obstructive pulmonary
+#+          disease, reported as a percentage. Return place name, state name, age-adjusted
+#+          prevalence, total population, and place IRI, ordered by descending prevalence, then
+#+          alphabetically by place name, then by place IRI to break ties. Take the place and
+#+          state names from the prevalence record itself, not from the place's own label; the
+#+          two disagree, and the record's form omits the census-designation suffix.
+#+ tags:
+#+   - spoke-okn
+
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX biolink: <https://w3id.org/biolink/vocab/>
+PREFIX so:      <https://purl.org/okn/frink/kg/spoke-okn/schema/>
+
+SELECT DISTINCT ?placeName ?stateDesc ?prevalence ?population ?place
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {
+    ?disease a biolink:Disease ;
+             rdfs:label "chronic obstructive pulmonary disease" .
+
+    ?stmt rdf:subject         ?disease ;
+          rdf:predicate       so:PREVALENCE_DpL ;
+          rdf:object          ?place ;
+          so:data_value_type  "Age-adjusted prevalence" ;
+          so:data_value       ?prevalence ;
+          so:location_name    ?placeName ;
+          so:state_desc       ?stateDesc ;
+          so:total_population ?population .
+
+    FILTER(?stateDesc = "New Mexico")
+    FILTER(?population >= 5000)
+  }
+}
+ORDER BY DESC(?prevalence) ASC(?placeName) ASC(?place)
+LIMIT 10

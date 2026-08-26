@@ -1,0 +1,11 @@
+gene_symbol,gene_iri,log2_fold_change,adjusted_p_value
+RBMS3,http://identifiers.org/ensembl/ENSG00000144642,3.3442,0.0277
+CSMD1,http://identifiers.org/ensembl/ENSG00000183117,3.197,0.0069
+CNTN4,http://identifiers.org/ensembl/ENSG00000144619,2.7101,0.0447
+UBD,http://identifiers.org/ensembl/ENSG00000213886,2.6709,0.0478
+ADGRL3,http://identifiers.org/ensembl/ENSG00000150471,2.5059,0.0277
+KIAA0825,http://identifiers.org/ensembl/ENSG00000185261,2.3294,0.0277
+SLC30A10,http://identifiers.org/ensembl/ENSG00000196660,2.2498,0.0487
+APOL1,http://identifiers.org/ensembl/ENSG00000100342,2.2347,0.0477
+RNASE10,http://identifiers.org/ensembl/ENSG00000182545,2.2318,0.0332
+SPMIP2,http://identifiers.org/ensembl/ENSG00000164123,2.1128,0.05

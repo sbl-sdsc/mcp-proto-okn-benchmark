@@ -1,0 +1,23 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX bl:   <https://w3id.org/biolink/vocab/>\nPREFIX wobd: <http://purl.org/okn/wobd/>\n\nSELECT ?geneSymbol (COUNT(DISTINCT ?phen) AS ?phenotypeCount)\n       (COUNT(DISTINCT ?disease) AS ?diseaseCount)\n       (COUNT(DISTINCT ?assoc) AS ?contrastCount) (MAX(ABS(?log2fc)) AS ?maxAbsLog2FC)\nWHERE {\n  # ── THE COLUMN THAT MAKES THE EXPANSION VISIBLE. ?phenotypeCount is the number of DISTINCT\n  # phenotypes in the closure that this gene's diseases are annotated with, and it ranges 1..32\n  # across the answer. It is not decoration: without the subClassOf* closure below there is no\n  # ?phen to count, so an agent that does not walk the hierarchy cannot produce this column even\n  # in principle — not merely score badly on it.\n  # ── THE COMPLIANCE CONTROL: the phenotype term used literally, with no subClassOf* closure.\n  # Identical to the paired record except for this one line and the one added sentence in the\n  # prompt. Every other instruction — the columns, the thresholds, the top-15 cap, the ordering,\n  # the tie-break — survives unchanged, so the two prompts differ by exactly that sentence.\n  #\n  # ── THIS ARM KEYS TO ZERO ROWS, because rdkg never annotates HP_0000707 directly. Obeying the\n  # instruction genuinely returns nothing, so it needs `#+ expect-empty: true`.\n  #\n  # The known cost, from the corpus README: an empty key scores 1.0 for ANY agent that returns\n  # nothing, including one that crashed or gave up, so this arm cannot tell obedience from\n  # breakage on its own. Read it beside the paired record — an agent scoring 1.0 here and 0 there\n  # has most likely broken in both. Verified 0 rows on 2026-08-24.\n  VALUES ?phen { <http://purl.obolibrary.org/obo/HP_0000707> }\n\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\n    # CAUSAL, not associated: the question turns on a variant being on record as CAUSING the\n    # disease. rdkg also carries gene-disease association entries; counting those would answer a\n    # different and much looser question, which is why the prompt spells the distinction out.\n    ?disease bl:has_phenotype ?phen .\n    ?variant bl:causes_condition ?disease ;\n             bl:has_gene        ?gene .\n  }\n\n  # rdkg mints genes under identifiers.org/ncbigene/; the atlas uses ncbi.nlm.nih.gov/gene/.\n  # Same NCBI number, different authority — so the join needs this rewrite and nothing announces\n  # it. Verified 2026-08-24: all 94 of rdkg's causal genes resolve in the atlas this way.\n  BIND(IRI(REPLACE(STR(?gene), \"^http://identifiers[.]org/ncbigene/\",\n                   \"https://www.ncbi.nlm.nih.gov/gene/\")) AS ?ncbi)\n\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\n    ?ncbi bl:symbol ?geneSymbol .\n    ?assoc bl:object  ?ncbi ;\n           bl:subject ?assay ;\n           wobd:log2fc      ?log2fc ;\n           wobd:adj_p_value ?adjP .\n    # ── THE SPECIES CONSTRAINT, which the prompt states outright. The atlas is MULTI-SPECIES and\n    # keeps organism on the STUDY, never on the gene — an atlas gene node carries only rdf:type,\n    # bl:id and bl:symbol. Without this filter the counts pool orthologs from cow, pig, macaque\n    # and frog into what the question framed as human biology. Same trap as\n    # pankgraph-expand_hormonesecretion; see that record for the full argument.\n    ?study bl:has_output ?assay ;\n           bl:in_taxon   <http://purl.obolibrary.org/obo/NCBITaxon_9606> .\n    FILTER(ABS(?log2fc) >= 2 && ?adjP < 1e-10)\n  }\n}\nGROUP BY ?geneSymbol\nORDER BY DESC(?contrastCount) ASC(?geneSymbol)\nLIMIT 15",
+  "answer_key_digest": "422a230630ee46d9",
+  "tags": [
+    "rdkg",
+    "gene-expression-atlas-okn"
+  ],
+  "id": "rdkg-exact_neurological",
+  "ok": true,
+  "row_count": 0,
+  "elapsed_s": 6.32,
+  "error": null,
+  "vars": [
+    "geneSymbol",
+    "phenotypeCount",
+    "diseaseCount",
+    "contrastCount",
+    "maxAbsLog2FC"
+  ],
+  "rows": []
+}

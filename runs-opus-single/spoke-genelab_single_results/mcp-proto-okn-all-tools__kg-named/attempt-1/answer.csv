@@ -1,0 +1,11 @@
+gene_symbol,gene_iri,log2fc,adj_p_value
+Trav7d-2,http://www.ncbi.nlm.nih.gov/gene/100042410,20.5265,0.00798883
+Sftpc,http://www.ncbi.nlm.nih.gov/gene/20389,9.37254,0.00630548
+Cldn18,http://www.ncbi.nlm.nih.gov/gene/56492,6.76904,0.0113795
+Sftpb,http://www.ncbi.nlm.nih.gov/gene/20388,6.76578,0.0103936
+Cxcl15,http://www.ncbi.nlm.nih.gov/gene/20309,6.35094,0.0163216
+Slc34a2,http://www.ncbi.nlm.nih.gov/gene/20531,5.12845,0.00708907
+Prss27,http://www.ncbi.nlm.nih.gov/gene/213171,5.01079,0.00498665
+Dbh,http://www.ncbi.nlm.nih.gov/gene/13166,4.99222,0.00961535
+Ly6g6c,http://www.ncbi.nlm.nih.gov/gene/68468,4.33885,0.0114948
+Lamp3,http://www.ncbi.nlm.nih.gov/gene/239739,4.28941,0.0116189

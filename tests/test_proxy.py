@@ -5,6 +5,7 @@ import pytest
 
 from okn_benchmark import graphs, leaks
 from okn_benchmark.proxy import (
+    CONSECUTIVE_FAILURES_FATAL,
     NEUTRAL_TOOL,
     SUBMIT_TOOL,
     CallLog,
@@ -14,7 +15,8 @@ from okn_benchmark.proxy import (
     preamble,
     tools_for,
 )
-from okn_benchmark.upstream import Upstream
+from okn_benchmark.results import parse_csv
+from okn_benchmark.upstream import Upstream, UpstreamError
 
 
 def fake_upstream(tool_names=("sparql_query", "get_schema"), instructions="GUIDANCE"):
@@ -582,3 +584,327 @@ def test_introspection_is_a_subset_of_queries_run():
     m = log.metrics()
     assert m["queries_run"] == 2
     assert m["queries_introspective"] == 1
+
+
+# --- a server that reports success and fails anyway -------------------------
+#
+# The failure this exists for: the remote `get_descendants` answers
+# isError=False with {"descendant_count": 0, "descendants": [], "error": "...
+# HTTP Error 429 ..."} when Ubergraph rate-limits it. Every counter reads that
+# as a successful call returning an empty set, so an episode derailed by one is
+# scored as an agent that chose not to expand the ontology.
+
+
+class SoftFailingUpstream(Upstream):
+    """An upstream whose replies carry their failure in the payload."""
+
+    def __init__(self, payload, tool_names=("query", "get_descendants")):
+        up = fake_upstream(tool_names)
+        super().__init__(
+            session=None,  # type: ignore[arg-type]
+            tools=up.tools,
+            instructions=up.instructions,
+            server_info=up.server_info,
+        )
+        self.payload = payload
+
+    async def call(self, name, arguments):
+        return types.CallToolResult(
+            content=[types.TextContent(type="text", text=self.payload)],
+            isError=False,
+        )
+
+
+RATE_LIMITED = json.dumps(
+    {
+        "uri": "http://purl.obolibrary.org/obo/MONDO_0004995",
+        "label": "cardiovascular disorder",
+        "descendant_count": 0,
+        "descendants": [],
+        "error": "Failed to fetch descendants: HTTP Error 429: Too Many Requests",
+    }
+)
+
+
+async def test_a_failure_hidden_in_a_successful_reply_is_recorded():
+    log = CallLog()
+    server = build_server("C", log, upstream=SoftFailingUpstream(RATE_LIMITED))
+    await _call(server, "get_descendants", {"uri": "…MONDO_0004995"})
+
+    (recorded,) = log.calls
+    assert recorded.soft_error == (
+        "Failed to fetch descendants: HTTP Error 429: Too Many Requests"
+    )
+    # `ok` stays what the protocol said. The two are different facts: "the tool
+    # failed" and "the tool said it succeeded and failed anyway".
+    assert recorded.ok is True
+    assert log.metrics()["upstream_soft_errors"] == {"get_descendants": 1}
+
+
+async def test_a_clean_reply_reports_no_soft_error():
+    log = CallLog()
+    payload = json.dumps({"row_count": 1, "rows": [{"n": 3}]})
+    server = build_server("C", log, upstream=SoftFailingUpstream(payload))
+    await _call(server, "query", {"q": "x"})
+
+    assert log.calls[0].soft_error is None
+    assert log.metrics()["upstream_soft_errors"] == {}
+
+
+async def test_by_default_the_agent_sees_the_reply_exactly_as_it_came():
+    # The default is the honest one: a server that fails softly is a finding
+    # about that server, and relabelling it behind the proxy would flatter the
+    # thing under test.
+    log = CallLog()
+    server = build_server("C", log, upstream=SoftFailingUpstream(RATE_LIMITED))
+    result = await _call(server, "get_descendants", {"uri": "x"})
+
+    assert result.isError is False
+    assert result.content[0].text == RATE_LIMITED
+
+
+async def test_strict_mode_relabels_the_reply_without_touching_its_content():
+    log = CallLog()
+    server = build_server(
+        "C",
+        log,
+        upstream=SoftFailingUpstream(RATE_LIMITED),
+        strict_upstream_errors=True,
+    )
+    result = await _call(server, "get_descendants", {"uri": "x"})
+
+    assert result.isError is True
+    # The flag's whole effect is the flag. The server's own words still reach
+    # the agent, so it can tell a rate limit from a bad argument.
+    assert result.content[0].text == RATE_LIMITED
+    assert log.metrics()["upstream_soft_errors"] == {"get_descendants": 1}
+
+
+async def test_strict_mode_leaves_a_clean_reply_alone():
+    log = CallLog()
+    payload = json.dumps({"row_count": 1, "rows": [{"n": 3}]})
+    server = build_server(
+        "C", log, upstream=SoftFailingUpstream(payload), strict_upstream_errors=True
+    )
+    result = await _call(server, "query", {"q": "x"})
+
+    assert result.isError is False
+    assert log.metrics()["upstream_soft_errors"] == {}
+
+
+def test_a_run_recorded_before_soft_errors_were_tracked_reads_back_empty():
+    log = CallLog()
+    log.record(call("get_schema"))
+    assert log.metrics()["upstream_soft_errors"] == {}
+
+
+# --- a session that dies under a live episode -------------------------------
+#
+# The remote session can drop mid-run: a 429 on `get_descendants` has been seen
+# taking the whole streamable-HTTP session down seconds after the call itself
+# returned. What must survive it is `submit_csv`, which is served locally and
+# needs no upstream at all -- an agent that already has its answer can still
+# hand it in.
+
+
+def lost_upstream(reason="UpstreamError: could not reach http"):
+    up = fake_upstream(("query", "get_descendants"))
+    up.lost = reason
+    return up
+
+
+async def test_a_call_on_a_lost_session_fails_with_the_reason():
+    log = CallLog()
+    server = build_server("C", log, upstream=lost_upstream())
+    result = await _call(server, "query", {"q": "x"})
+
+    assert result.isError
+    assert "could not reach" in result.content[0].text
+    # Logged as a real failed call, not as a withheld one.
+    assert log.calls[0].ok is False
+    assert log.metrics()["withheld_attempts"] == {}
+
+
+async def test_a_lost_session_says_so_rather_than_looking_transient():
+    # An ordinary "ERROR: ..." reads as worth retrying, and every retry against
+    # a dead session fails instantly: one observed episode spent its whole
+    # remaining budget on 86 of them and submitted nothing.
+    log = CallLog()
+    server = build_server("C", log, upstream=lost_upstream())
+    text = (await _call(server, "query", {"q": "x"})).content[0].text
+
+    assert "will not come back" in text
+    assert "retrying is pointless" in text
+    # And it points at the one channel that still works.
+    assert SUBMIT_TOOL in text
+
+
+async def test_a_live_session_error_stays_a_plain_error():
+    # The control: the terminal wording must not leak into ordinary failures,
+    # which are transient and *are* worth retrying.
+    log = CallLog()
+    server = build_server("C", log, upstream=ExplodingUpstream(("query",)))
+    text = (await _call(server, "query", {"q": "x"})).content[0].text
+
+    assert "was forwarded upstream" in text
+    assert "will not come back" not in text
+
+
+async def test_the_answer_channel_survives_a_lost_session():
+    # The whole reason the proxy outlives its upstream.
+    log = CallLog()
+    server = build_server("C", log, upstream=lost_upstream())
+    await _call(server, "query", {"q": "x"})
+    result = await _call(server, SUBMIT_TOOL, {"csv": "a,b\n1,2\n"})
+
+    assert result.isError is not True
+    assert log.submitted_csv == "a,b\n1,2\n"
+    assert log.metrics()["submitted"] is True
+
+
+def test_losing_a_session_is_recorded_apart_from_never_opening_one():
+    # An episode that never had tools measured nothing; one that lost them
+    # part-way had a real run cut short, and its calls are still evidence.
+    log = CallLog()
+    log.record(call("get_schema"))
+    log.lose("UpstreamError: could not reach http")
+
+    m = log.metrics()
+    assert m["lost_upstream"] == "UpstreamError: could not reach http"
+    assert m["startup_error"] is None
+    assert m["blocked"] is False
+
+
+def test_an_ordinary_episode_reports_neither():
+    log = CallLog()
+    log.record(call("get_schema"))
+    assert log.metrics()["lost_upstream"] is None
+    assert log.metrics()["startup_error"] is None
+
+
+# --- a session that dies quietly --------------------------------------------
+#
+# The holder task catches a connection that raises on its way out. A session can
+# also just stop answering: the transport closes, every call comes back "Session
+# terminated", and nothing raises. One observed episode spent 73 calls polling
+# `SELECT ?s WHERE { ?s ?p ?o } LIMIT 1` waiting for it to come back.
+
+
+class DeadSessionUpstream(Upstream):
+    """An upstream whose every call fails without the connection ever raising."""
+
+    def __init__(self, error="Session terminated", fail_after=0):
+        up = fake_upstream(("query", "get_schema"))
+        super().__init__(
+            session=None,  # type: ignore[arg-type]
+            tools=up.tools,
+            instructions=up.instructions,
+            server_info=up.server_info,
+        )
+        self.error = error
+        self.calls = 0
+        self.fail_after = fail_after
+
+    async def call(self, name, arguments):
+        if self.lost is not None:
+            raise UpstreamError(self.lost)
+        self.calls += 1
+        if self.calls > self.fail_after:
+            raise RuntimeError(self.error)
+        return _ok_result()
+
+
+def _ok_result():
+    return types.CallToolResult(
+        content=[types.TextContent(type="text", text='{"row_count": 0, "rows": []}')],
+        isError=False,
+    )
+
+
+async def test_repeated_failure_declares_the_session_dead():
+    log = CallLog()
+    up = DeadSessionUpstream()
+    server = build_server("C", log, upstream=up)
+
+    for _ in range(CONSECUTIVE_FAILURES_FATAL):
+        await _call(server, "query", {"q": "x"})
+
+    assert up.lost is not None
+    assert "Session terminated" in log.metrics()["lost_upstream"]
+
+
+async def test_the_agent_is_told_to_stop_rather_than_polling():
+    # The point of the breaker: turn an unbounded retry loop into three calls
+    # and a message that says retrying will not help.
+    log = CallLog()
+    server = build_server("C", log, upstream=DeadSessionUpstream())
+    for _ in range(CONSECUTIVE_FAILURES_FATAL):
+        last = await _call(server, "query", {"q": "x"})
+
+    assert last.isError
+    assert "will not come back" in last.content[0].text
+    assert SUBMIT_TOOL in last.content[0].text
+
+
+async def test_the_answer_channel_survives_the_breaker():
+    log = CallLog()
+    server = build_server("C", log, upstream=DeadSessionUpstream())
+    for _ in range(CONSECUTIVE_FAILURES_FATAL):
+        await _call(server, "query", {"q": "x"})
+    await _call(server, SUBMIT_TOOL, {"csv": "a\n1\n"})
+
+    assert log.submitted_csv == "a\n1\n"
+
+
+async def test_a_success_resets_the_count():
+    # A server that errors intermittently must never be cut off. Two failures,
+    # a success, two more failures -- still alive.
+    log = CallLog()
+    up = DeadSessionUpstream(fail_after=0)
+    server = build_server("C", log, upstream=up)
+
+    await _call(server, "query", {"q": "x"})
+    await _call(server, "query", {"q": "x"})
+    up.fail_after = up.calls + 1  # let the next one through
+    await _call(server, "query", {"q": "x"})
+    await _call(server, "query", {"q": "x"})
+
+    assert up.lost is None
+    assert log.metrics()["lost_upstream"] is None
+
+
+# --- an empty result is an answer -------------------------------------------
+#
+# "The answer is the empty set" is a finding; "I could not do this" is a
+# failure. The log has to keep them apart, or a question whose correct answer is
+# no rows -- the no-expand arm of a matched pair, every control A -- cannot be
+# scored at all.
+
+
+async def test_a_header_only_submission_counts_as_answering():
+    log = CallLog()
+    server = build_server("C", log, upstream=fake_upstream())
+    await _call(server, SUBMIT_TOOL, {"csv": "conditionName,condition,datasetCount\n"})
+
+    m = log.metrics()
+    assert m["submitted"] is True
+    assert m["blocked"] is False
+    # And it carries no rows, so it scores as the empty set rather than as data.
+    assert parse_csv(log.submitted_csv) == []
+
+
+def test_never_submitting_is_not_the_same_as_submitting_nothing():
+    # The distinction the empty-result instruction exists to make usable.
+    silent = CallLog()
+    silent.record(call("query"))
+    assert silent.metrics()["submitted"] is False
+
+    asserted = CallLog()
+    asserted.record(call("query"))
+    asserted.submit("a,b\n")
+    assert asserted.metrics()["submitted"] is True
+
+
+def test_the_answer_channel_tells_the_agent_the_empty_move_exists():
+    (tool,) = [t for t in tools_for("C", fake_upstream()) if t.name == SUBMIT_TOOL]
+    assert "empty result is an answer" in tool.description

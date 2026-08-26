@@ -1,0 +1,82 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX biolink: <https://w3id.org/biolink/vocab/>\nPREFIX wobd:    <http://purl.org/okn/wobd/>\n\nSELECT DISTINCT ?geneSymbol ?gene ?log2fc ?adjPValue\nWHERE {\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\n    ?study a biolink:Study ;\n           biolink:name \"E-GEOD-54456\" ;\n           biolink:has_output ?assay .\n\n    ?assoc biolink:subject  ?assay ;\n           biolink:object   ?gene ;\n           wobd:direction   \"up\" ;\n           wobd:log2fc      ?log2fc ;\n           wobd:adj_p_value ?adjPValue .\n\n    ?gene biolink:symbol ?geneSymbol .\n\n    FILTER(?adjPValue <= 0.05)\n  }\n}\nORDER BY DESC(?log2fc) ASC(?geneSymbol) ASC(?gene) ASC(?adjPValue)\nLIMIT 10",
+  "answer_key_digest": "455c1422f9faf107",
+  "tags": [
+    "gene-expression-atlas-okn"
+  ],
+  "id": "gene-expression-atlas-okn_single",
+  "ok": true,
+  "row_count": 10,
+  "elapsed_s": 0.6,
+  "error": null,
+  "vars": [
+    "geneSymbol",
+    "gene",
+    "log2fc",
+    "adjPValue"
+  ],
+  "rows": [
+    {
+      "geneSymbol": "IL36A",
+      "gene": "https://www.ncbi.nlm.nih.gov/gene/27179",
+      "log2fc": 10.7,
+      "adjPValue": 0.0
+    },
+    {
+      "geneSymbol": "DEFB4A",
+      "gene": "https://www.ncbi.nlm.nih.gov/gene/1673",
+      "log2fc": 10.2,
+      "adjPValue": 8.52931e-255
+    },
+    {
+      "geneSymbol": "SPRR2C",
+      "gene": "https://www.ncbi.nlm.nih.gov/gene/6702",
+      "log2fc": 9.4,
+      "adjPValue": 0.0
+    },
+    {
+      "geneSymbol": "IL19",
+      "gene": "https://www.ncbi.nlm.nih.gov/gene/29949",
+      "log2fc": 9.3,
+      "adjPValue": 4.21523e-185
+    },
+    {
+      "geneSymbol": "PI3",
+      "gene": "https://www.ncbi.nlm.nih.gov/gene/5266",
+      "log2fc": 8.9,
+      "adjPValue": 0.0
+    },
+    {
+      "geneSymbol": "AC130360.2",
+      "gene": "https://www.ncbi.nlm.nih.gov/gene/3332",
+      "log2fc": 8.6,
+      "adjPValue": 2.07047e-168
+    },
+    {
+      "geneSymbol": "HSPD1P3",
+      "gene": "https://www.ncbi.nlm.nih.gov/gene/3332",
+      "log2fc": 8.6,
+      "adjPValue": 2.07047e-168
+    },
+    {
+      "geneSymbol": "CLEC3A",
+      "gene": "https://www.ncbi.nlm.nih.gov/gene/10143",
+      "log2fc": 8.5,
+      "adjPValue": 1.57593e-98
+    },
+    {
+      "geneSymbol": "DEFB4B",
+      "gene": "https://www.ncbi.nlm.nih.gov/gene/100289462",
+      "log2fc": 8.3,
+      "adjPValue": 4.88314e-96
+    },
+    {
+      "geneSymbol": "VNN3",
+      "gene": "https://www.ncbi.nlm.nih.gov/gene/55350",
+      "log2fc": 8.3,
+      "adjPValue": 0.0
+    }
+  ]
+}

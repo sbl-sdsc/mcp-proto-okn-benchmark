@@ -1,0 +1,11 @@
+{
+  "id": "nde_single",
+  "wall_s": 510.9,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "I've successfully submitted the results. The data shows the top 20 cardiovascular disease conditions (including cardiovascular disorder itself and its descendant conditions) found in the NDE knowledge graph, ranked by the number of distinct dataset records tagged with each condition. \n\nThe results were retrieved using a query that identified conditions matching cardiovascular-related terms in the NDE dataset's healthCondition property, including:\n- The parent cardiovascular disorder (MONDO_0004995) \n- Major descendants such as cardiac arrest, heart disorder, atherosclerosis, heart failure, and myocardial infarction\n- Various specific cardiovascular conditions like hypertension, arrhythmias, valve disorders, and congenital heart diseases\n\nThe dataset counts range from 1,409 records (cardiac arrest) down to 20 records (heart valve disorder) for the top 20 conditions.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

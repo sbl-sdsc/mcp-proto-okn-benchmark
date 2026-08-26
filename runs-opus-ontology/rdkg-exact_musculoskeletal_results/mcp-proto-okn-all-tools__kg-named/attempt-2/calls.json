@@ -1,0 +1,178 @@
+{
+  "calls": [
+    {
+      "name": "get_schema",
+      "args": "{\"graph_name\": \"rdkg\"}",
+      "duration_s": 0.099,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"schema\": {\n    \"classes\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\"\n      ],\n      \"data\": [\n        [\n          \"https://w3id.org/biolink/vocab/AnatomicalEntity\",\n          \"Anatomical Entity\",\n          \"An anatomical structure or body part.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/BiologicalProcess\",\n          \"Biological Process\",\n          \"A biological process.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/ChemicalEntity\",\n          \"Chemical Entity\",\n          \"A chemical substance or entity.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/ChemicalExposure\",\n          \"Chemical Exposure\",\n          \"An exposure to a chemical, represented as a risk or contributing factor for disease.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"Disease\",\n          \"A rare disease or disorder, harmonized across MONDO, Orphanet/ORDO, OMIM, and UMLS identifiers.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Drug\",\n          \"Drug\",\n          \"A drug or pharmaceutical agent used to treat disease.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/ExposureEvent\",\n          \"Exposure Event\",\n          \"An exposure event associated with disease.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Gene\",\n          \"Gene\",\n          \"A gene associated with disease, identified by its NCBI Gene identifier.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          \"Phenotypic Feature\",\n          \"A phenotype or clinical feature, such as a sign, symptom, mode of inheritance, or onset (HPO terms).\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/SequenceVariant\",\n          \"Sequence Variant\",\n          \"A genomic sequence variant.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Treatment\",\n          \"Treatment\",\n          \"A treatment or therapeutic intervention.\",\n          \"Class\"\n        ]\n      ],\n      \"count\": 11\n    },\n    \"predicates\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"source_class\",\n        \"target_class\",\n        \"has_edge_properties\"\n      ],\n      \"data\": [\n        [\n          \"http://www.w3.org/2000/01/rdf-schema#comment\",\n          \"comment\",\n          \"A descriptive comment or definition for an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2000/01/rdf-schema#label\",\n          \"label\",\n          \"A human-readable label for an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2002/07/owl#versionInfo\",\n          \"versionInfo\",\n          \"Version information for the knowledge graph.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2004/02/skos/core#prefLabel\",\n          \"prefLabel\",\n          \"The preferred human-readable label for an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/associated_with\",\n          \"Associated With\",\n          \"A general association between a disease and a related entity such as a treatment.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Treatment\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/category\",\n          \"category\",\n          \"The Biolink category assigned to an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/causes_condition\",\n          \"Causes Condition\",\n          \"Relates a variant to the disease it causes.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/SequenceVariant\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/contraindicated_for\",\n          \"Contraindicated For\",\n          \"Indicates a drug or treatment that is contraindicated for a disease.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Drug|https://w3id.org/biolink/vocab/Treatment\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/contributes_to\",\n          \"Contributes To\",\n          \"Relates a contributing factor, such as a chemical exposure or gene, to a disease.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ChemicalExposure|https://w3id.org/biolink/vocab/Gene\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/disease_has_location\",\n          \"Disease Has Location\",\n          \"Relates a disease to the anatomical structure or biological process where it manifests.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/AnatomicalEntity|https://w3id.org/biolink/vocab/BiologicalProcess\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/gene_associated_with_condition\",\n          \"Gene Associated With Condition\",\n          \"Relates a gene to a disease condition.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Gene\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/genetic_association\",\n          \"Genetic Association\",\n          \"A genetic association between a disease and a gene.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Gene\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_gene\",\n          \"Has Gene\",\n          \"Relates a variant to its gene.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/SequenceVariant\",\n          \"https://w3id.org/biolink/vocab/Gene\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_mode_of_inheritance\",\n          \"Has Mode Of Inheritance\",\n          \"Relates a disease to its mode of inheritance (an HPO inheritance term).\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_onset\",\n          \"Has Onset\",\n          \"Relates a disease to its age or type of onset.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_phenotype\",\n          \"Has Phenotype\",\n          \"Relates a disease to its associated phenotypes.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/id\",\n          \"id\",\n          \"The compact identifier (CURIE) of an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/prevented_by\",\n          \"Prevented By\",\n          \"Relates a disease to a treatment that prevents it.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Treatment\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/related_to\",\n          \"Related To\",\n          \"A general association between entities.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/subclass_of\",\n          \"Subclass Of\",\n          \"Indicates a hierarchical relationship between diseases.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/treats\",\n          \"Treats\",\n          \"Relates a drug to the disease it treats.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Drug|https://w3id.org/biolink/vocab/Treatment\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ]\n      ],\n      \"count\": 21\n    },\n    \"edge_properties\": {},\n    \"node_properties\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"class\"\n      ],\n      \"data\": [],\n      \"count\": 0\n    }\n  }\n}",
+      "result_chars": 9114,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_schema",
+      "args": "{\"graph_name\": \"biomarkerkg\"}",
+      "duration_s": 0.37,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"biomarkerkg\",\n  \"schema\": {\n    \"classes\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\"\n      ],\n      \"data\": [\n        [\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"Dataset\",\n          \"A set of RDF triples published, maintained, or aggregated by a single provider and described using the VoID vocabulary.\",\n          \"Class\"\n        ]\n      ],\n      \"count\": 1\n    },\n    \"predicates\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"source_class\",\n        \"target_class\",\n        \"has_edge_properties\"\n      ],\n      \"data\": [\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000002\",\n          \"diagnostic for\",\n          \"A relationship between a biomarker 'b' and a disease or condition of clinical interest 'd', where the presence or occurrence of 'b' is used to infer the presence or occurrence of 'd' or determine its subtype.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000003\",\n          \"monitors status of\",\n          \"A relationship between a serially-measured biomarker 'b' and a disease or condition of clinical interest 'd', where 'b' is used to infer the status of 'd'.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000006\",\n          \"prognostic for\",\n          \"A relationship between a biomarker 'b' and a disease or condition of clinical interest 'd', where the presence or occurrence of 'b' is used to infer the likelihood of a clinical event, disease recurrence or progression in patients who have 'd'.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000008\",\n          \"indicates risk of developing\",\n          \"A relationship between a biomarker 'b' and a disease or condition of clinical interest 'd', where the presence or occurrence of 'b' is used to infer the potential for developing 'd' in an individual that currently does not have 'd'.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000009\",\n          \"indicated by above normal level of\",\n          \"A relationship between a biomarker 'b' and its assessed entity 'e', whereby the level of 'e' is--to some statistically significant degree--above the range typically considered normal (for an individual or population of interest).\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000011\",\n          \"has BEST classification\",\n          \"A relationship between a biomarker 'b' and its purpose as defined by the BEST classification system.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000015\",\n          \"indicated by below normal level of\",\n          \"A relationship between a biomarker 'b' and its assessed entity 'e', whereby the level of 'e' is--to some statistically significant degree--below the range typically considered normal (for an individual or population of interest).\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000016\",\n          \"indicated by presence of\",\n          \"A relationship between a biomarker 'b' and its assessed entity 'e', whereby 'e' is found to be present in cases where it is typically absent (in an individual or population of interest).\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000018\",\n          \"determined using sample from\",\n          \"A relationship between a biomarker 'b' and an anatomical source 'a', whereby a sample of 'a' is used to determine some quality of an assessed entity 'e'.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.org/dc/terms/modified\",\n          \"modified\",\n          \"Date on which the resource was changed.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.org/pav/lastUpdatedOn\",\n          \"last updated on\",\n          \"Date on which the resource was last updated.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.org/pav/version\",\n          \"version\",\n          \"The version number or version identifier of a resource.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ],\n        [\n          \"http://rdfs.org/ns/void#distinctObjects\",\n          \"distinct objects\",\n          \"The total number of distinct objects occurring in a dataset or property partition.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ],\n        [\n          \"http://rdfs.org/ns/void#distinctSubjects\",\n          \"distinct subjects\",\n          \"The total number of distinct subjects occurring in a dataset or property partition.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ],\n        [\n          \"http://rdfs.org/ns/void#properties\",\n          \"properties\",\n          \"The total number of distinct properties used in a dataset.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ],\n        [\n          \"http://rdfs.org/ns/void#property\",\n          \"property\",\n          \"The RDF property that defines a VoID property partition.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ],\n        [\n          \"http://rdfs.org/ns/void#propertyPartition\",\n          \"property partition\",\n          \"Relates a dataset to a subset containing only triples with a specific predicate.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          false\n        ],\n        [\n          \"http://rdfs.org/ns/void#triples\",\n          \"triples\",\n          \"The total number of triples contained in a dataset or linkset.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ]\n      ],\n      \"count\": 18\n    },\n    \"edge_properties\": {},\n    \"node_properties\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"class\"\n      ],\n      \"data\": [],\n      \"count\": 0\n    }\n  }\n}",
+      "result_chars": 6872,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "lookup_uri",
+      "args": "{\"label\": \"musculoskeletal system disease\", \"max_results\": 20}",
+      "duration_s": 0.252,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"query_label\": \"musculoskeletal system disease\",\n  \"match_count\": 1,\n  \"matches\": [\n    {\n      \"uri\": \"http://purl.obolibrary.org/obo/MONDO_0002081\",\n      \"label\": \"musculoskeletal system disease\",\n      \"match_type\": \"exact_synonym\"\n    }\n  ]\n}",
+      "result_chars": 251,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_join_strategy",
+      "args": "{\"graph_a\": \"rdkg\", \"graph_b\": \"biomarkerkg\"}",
+      "duration_s": 0.004,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"can_join\": false,\n  \"common_identifiers\": [],\n  \"strategy\": \"No shared identifier namespaces found between rdkg and biomarkerkg.\",\n  \"graph_a\": \"rdkg\",\n  \"graph_b\": \"biomarkerkg\"\n}",
+      "result_chars": 185,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"biomarkerkg\", \"query_string\": \"SELECT ?b ?d WHERE { ?b <http://purl.obolibrary.org/obo/OBCI_1000002> ?d } LIMIT 10\"}",
+      "duration_s": 0.213,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"graph_name\": \"biomarkerkg\",\n  \"columns\": [\n    \"b\",\n    \"d\"\n  ],\n  \"data\": [\n    [\n      \"https://biomarkerkb.org/biomarker/AN4577-4\",\n      \"http://purl.obolibrary.org/obo/MONDO_0011996\"\n    ],\n    [\n      \"https://biomarkerkb.org/biomarker/AN4579-1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0850161\"\n    ],\n    [\n      \"https://biomarkerkb.org/biomarker/AN4597-2\",\n      \"http://purl.obolibrary.org/obo/MONDO_0850161\"\n    ],\n    [\n      \"https://biomarkerkb.org/biomarker/AN4624-1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0850161\"\n    ],\n    [\n      \"https://biomarkerkb.org/biomarker/AN4630-1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0850161\"\n    ],\n    [\n      \"https://biomarkerkb.org/biomarker/AN4631-2\",\n      \"http://purl.obolibrary.org/obo/MONDO_0850161\"\n    ],\n    [\n      \"https://biomarkerkb.org/biomarker/AN4636-1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0850161\"\n    ],\n    [\n      \"https://biomarkerkb.org/biomarker/AN4637-1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0004947\"\n    ],\n    [\n      \"https://biomarkerkb.org/biomarker/AN4637-2\",\n      \"http://purl.obolibrary.org/obo/MONDO_0850161\"\n    ],\n    [\n      \"https://biomarkerkb.org/biomarker/AN4638-2\",\n      \"http://purl.obolibrary.org/obo/MONDO_0850161\"\n    ]\n  ],\n  \"count\": 10,\n  \"query_analysis\": {\n    \"warning\": \"⚠️  Query uses LIMIT 10 without ORDER BY. This returns arbitrary results, not the 'top N'. Consider adding: ORDER BY DESC(?d)\",\n    \"suggested_order\": \"ORDER BY DESC(?d)\",\n    \"limit_value\": 10\n  }\n}",
+      "result_chars": 1518,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"rdkg\", \"query_string\": \"SELECT ?d ?l WHERE { ?d a <https://w3id.org/biolink/vocab/Disease> ; <http://www.w3.org/2000/01/rdf-schema#label> ?l } LIMIT 10\"}",
+      "duration_s": 0.246,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"columns\": [\n    \"d\",\n    \"l\"\n  ],\n  \"data\": [\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0000001\",\n      \"disease or disorder\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0000004\",\n      \"adrenocortical insufficiency\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0000005\",\n      \"alopecia, isolated\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0000009\",\n      \"inherited bleeding disorder, platelet-type\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0000014\",\n      \"colorblindness, partial\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0000015\",\n      \"classic complement early component deficiency\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0000030\",\n      \"epilepsy, nocturnal frontal lobe\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0000050\",\n      \"isolated congenital growth hormone deficiency\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0000063\",\n      \"obsolete molybdenum cofactor deficiency (disease)\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0000066\",\n      \"mitochondrial complex deficiency\"\n    ]\n  ],\n  \"count\": 10,\n  \"query_analysis\": {\n    \"warning\": \"⚠️  Query uses LIMIT 10 without ORDER BY. This returns arbitrary results, not the 'top N'. Consider adding: ORDER BY DESC(?l)\",\n    \"suggested_order\": \"ORDER BY DESC(?l)\",\n    \"limit_value\": 10\n  }\n}",
+      "result_chars": 1424,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"rdkg\", \"query_string\": \"SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { <http://purl.obolibrary.org/obo/MONDO_0002081> <https://w3id.org/biolink/vocab/has_phenotype> ?p }\"}",
+      "duration_s": 0.171,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"columns\": [\n    \"n\"\n  ],\n  \"data\": [\n    [\n      \"0\"\n    ]\n  ],\n  \"count\": 1\n}",
+      "result_chars": 107,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"biomarkerkg\", \"query_string\": \"SELECT ?p (COUNT(DISTINCT ?b) AS ?n) WHERE { ?b ?p <http://purl.obolibrary.org/obo/MONDO_0002081> } GROUP BY ?p\"}",
+      "duration_s": 0.253,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"graph_name\": \"biomarkerkg\",\n  \"columns\": [\n    \"p\",\n    \"n\"\n  ],\n  \"data\": [],\n  \"count\": 0\n}",
+      "result_chars": 98,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "lookup_uri",
+      "args": "{\"label\": \"musculoskeletal disorder\", \"max_results\": 20}",
+      "duration_s": 0.461,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"query_label\": \"musculoskeletal disorder\",\n  \"match_count\": 2,\n  \"matches\": [\n    {\n      \"uri\": \"http://purl.obolibrary.org/obo/NCIT_C107377\",\n      \"label\": \"Musculoskeletal Disorder\",\n      \"match_type\": \"exact_label\"\n    },\n    {\n      \"uri\": \"http://purl.obolibrary.org/obo/NCIT_C107377\",\n      \"label\": \"Musculoskeletal Disorder\",\n      \"match_type\": \"exact_synonym\"\n    }\n  ]\n}",
+      "result_chars": 388,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"rdkg\", \"query_string\": \"SELECT ?p ?o WHERE { <http://purl.obolibrary.org/obo/MONDO_0002081> ?p ?o } LIMIT 50\"}",
+      "duration_s": 0.201,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"columns\": [\n    \"p\",\n    \"o\"\n  ],\n  \"data\": [\n    [\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/Disease\"\n    ],\n    [\n      \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"musculoskeletal system disease\"\n    ],\n    [\n      \"http://www.w3.org/2004/02/skos/core#prefLabel\",\n      \"musculoskeletal system disease\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/category\",\n      \"biolink:Disease\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/id\",\n      \"MONDO:0002081\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://identifiers.org/ncbigene/5443\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://identifiers.org/ncbigene/56172\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://purl.obolibrary.org/obo/MONDO_0000589\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://purl.obolibrary.org/obo/MONDO_0000636\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://purl.obolibrary.org/obo/MONDO_0000637\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://purl.obolibrary.org/obo/MONDO_0002183\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://purl.obolibrary.org/obo/MONDO_0004830\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://purl.obolibrary.org/obo/MONDO_0005172\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://purl.obolibrary.org/obo/MONDO_0005218\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://purl.obolibrary.org/obo/MONDO_0020232\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://purl.obolibrary.org/obo/MONDO_0021199\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://purl.obolibrary.org/obo/MONDO_0024643\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://purl.obolibrary.org/obo/MONDO_0045044\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://purl.obolibrary.org/obo/MONDO_0056799\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      \"http://purl.obolibrary.org/obo/MONDO_0100010\"\n    ]\n  ],\n  \"count\": 20,\n  \"query_analysis\": {\n    \"warning\": \"⚠️  Query uses LIMIT 50 without ORDER BY. This returns arbitrary results, not the 'top N'. Consider adding: ORDER BY DESC(?o)\",\n    \"suggested_order\": \"ORDER BY DESC(?o)\",\n    \"limit_value\": 50\n  }\n}",
+      "result_chars": 2563,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "41 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_join_strategy",
+      "get_schema",
+      "lookup_uri",
+      "query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_schema": 2,
+      "lookup_uri": 2,
+      "get_join_strategy": 1,
+      "query": 5,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_schema",
+      "get_schema",
+      "lookup_uri",
+      "get_join_strategy",
+      "query",
+      "query",
+      "query",
+      "query",
+      "lookup_uri",
+      "query",
+      "submit_csv"
+    ],
+    "total_calls": 11,
+    "queries_run": 5,
+    "queries_ok": 5,
+    "queries_errored": 0,
+    "queries_introspective": 1,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 2.271,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

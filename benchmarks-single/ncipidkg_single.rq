@@ -1,0 +1,28 @@
+#+ summary: List all protein-to-protein relationships whose annotated biological process is
+#+          protein SUMOylation. Return source protein symbol, target protein symbol, and the
+#+          number of supporting evidence records recorded for that relationship. A few pairs
+#+          are described by more than one statement record; those records carry the same
+#+          evidence count, so list each source/target pair once with that count — neither
+#+          repeating the pair nor adding the counts together. Order by descending evidence
+#+          count, then alphabetically by source protein symbol, then by target protein symbol.
+#+ tags:
+#+   - ncipidkg
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX okn:  <http://example.org/okn/>
+
+SELECT DISTINCT ?sourceProteinSymbol ?targetProteinSymbol ?evidenceCount
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/ncipidkg> {
+    ?statement okn:processType    obo:GO_0016925 ;
+               rdf:subject        ?sourceProtein ;
+               rdf:object         ?targetProtein ;
+               okn:evidenceCount  ?evidenceCount .
+
+    ?sourceProtein rdfs:label ?sourceProteinSymbol .
+    ?targetProtein rdfs:label ?targetProteinSymbol .
+  }
+}
+ORDER BY DESC(?evidenceCount) ASC(?sourceProteinSymbol) ASC(?targetProteinSymbol)

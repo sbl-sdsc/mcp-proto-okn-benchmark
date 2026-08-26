@@ -1,0 +1,41 @@
+biomarker,biomarkerName,specimenName
+https://biomarkerkb.org/biomarker/BB2632-3,Decreased Albumin to Globulin Ratio (A/G) [biomarker_term_in_review],amniotic fluid
+https://biomarkerkb.org/biomarker/BB2790-9,Increased level of metabolite alpha-1-fetoprotein/LOINC:15019-3,amniotic fluid
+https://biomarkerkb.org/biomarker/BB2619-2,Increased Aspartate aminotransferase [biomarker_term_in_review],ascitic fluid
+https://biomarkerkb.org/biomarker/BB2728-3,Decreased [biomarker_term_in_review],blood plasma
+https://biomarkerkb.org/biomarker/BB2084-3,Decreased level of metabolite carnitine/LOINC:10876-1,blood plasma
+https://biomarkerkb.org/biomarker/BB2880-7,Increased Alanine aminotransferase (ALT) [biomarker_term_in_review],blood plasma
+https://biomarkerkb.org/biomarker/BB2788-1,Increased Alkaline phosphatase [biomarker_term_in_review],blood plasma
+https://biomarkerkb.org/biomarker/BB2663-3,Increased Alkaline phosphatase isoenzymes [biomarker_term_in_review],blood plasma
+https://biomarkerkb.org/biomarker/BB2868-3,Increased Alkaline phosphatase isoenzymes [biomarker_term_in_review],blood plasma
+https://biomarkerkb.org/biomarker/BB2881-2,Increased Aspartate aminotransferase (AST) [biomarker_term_in_review],blood plasma
+https://biomarkerkb.org/biomarker/BB1927-2,Increased Aspartate aminotransferase [biomarker_term_in_review],blood plasma
+https://biomarkerkb.org/biomarker/BB2853-2,Increased Glucuronidated bilirubin [biomarker_term_in_review],blood plasma
+https://biomarkerkb.org/biomarker/BB2697-1,Increased level of metabolite estrogens/LOINC:14715-7,blood plasma
+https://biomarkerkb.org/biomarker/BB2728-3,Decreased [biomarker_term_in_review],blood serum
+https://biomarkerkb.org/biomarker/BB2139-3,Decreased Albumin to Globulin Ratio (A/G) [biomarker_term_in_review],blood serum
+https://biomarkerkb.org/biomarker/BB2084-3,Decreased level of metabolite carnitine/LOINC:10876-1,blood serum
+https://biomarkerkb.org/biomarker/BB2880-7,Increased Alanine aminotransferase (ALT) [biomarker_term_in_review],blood serum
+https://biomarkerkb.org/biomarker/BB2788-1,Increased Alkaline phosphatase [biomarker_term_in_review],blood serum
+https://biomarkerkb.org/biomarker/BB2663-3,Increased Alkaline phosphatase isoenzymes [biomarker_term_in_review],blood serum
+https://biomarkerkb.org/biomarker/BB2868-3,Increased Alkaline phosphatase isoenzymes [biomarker_term_in_review],blood serum
+https://biomarkerkb.org/biomarker/BB2881-2,Increased Aspartate aminotransferase (AST) [biomarker_term_in_review],blood serum
+https://biomarkerkb.org/biomarker/BB1927-2,Increased Aspartate aminotransferase [biomarker_term_in_review],blood serum
+https://biomarkerkb.org/biomarker/BB2853-2,Increased Glucuronidated bilirubin [biomarker_term_in_review],blood serum
+https://biomarkerkb.org/biomarker/BB2154-1,Increased level of metabolite estrogens/LOINC:12213-5,blood serum
+https://biomarkerkb.org/biomarker/BB2156-1,Increased level of metabolite estrogens/LOINC:12214-3,blood serum
+https://biomarkerkb.org/biomarker/BB2697-1,Increased level of metabolite estrogens/LOINC:14715-7,blood serum
+https://biomarkerkb.org/biomarker/BB2138-3,Decreased level of metabolite globulin/LOINC:12174-9,bodily fluid
+https://biomarkerkb.org/biomarker/BB2110-2,Increased Glucuronidated bilirubin [biomarker_term_in_review],bodily fluid
+https://biomarkerkb.org/biomarker/BB2634-3,Decreased Albumin to Globulin Ratio (A/G) [biomarker_term_in_review],cerebrospinal fluid
+https://biomarkerkb.org/biomarker/BB2638-3,Decreased Albumin to Globulin Ratio (A/G) [biomarker_term_in_review],peritoneal fluid
+https://biomarkerkb.org/biomarker/BB2617-2,Increased Aspartate aminotransferase [biomarker_term_in_review],peritoneal fluid
+https://biomarkerkb.org/biomarker/BB2636-3,Decreased Albumin to Globulin Ratio (A/G) [biomarker_term_in_review],pleural fluid
+https://biomarkerkb.org/biomarker/BB2616-2,Increased Aspartate aminotransferase [biomarker_term_in_review],pleural fluid
+https://biomarkerkb.org/biomarker/BB2640-3,Decreased Albumin to Globulin Ratio (A/G) [biomarker_term_in_review],semen
+https://biomarkerkb.org/biomarker/BB2642-3,Decreased Albumin to Globulin Ratio (A/G) [biomarker_term_in_review],synovial fluid
+https://biomarkerkb.org/biomarker/BB2618-2,Increased Aspartate aminotransferase [biomarker_term_in_review],synovial fluid
+https://biomarkerkb.org/biomarker/BB2083-3,Decreased level of metabolite carnitine/LOINC:10875-3,urine
+https://biomarkerkb.org/biomarker/BB2620-2,Increased Aspartate aminotransferase [biomarker_term_in_review],urine
+https://biomarkerkb.org/biomarker/BB2404-1,Increased level of metabolite estradiol/LOINC:13736-4,urine
+https://biomarkerkb.org/biomarker/BB2199-1,Increased level of metabolite estrogens/LOINC:12595-5,urine

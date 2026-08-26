@@ -1,0 +1,16 @@
+gene_symbol,neurological_features_count,diseases_count,expression_contrasts_count,max_abs_log2_fold_change,gene_iri
+TRANK1,3,1,68,5.0,http://identifiers.org/ncbigene/9881
+DYSF,3,1,53,7.5,http://identifiers.org/ncbigene/8291
+LDLR,3,1,49,4.4,http://identifiers.org/ncbigene/3949
+ACVRL1,5,1,41,6.7,http://identifiers.org/ncbigene/94
+ENG,6,2,35,9.7,http://identifiers.org/ncbigene/2022
+BRCA2,8,2,34,6.0,http://identifiers.org/ncbigene/675
+ADA,1,1,32,8.1,http://identifiers.org/ncbigene/100
+BRCA1,4,2,32,5.3,http://identifiers.org/ncbigene/672
+MYO7A,12,2,32,8.3,http://identifiers.org/ncbigene/4647
+KCNQ1,4,1,31,6.1,http://identifiers.org/ncbigene/3784
+ANO5,5,2,30,9.4,http://identifiers.org/ncbigene/203859
+FBN1,10,3,27,8.0,http://identifiers.org/ncbigene/2200
+GATM,3,1,26,9.3,http://identifiers.org/ncbigene/2628
+OTOF,1,1,26,6.5,http://identifiers.org/ncbigene/9381
+IDUA,8,4,23,6.5,http://identifiers.org/ncbigene/3425

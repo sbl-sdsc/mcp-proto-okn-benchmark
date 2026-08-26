@@ -1,0 +1,27 @@
+#+ summary: Return the 10 proteins that carry the most distinct annotated natural sequence
+#+          variants recorded as causing Alzheimer's disease. Return the protein IRI and that
+#+          variant count, ordered by descending variant count, then by protein IRI to break ties.
+#+ tags:
+#+   - prokn
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX up:   <http://purl.uniprot.org/core/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX bl:   <https://biolink.github.io/biolink-model/>
+
+SELECT ?protein (COUNT(DISTINCT ?variant) AS ?variantCount)
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/prokn> {
+    ?disease a up:Disease ;
+             rdfs:label "Alzheimer's disease" .
+
+    ?variant a up:Natural_Variant_Annotation ;
+             obo:RO_0002410 ?disease .
+
+    ?protein a up:Protein ;
+             bl:has_sequence_variant ?variant .
+  }
+}
+GROUP BY ?protein
+ORDER BY DESC(?variantCount) ASC(?protein)
+LIMIT 10

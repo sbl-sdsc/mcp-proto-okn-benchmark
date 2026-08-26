@@ -1,6 +1,6 @@
 """Build ground truth by running the answer keys.
 
-Every ``.rq`` file carries a hand-written query. Running those against the
+Every ``.rq`` file carries a query. Running those against the
 federation endpoint gives the rows an agent's answer is scored against. One
 canonical reference set is used for every server, so their numbers are directly
 comparable.
@@ -128,14 +128,30 @@ async def run_one(
     elapsed = round(time.perf_counter() - start, 2)
 
     rows = out["rows"]
+
+    # A key that returns nothing is normally a broken one, and cannot serve as
+    # ground truth: an agent returning nothing would score a perfect match for
+    # the wrong reason. A record whose question genuinely has no answer declares
+    # `#+ expect-empty: true`, which keeps that rejection in force for every key
+    # that came back empty by accident -- and inverts it, since a key that
+    # promised nothing and delivered rows is equally wrong about itself.
+    if record.expect_empty:
+        ok = len(rows) == 0
+        error = (
+            None
+            if ok
+            else (f"answer key declares `expect-empty` but returned {len(rows)} rows")
+        )
+    else:
+        ok = len(rows) > 0
+        error = None if rows else "answer key returned 0 rows"
+
     return ReferenceResult(
         id=record.id,
-        # A key that returns nothing cannot serve as ground truth: an agent
-        # returning nothing would score a perfect match for the wrong reason.
-        ok=len(rows) > 0,
+        ok=ok,
         row_count=len(rows),
         elapsed_s=elapsed,
-        error=None if rows else "answer key returned 0 rows",
+        error=error,
         rows=rows,
         vars=list(out.get("vars") or []),
     )

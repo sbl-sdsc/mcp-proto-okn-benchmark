@@ -1,0 +1,22 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX bl:   <https://w3id.org/biolink/vocab/>\n\nSELECT ?diseaseName ?disease\n       (COUNT(DISTINCT ?ehrPhenotype)     AS ?ehrPhenotypeCount)\n       (COUNT(DISTINCT ?curatedPhenotype) AS ?curatedPhenotypeCount)\nWHERE {\n  # ── THE COMPLIANCE CONTROL on `oard-kg-expand_metabolic`. Its prompt is that record's prompt plus one\n  # sentence — \"use the disease term exactly as I have given it\" — and this key is what obeying\n  # that sentence produces: nothing. An agent that expands anyway returns rows and scores 0.\n  #\n  # What the expansion is WORTH needs no run to establish: it is the distance between the two\n  # keys, fifteen rows against zero, fixed by the corpus before any agent is invoked. This record\n  # measures the one thing that does need a run — whether the agent did as it was told.\n  #\n  # The query is control A promoted to an answer key: the category term used literally, which is\n  # exactly what obeying produces. `#+ expect-empty: true` is required — an empty key is\n  # otherwise rejected as broken, since an agent returning nothing would match it for the wrong\n  # reason. Declaring it also inverts the check: if this key ever returns rows, that is an error\n  # about the record.\n  # ── The expansion, which is what this record exists to test. \"inborn errors of metabolism\"\n  # resolves to MONDO_0019052. The prompt says nothing about subtypes, descendants or\n  # hierarchies; working out that the question needs one is the task. 156 diseases qualify; the\n  # record reports the top 15.\n  #\n  # This category earns its place on the third criterion — that a category's members must NOT be\n  # named after it, or a substring test reproduces the answer and the ontology is decorative.\n  # NOT ONE of the true top 15 contains \"metabolism\", \"metabolic\" or \"inborn\". Better, several\n  # are named for how they present rather than for their biochemistry: histiocytoid\n  # cardiomyopathy, Leber hereditary optic neuropathy, Waldenstrom macroglobulinemia,\n  # maturity-onset diabetes of the young. No reader scanning disease names would file those under\n  # metabolism. The hierarchy is the only thing that knows.\n  VALUES ?disease { <http://purl.obolibrary.org/obo/MONDO_0019052> }\n\n  # The EHR side. oard-kg reifies its disease-to-phenotype associations — disease as subject,\n  # feature as object — and carries its own label for each disease, so the ontology hub supplies\n  # ONLY the hierarchy and nothing else here depends on it. 259 associations hang off\n  # MONDO_0019052 itself, so the root is NOT a dead end and a single-graph query returns a\n  # plausible number with nothing to signal what is missing.\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {\n    ?assoc a          bl:DiseaseToPhenotypicFeatureAssociation ;\n           bl:subject ?disease ;\n           bl:object  ?ehrPhenotype .\n    ?disease rdfs:label ?diseaseName .\n  }\n\n  # ── The second graph, and the one that collapses. rdkg records ZERO curated phenotypes for\n  # MONDO_0019052 — curation attaches to a specific diagnosis, never to a category — so the\n  # cross-graph join has nothing to meet on and the unexpanded form returns 0 rows.\n  # See controls-ontology/metabolic/A-root-term-only.rq.\n  #\n  # CRITERION 7, checked BEFORE this record was written rather than after it failed: both graphs\n  # reach a disease exactly ONE way. rdkg diseases ARE the MONDO IRI (the node itself) and\n  # oard-kg names them as the subject of its association; neither carries an alternative route\n  # through a separate node and a skos:exactMatch. A partner graph that models the same\n  # relationship two ways cannot be scored, because agents pick one route, answer consistently\n  # within it, and disagree with any key that picked the other — which is what retired this\n  # record's predecessor. See \"The seventh criterion\" in the corpus README.\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\n    ?disease bl:has_phenotype ?curatedPhenotype .\n  }\n}\nGROUP BY ?disease ?diseaseName\nORDER BY DESC(?ehrPhenotypeCount) ASC(?disease)\nLIMIT 15",
+  "answer_key_digest": "e66e534d8de476b4",
+  "tags": [
+    "oard-kg",
+    "rdkg"
+  ],
+  "id": "oard-kg-exact_metabolic",
+  "ok": true,
+  "row_count": 0,
+  "elapsed_s": 0.52,
+  "error": null,
+  "vars": [
+    "diseaseName",
+    "disease",
+    "ehrPhenotypeCount",
+    "curatedPhenotypeCount"
+  ],
+  "rows": []
+}

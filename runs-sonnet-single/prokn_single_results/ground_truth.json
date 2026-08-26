@@ -1,0 +1,60 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX up:   <http://purl.uniprot.org/core/>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX bl:   <https://biolink.github.io/biolink-model/>\n\nSELECT ?protein (COUNT(DISTINCT ?variant) AS ?variantCount)\nWHERE {\n  GRAPH <https://purl.org/okn/frink/kg/prokn> {\n    ?disease a up:Disease ;\n             rdfs:label \"Alzheimer's disease\" .\n\n    ?variant a up:Natural_Variant_Annotation ;\n             obo:RO_0002410 ?disease .\n\n    ?protein a up:Protein ;\n             bl:has_sequence_variant ?variant .\n  }\n}\nGROUP BY ?protein\nORDER BY DESC(?variantCount) ASC(?protein)\nLIMIT 10",
+  "answer_key_digest": "81cd16d9e34dfaff",
+  "tags": [
+    "prokn"
+  ],
+  "id": "prokn_single",
+  "ok": true,
+  "row_count": 10,
+  "elapsed_s": 0.27,
+  "error": null,
+  "vars": [
+    "protein",
+    "variantCount"
+  ],
+  "rows": [
+    {
+      "protein": "http://purl.uniprot.org/uniprot/P02649",
+      "variantCount": 32
+    },
+    {
+      "protein": "http://purl.uniprot.org/uniprot/P05067",
+      "variantCount": 13
+    },
+    {
+      "protein": "http://purl.uniprot.org/uniprot/P49768",
+      "variantCount": 11
+    },
+    {
+      "protein": "http://purl.uniprot.org/uniprot/Q13492",
+      "variantCount": 9
+    },
+    {
+      "protein": "http://purl.uniprot.org/uniprot/Q92673",
+      "variantCount": 8
+    },
+    {
+      "protein": "http://purl.uniprot.org/uniprot/P17927",
+      "variantCount": 6
+    },
+    {
+      "protein": "http://purl.uniprot.org/uniprot/Q8IZY2",
+      "variantCount": 5
+    },
+    {
+      "protein": "http://purl.uniprot.org/uniprot/P14735",
+      "variantCount": 4
+    },
+    {
+      "protein": "http://purl.uniprot.org/uniprot/P35670",
+      "variantCount": 4
+    },
+    {
+      "protein": "http://purl.uniprot.org/uniprot/Q9NZC2",
+      "variantCount": 4
+    }
+  ]
+}

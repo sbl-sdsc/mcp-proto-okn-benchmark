@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_autoimmune",
+  "wall_s": 88.82,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've identified 15 autoimmune conditions that have both catalogued research datasets (from NDE) and electronic-health-record-derived associations to phenotypic features (from OARD-KG). The results are sorted by dataset count descending, with ties broken by condition IRI as requested.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

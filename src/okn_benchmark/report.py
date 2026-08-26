@@ -265,7 +265,7 @@ def _fmt_pct(part: int, whole: int) -> str:
 def load_conditions(root: Path) -> list[dict[str, Any]]:
     """Every condition recorded under a runs root.
 
-    A run tree is organised by question, so the conditions index is what makes
+    A run tree is organized by question, so the conditions index is what makes
     the per-condition view recoverable without walking every question folder.
     """
     found: list[dict[str, Any]] = []
@@ -758,7 +758,7 @@ def _conditions_section(metas: list[dict[str, Any]]) -> list[str]:
         out += [
             "There is no SPARQL-only floor here, deliberately. That arm has to be handed",
             "the list of graph shortnames before it can form a legal query at all, and",
-            "given the list it recognises the target rather than choosing it — so it",
+            "given the list it recognizes the target rather than choosing it — so it",
             "always names the graph and cannot sit on both sides of the KG axis. The",
             "full toolkit is the reference instead.",
             "",
@@ -772,7 +772,7 @@ def _conditions_section(metas: list[dict[str, Any]]) -> list[str]:
             "reach one anyway is recorded.",
             "",
             "Withholding a tool is not the same as withholding what it does: this server",
-            "returns its whole graph catalogue in an ordinary error reply, which is a",
+            "returns its whole graph catalog in an ordinary error reply, which is a",
             "working replacement for the graph listing an ablation removes. Guarded arms",
             "therefore also strip graph names the agent has not already used from replies",
             "and tool descriptions, and every cut is counted below.",
@@ -815,7 +815,10 @@ def render_markdown(root: Path) -> str:
         "",
         f"- **Corpus** — `{_corpus_label(corpus)}` ({n} questions)",
         f"- **Model** — {_model(metas)}",
-        f"- **Effort** — {_joined(_distinct(metas, 'effort'), empty='unset')}",
+        # "default", not "unset": a model with no --effort flag runs at the
+        # CLI's own default, and no product surface offers "unset" as a choice.
+        # The cross-model figures label the same fact the same way.
+        f"- **Effort** — {_joined(_distinct(metas, 'effort'), empty='default')}",
         f"- **Attempts** — {_attempts(metas)}",
         f"- **Agent** — Claude Code "
         f"{_joined([_version(v) for v in _distinct(metas, 'claude_version')])}",
@@ -824,7 +827,7 @@ def render_markdown(root: Path) -> str:
         "- **Execution** — strictly serial; timings are meaningless under contention",
         "",
         "Each question gives the agent a prose description and asks it to return the",
-        "answer as CSV. That CSV is scored against a hand-written SPARQL query.",
+        "answer as CSV. That CSV is scored against a SPARQL query.",
         "",
     ]
     # A summary that quietly covers fewer questions than the corpus holds reads as
@@ -1205,7 +1208,7 @@ def render_markdown(root: Path) -> str:
         out.append(f"| `{c['_dir']}/` | {_condition(c.get('meta', {}))} |")
     out += [
         "",
-        "Results are organised by **question**, not by condition:",
+        "Results are organized by **question**, not by condition:",
         "",
         "```",
         "<question>_results/",

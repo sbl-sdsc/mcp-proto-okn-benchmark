@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_single",
+  "wall_s": 31.04,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with 40 biomarker–specimen rows for biomarkers diagnostic for \"cirrhosis of liver\" that have a recorded anatomical sample source, ordered alphabetically by specimen name, then biomarker name, then biomarker IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

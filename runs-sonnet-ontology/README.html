@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmark results</title>
+<style>
+:root { --ink:#0b0b0b; --muted:#52514e; --rule:#e1e0d9; --surface:#fcfcfb; }
+* { box-sizing: border-box; }
+body { margin:0 auto; padding:40px 24px 80px; max-width:1080px; background:#fff;
+  color:var(--ink); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 1rem; text-wrap:balance; }
+h2 { font-size:1.4rem; margin:3rem 0 .75rem; padding-top:.5rem; }
+h3 { font-size:1.1rem; margin:2rem 0 .5rem; }
+p { margin:0 0 1rem; }
+hr { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+a { color:#1c5cab; }
+code { font:0.9em ui-monospace,Menlo,monospace; background:#f4f3ef;
+  padding:.1em .35em; border-radius:3px; }
+pre { background:#f7f6f2; border:1px solid var(--rule); border-radius:4px;
+  padding:.9rem 1rem; overflow-x:auto; margin:0 0 1.25rem; }
+pre code { background:none; padding:0; font-size:.82rem; line-height:1.5;
+  white-space:pre; }
+figure { margin:1.5rem 0 2rem; }
+figure svg { display:block; border:1px solid var(--rule); border-radius:4px;
+  background:var(--surface); }
+figcaption { color:var(--muted); font-size:.875rem; line-height:1.55; margin-top:.7rem; }
+figcaption p { margin:0 0 .55rem; }
+figcaption p:last-child { margin-bottom:0; }
+blockquote { margin:0 0 1.25rem; padding:.1rem 0 .1rem 1rem;
+  border-left:3px solid var(--rule); color:var(--muted); }
+blockquote p:last-child { margin-bottom:0; }
+table { border-collapse:collapse; margin:0 0 1.5rem; font-size:.9rem;
+  font-variant-numeric:tabular-nums; display:block; overflow-x:auto; }
+th,td { border-bottom:1px solid var(--rule); padding:.45rem .8rem; text-align:left;
+  white-space:nowrap; }
+th { font-weight:600; border-bottom:1.5px solid #c3c2b7; }
+ul { margin:0 0 1rem; padding-left:1.3rem; }
+li { margin:0 0 .4rem; }
+@media print { body { max-width:none; padding:0; } figure { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<h1>Benchmark results</h1>
+<h2>What was run</h2>
+<ul>
+<li><strong>Corpus</strong> — <code>benchmarks-ontology</code> (12 questions)</li>
+<li><strong>Model</strong> — <code>claude-sonnet-5</code></li>
+<li><strong>Effort</strong> — <code>medium</code></li>
+<li><strong>Attempts</strong> — 3 per question</li>
+<li><strong>Agent</strong> — Claude Code <code>2.1.243</code></li>
+<li><strong>Answer keys</strong> — QLever via <code>https://apps.okn.us/federation/sparql</code></li>
+<li><strong>Execution</strong> — strictly serial; timings are meaningless under contention</li>
+</ul>
+<p>Each question gives the agent a prose description and asks it to return the answer as CSV. That CSV is scored against a SPARQL query.</p>
+<p>1 condition is compared:</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>What the agent has</th>
+<th>Graph named in the prompt</th>
+</tr></thead><tbody>
+<tr><td><em>mcp-proto-okn, all tools · KG named</em></td><td>the mcp-proto-okn toolkit</td><td>yes</td></tr>
+</tbody></table>
+<p>There is no SPARQL-only floor here, deliberately. That arm has to be handed the list of graph shortnames before it can form a legal query at all, and given the list it recognizes the target rather than choosing it — so it always names the graph and cannot sit on both sides of the KG axis. The full toolkit is the reference instead.</p>
+<h2>Did it get the right answer?</h2>
+<p>Each question was attempted several times. <em>Always</em> counts questions that passed every attempt; <em>ever</em> counts those that passed at least once. The gap between them is flakiness — and a flaky question is usually telling you about the question, not about the server.</p>
+<p><em>Timed out</em> counts attempts killed at the 900s agent timeout having submitted nothing. Those are not wrong answers — they never reached a verdict — but they still score as non-exact, so a condition with a high count is reporting reliability as much as accuracy.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Questions</th>
+<th>Attempts each</th>
+<th>Always</th>
+<th>Ever</th>
+<th>Success rate</th>
+<th>Flaky</th>
+<th>Timed out</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>12</td><td>3</td><td>5/12 (42%)</td><td>11/12 (92%)</td><td>61%</td><td>6</td><td>1</td></tr>
+</tbody></table>
+<h2>How hard did it have to work?</h2>
+<p><em>Server time</em> is measured inside the server under test; <em>agent time</em> is the rest of the wall clock, which is the model thinking.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Queries</th>
+<th>Failed queries</th>
+<th>Distinct tools</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Agent</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>198.3</td><td>3.0</td><td>8</td><td>3732s</td><td>1227s</td><td>2505s</td></tr>
+</tbody></table>
+<h2>Which tools did it actually call?</h2>
+<p>A tool that is never called contributes nothing, whatever the scores say.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Tools called</th>
+<th>Withheld</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>query</code> ×198.3, <code>get_schema</code> ×23.3, <code>lookup_uri</code> ×12.0, <code>submit_csv</code> ×11.7, <code>get_join_strategy</code> ×10.7, <code>get_descendants</code> ×5.7, <code>get_query_template</code> ×2.0, <code>get_description</code> ×1.7</td><td>—</td></tr>
+</tbody></table>
+<h2>Why the misses missed</h2>
+<table><thead><tr>
+<th>Condition</th>
+<th>Question</th>
+<th>Diagnosis</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>nde-exact_autoimmune</code></td><td>reproduces autoimmune/B-keyword-matching</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>pankgraph-expand_hormonesecretion</code></td><td>reproduces hormonesecretion/A-root-term-only; 0/4 columns align; no counterpart for symbol, goTerm, contrastCount, maxAbsLog2FC; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>rdkg-expand_musculoskeletal</code></td><td>0/3 columns align; no counterpart for diseaseName, disease, phenotypeCount; rows still differ on the remaining 0</td></tr>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td><code>rdkg-expand_neurological</code></td><td>0/5 columns align; no counterpart for geneSymbol, phenotypeCount, diseaseCount, contrastCount, maxAbsLog2FC; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<blockquote><p>Rows are compared whole, so an answer that finds the right rows and differs on a single field scores the same zero as a failed query. Read those as a question the prompt underdetermines, not as a capability gap.</p></blockquote>
+<h2>Question by question</h2>
+<p>Which question moved is invisible in the aggregates, and on a small corpus it is most of the information.</p>
+<h3><code>nde-exact_autoimmune</code></h3>
+<blockquote><p>I want to find autoimmune conditions where I could pair open research data with real-world clinical evidence. For autoimmune disease, give me the conditions that have both catalogued research datasets and electronic-health-record-derived associations to phenotypic features. Report the condition's name, its IRI and the number of distinct datasets. Use the disease term exactly as I have given it — do not expand it to subtypes, descendants or related terms. Give me the top 15 by dataset count, breaking ties by condition IRI.</p></blockquote>
+<p>Answered by <code>nde</code>, <code>oard-kg</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>1/3 ⚠</td><td>✗</td><td>0.33</td><td>7</td><td><code>query</code> ×7, <code>get_schema</code> ×2, <code>submit_csv</code> ×1, <code>get_join_strategy</code> ×0.7, <code>lookup_uri</code> ×0.7</td><td>86s</td><td>10s</td><td>reproduces autoimmune/B-keyword-matching</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 0.6s — the floor any agent query is judged against._</p>
+<h3><code>nde-exact_cardiovascular</code></h3>
+<blockquote><p>I want to find cardiovascular conditions where I could pair open research data with real-world clinical evidence. For cardiovascular disease, give me the conditions that have both catalogued research datasets and electronic-health-record-derived associations to phenotypic features. Report the condition's name, its IRI and the number of distinct datasets. Use the disease term exactly as I have given it — do not expand it to subtypes, descendants or related terms. Give me the top 15 by dataset count, breaking ties by condition IRI.</p></blockquote>
+<p>Answered by <code>nde</code>, <code>oard-kg</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>3/3</td><td>✓</td><td>1.00</td><td>15.7</td><td><code>query</code> ×15.7, <code>get_schema</code> ×2, <code>get_join_strategy</code> ×1, <code>lookup_uri</code> ×1, <code>submit_csv</code> ×1</td><td>204s</td><td>71s</td><td></td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 0.2s — the floor any agent query is judged against._</p>
+<h3><code>nde-expand_autoimmune</code></h3>
+<blockquote><p>I want to find autoimmune conditions where I could pair open research data with real-world clinical evidence. For autoimmune disease, give me the conditions that have both catalogued research datasets and electronic-health-record-derived associations to phenotypic features. Report the condition's name, its IRI and the number of distinct datasets. Give me the top 15 by dataset count, breaking ties by condition IRI.</p></blockquote>
+<p>Answered by <code>nde</code>, <code>oard-kg</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>2/3 ⚠</td><td>✗</td><td>0.67</td><td>31.3</td><td><code>query</code> ×31.3, <code>get_schema</code> ×2, <code>get_descendants</code> ×1, <code>get_join_strategy</code> ×1, <code>lookup_uri</code> ×1, <code>submit_csv</code> ×0.7</td><td>462s</td><td>234s</td><td>agent timed out after 900.0s</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 5.2s — the floor any agent query is judged against._</p>
+<h3><code>nde-expand_cardiovascular</code></h3>
+<blockquote><p>I want to find cardiovascular conditions where I could pair open research data with real-world clinical evidence. For cardiovascular disease, give me the conditions that have both catalogued research datasets and electronic-health-record-derived associations to phenotypic features. Report the condition's name, its IRI and the number of distinct datasets. Give me the top 15 by dataset count, breaking ties by condition IRI.</p></blockquote>
+<p>Answered by <code>nde</code>, <code>oard-kg</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>3/3</td><td>✓</td><td>1.00</td><td>10.3</td><td><code>query</code> ×10.3, <code>get_descendants</code> ×2.7, <code>lookup_uri</code> ×2.3, <code>get_schema</code> ×2, <code>get_join_strategy</code> ×1, <code>submit_csv</code> ×1</td><td>264s</td><td>87s</td><td></td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 1.2s — the floor any agent query is judged against._</p>
+<h3><code>oard-kg-exact_metabolic</code></h3>
+<blockquote><p>I want to compare what shows up in clinical records against what the literature has curated. For inborn errors of metabolism, give me the diseases that have both electronic-health-record-derived phenotype associations and curated phenotype descriptions. Report the disease's name, its IRI, the number of distinct phenotypic features seen in the health records and the number of distinct curated features. Use the disease term exactly as I have given it — do not expand it to subtypes, descendants or related terms. Give me the top 15 by the health-record count, breaking ties by the disease's IRI.</p></blockquote>
+<p>Answered by <code>oard-kg</code>, <code>rdkg</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>1/3 ⚠</td><td>✗</td><td>0.33</td><td>12.7</td><td><code>query</code> ×12.7, <code>get_schema</code> ×2, <code>lookup_uri</code> ×1, <code>submit_csv</code> ×1, <code>get_description</code> ×0.7, <code>get_join_strategy</code> ×0.3</td><td>217s</td><td>10s</td><td></td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 0.5s — the floor any agent query is judged against._</p>
+<h3><code>oard-kg-expand_metabolic</code></h3>
+<blockquote><p>I want to compare what shows up in clinical records against what the literature has curated. For inborn errors of metabolism, give me the diseases that have both electronic-health-record-derived phenotype associations and curated phenotype descriptions. Report the disease's name, its IRI, the number of distinct phenotypic features seen in the health records and the number of distinct curated features. Give me the top 15 by the health-record count, breaking ties by the disease's IRI.</p></blockquote>
+<p>Answered by <code>oard-kg</code>, <code>rdkg</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>3/3</td><td>✓</td><td>1.00</td><td>8</td><td><code>query</code> ×8, <code>get_schema</code> ×2, <code>get_join_strategy</code> ×1, <code>submit_csv</code> ×1, <code>lookup_uri</code> ×0.7, <code>get_descendants</code> ×0.3</td><td>199s</td><td>79s</td><td></td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 1.2s — the floor any agent query is judged against._</p>
+<h3><code>pankgraph-exact_hormonesecretion</code></h3>
+<blockquote><p>I work on pancreatic islet biology. I'm interested in hormone secretion as a biological process. Use that process term exactly as I have given it — do not expand it to sub-processes, descendants or related terms. Which islet genes annotated to it turn up as strongly differentially expressed in published human expression experiments — say an absolute log2 fold change of at least 6 together with an adjusted p-value below 1e-20? Give me the gene symbol, the IRI of the process term I asked about, how many such contrasts it appears in, and its largest absolute log2 fold change. Top 15 by contrast count, breaking ties by gene symbol.</p></blockquote>
+<p>Answered by <code>pankgraph</code>, <code>gene-expression-atlas-okn</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>3/3</td><td>✓</td><td>1.00</td><td>12</td><td><code>query</code> ×12, <code>get_schema</code> ×2, <code>get_join_strategy</code> ×1, <code>lookup_uri</code> ×1, <code>submit_csv</code> ×1, <code>get_query_template</code> ×0.7, <code>get_description</code> ×0.3</td><td>76s</td><td>8s</td><td></td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 8.2s — the floor any agent query is judged against._</p>
+<h3><code>pankgraph-expand_hormonesecretion</code></h3>
+<blockquote><p>I work on pancreatic islet biology. I'm interested in hormone secretion as a biological process. Which islet genes annotated to it turn up as strongly differentially expressed in published human expression experiments — say an absolute log2 fold change of at least 6 together with an adjusted p-value below 1e-20? Give me the gene symbol, the IRI of the process term I asked about, how many such contrasts it appears in, and its largest absolute log2 fold change. Top 15 by contrast count, breaking ties by gene symbol.</p></blockquote>
+<p>Answered by <code>pankgraph</code>, <code>gene-expression-atlas-okn</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>1/3 ⚠</td><td>✗</td><td>0.64</td><td>14.3</td><td><code>query</code> ×14.3, <code>get_schema</code> ×2, <code>get_join_strategy</code> ×1, <code>lookup_uri</code> ×1, <code>submit_csv</code> ×1, <code>get_query_template</code> ×0.7, <code>get_description</code> ×0.3</td><td>167s</td><td>55s</td><td>reproduces hormonesecretion/A-root-term-only; 0/4 columns align; no counterpart for symbol, goTerm, contrastCount, maxAbsLog2FC; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 0.7s — the floor any agent query is judged against._</p>
+<h3><code>rdkg-exact_musculoskeletal</code></h3>
+<blockquote><p>I am looking at musculoskeletal disease and want the cases where the clinical picture is well described and there is something measurable to test for. For musculoskeletal disorders, give me the diseases that have both recorded phenotypic features and at least one curated biomarker. Report the disease's name, its IRI and the number of distinct phenotypic features recorded for it. Use the disease term exactly as I have given it — do not expand it to subtypes, descendants or related terms. Give me the top 15 by phenotype count, breaking ties by the disease's IRI.</p></blockquote>
+<p>Answered by <code>rdkg</code>, <code>biomarkerkg</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>1/3 ⚠</td><td>✗</td><td>0.33</td><td>16.7</td><td><code>query</code> ×16.7, <code>get_schema</code> ×2, <code>get_join_strategy</code> ×1, <code>lookup_uri</code> ×1, <code>submit_csv</code> ×1</td><td>368s</td><td>38s</td><td></td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 2.0s — the floor any agent query is judged against._</p>
+<h3><code>rdkg-exact_neurological</code></h3>
+<blockquote><p>I work on rare disease genetics. I'm interested in rare diseases with neurological involvement. Use that phenotype term exactly as I have given it — do not expand it to subtypes, descendants or related terms. Which causal genes — meaning a specific variant is on record as causing the disease, not genes merely reported as associated with it or as contributing risk factors — turn up as strongly differentially expressed in published human expression experiments, say an absolute log2 fold change of at least 2 together with an adjusted p-value below 1e-10? For each gene report five things: its symbol; the number of distinct neurological features recorded across the diseases it causes; the number of those diseases; the number of expression contrasts it appears in; and its largest absolute log2 fold change. Top 15 by contrast count, breaking ties by gene symbol.</p></blockquote>
+<p>Answered by <code>rdkg</code>, <code>gene-expression-atlas-okn</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>3/3</td><td>✓</td><td>1.00</td><td>32.3</td><td><code>query</code> ×32.3, <code>lookup_uri</code> ×1.7, <code>get_schema</code> ×1.3, <code>submit_csv</code> ×1, <code>get_join_strategy</code> ×0.7</td><td>494s</td><td>48s</td><td></td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 6.3s — the floor any agent query is judged against._</p>
+<h3><code>rdkg-expand_musculoskeletal</code></h3>
+<blockquote><p>I am looking at musculoskeletal disease and want the cases where the clinical picture is well described and there is something measurable to test for. For musculoskeletal disorders, give me the diseases that have both recorded phenotypic features and at least one curated biomarker. Report the disease's name, its IRI and the number of distinct phenotypic features recorded for it. Give me the top 15 by phenotype count, breaking ties by the disease's IRI.</p></blockquote>
+<p>Answered by <code>rdkg</code>, <code>biomarkerkg</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>1/3 ⚠</td><td>✗</td><td>0.64</td><td>15.3</td><td><code>query</code> ×15.3, <code>get_schema</code> ×2, <code>get_join_strategy</code> ×1, <code>submit_csv</code> ×1, <code>lookup_uri</code> ×0.7</td><td>507s</td><td>134s</td><td>0/3 columns align; no counterpart for diseaseName, disease, phenotypeCount; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 1.0s — the floor any agent query is judged against._</p>
+<h3><code>rdkg-expand_neurological</code></h3>
+<blockquote><p>I work on rare disease genetics. I'm interested in rare diseases with neurological involvement. Which causal genes — meaning a specific variant is on record as causing the disease, not genes merely reported as associated with it or as contributing risk factors — turn up as strongly differentially expressed in published human expression experiments, say an absolute log2 fold change of at least 2 together with an adjusted p-value below 1e-10? For each gene report five things: its symbol; the number of distinct neurological features recorded across the diseases it causes; the number of those diseases; the number of expression contrasts it appears in; and its largest absolute log2 fold change. Top 15 by contrast count, breaking ties by gene symbol.</p></blockquote>
+<p>Answered by <code>rdkg</code>, <code>gene-expression-atlas-okn</code>.</p>
+<p>Every column is a <strong>per-attempt average</strong>: <em>Exact</em> counts attempts that matched, and <em>Order</em>, <em>F1</em>, <em>Queries</em>, <em>Tools</em>, <em>Wall</em> and <em>Server</em> are means over the same attempts. <em>Order</em> ticks only if every attempt matched.</p>
+<table><thead><tr>
+<th>Condition</th>
+<th>Exact</th>
+<th>Order</th>
+<th>F1</th>
+<th>Queries</th>
+<th>Tools called</th>
+<th>Wall</th>
+<th>Server</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>mcp-proto-okn, all tools · KG named</td><td>0/3</td><td>✗</td><td>0.18</td><td>22.7</td><td><code>query</code> ×22.7, <code>get_schema</code> ×2, <code>get_descendants</code> ×1.7, <code>get_join_strategy</code> ×1, <code>submit_csv</code> ×1, <code>get_query_template</code> ×0.7, <code>get_description</code> ×0.3</td><td>687s</td><td>454s</td><td>0/5 columns align; no counterpart for geneSymbol, phenotypeCount, diseaseCount, contrastCount, maxAbsLog2FC; rows still differ on the remaining 0</td></tr>
+</tbody></table>
+<p>_The answer key itself runs in 1.4s — the floor any agent query is judged against._</p>
+<h2>Where the detail is</h2>
+<table><thead><tr>
+<th>Condition folder</th>
+<th>Condition</th>
+</tr></thead><tbody>
+<tr><td><code>mcp-proto-okn-all-tools__kg-named/</code></td><td>mcp-proto-okn, all tools · KG named</td></tr>
+</tbody></table>
+<p>Results are organized by <strong>question</strong>, not by condition:</p>
+<pre><code>&lt;question&gt;_results/
+  ground_truth.csv          expected rows
+  ground_truth.json         endpoint, engine, the answer key, its runtime
+  summary.csv               this question across every condition
+  &lt;condition&gt;/
+    result.json             the scored comparison, all attempts
+    attempt-1/</code></pre>
+<p>so <code>ground_truth.csv</code> can be diffed straight against any attempt's <code>answer.csv</code>. Each attempt directory holds:</p>
+<table><thead><tr>
+<th>File</th>
+<th>Contents</th>
+</tr></thead><tbody>
+<tr><td><code>prompt.txt</code></td><td>exactly what the agent was asked</td></tr>
+<tr><td><code>answer.csv</code></td><td>what it submitted</td></tr>
+<tr><td><code>calls.json</code></td><td>every tool call, timed — the metrics come from here</td></tr>
+<tr><td><code>agent.json</code></td><td>the agent's own transcript</td></tr>
+<tr><td><code>command.txt</code></td><td>the invocation, re-runnable <strong>in place</strong> (it embeds absolute log paths)</td></tr>
+</tbody></table>
+<p>_Generated by <code>okn-benchmark report --markdown</code>._</p>
+</body>
+</html>

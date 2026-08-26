@@ -579,3 +579,39 @@ def test_an_unguarded_config_carries_no_exemptions():
         )
     )
     assert "--leak-exempt" not in payload["mcpServers"]["okn"]["args"]
+
+
+# --- the strict-upstream-errors flag reaches the proxy ----------------------
+
+
+def _proxy_args(tmp_path, **kwargs):
+    payload = json.loads(
+        mcp_config(
+            "C",
+            profile_path=None,
+            log_path=tmp_path / "calls.json",
+            csv_path=tmp_path / "answer.csv",
+            **kwargs,
+        )
+    )
+    return payload["mcpServers"][runner.SERVER_KEY]["args"]
+
+
+def test_strict_upstream_errors_is_absent_by_default(tmp_path):
+    # Every condition recorded before the flag existed has to render the same
+    # command today, or --resume would refuse to reuse a single one of them.
+    assert "--strict-upstream-errors" not in _proxy_args(tmp_path)
+
+
+def test_strict_upstream_errors_reaches_the_proxy_when_asked_for(tmp_path):
+    assert "--strict-upstream-errors" in _proxy_args(
+        tmp_path, strict_upstream_errors=True
+    )
+
+
+def test_every_prompt_says_an_empty_result_is_still_an_answer():
+    # In the shared suffix on purpose: per-record it would hint that empty is a
+    # plausible answer *there*, which for a no-expand arm gives away the test.
+    prompt = build_prompt(record(summary="List the things."), kg_hint="none")
+    assert "empty result is an answer" in prompt
+    assert "not the same as not answering" in prompt

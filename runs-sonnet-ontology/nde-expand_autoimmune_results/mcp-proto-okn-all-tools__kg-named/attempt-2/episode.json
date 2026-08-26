@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_autoimmune",
+  "wall_s": 228.21,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the top 15 autoimmune conditions with both catalogued NDE datasets and EHR-derived disease-to-phenotype associations in OARD-KG, joined via shared MONDO IRIs, ranked by dataset count (ties broken by IRI).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

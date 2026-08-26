@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 408.88,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've analyzed causal genes for rare neurological diseases that show strong differential expression in published human experiments. The results include 15 genes ranked by the number of expression contrasts (ranging from 56 down to 19), with each gene having at least one distinct neurological feature among the diseases it causes. The table shows genes like DYSF, BRCA1, and SCN1A that have both documented causal variants and robust differential expression signatures with strong effect sizes.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

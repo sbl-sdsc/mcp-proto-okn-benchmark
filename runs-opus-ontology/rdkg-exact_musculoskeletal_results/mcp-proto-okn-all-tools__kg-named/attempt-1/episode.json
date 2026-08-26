@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_musculoskeletal",
+  "wall_s": 50.97,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: **header row only — the result is empty.**\n\nWhy, briefly:\n\n- \"Musculoskeletal disease\" resolves to a single term, `http://purl.obolibrary.org/obo/MONDO_0002081`, in both graphs (both use MONDO IRIs, so they join directly).\n- In **rdkg**, that exact term carries no `has_phenotype` edges (0 distinct phenotypic features). Its only outgoing associations are 15 `related_to` links — to subtypes and neighbours such as *skeletal system disease*, *muscular disease*, *tendinopathy*, *enthesopathy*.\n- In **biomarkerkg**, the exact term appears nowhere as the disease side of a biomarker relation (`diagnostic for`, `prognostic for`, `monitors status of`, `indicates risk of developing`) — 0 curated biomarkers.\n\nSince you asked me to use the term exactly and not expand to subtypes, descendants or related terms, I disabled ontology descendant expansion on every query. MONDO:0002081 is a high-level grouping class: the phenotype and biomarker annotations in these graphs attach to the specific diseases beneath it, not to the grouping term itself. So nothing satisfies \"has phenotypes **and** has a biomarker,\" and there is no top 15 to rank.\n\nWorth flagging: expanding to descendants would populate this readily — the `related_to` neighbours above are the entry points. Say the word if you want that version instead.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

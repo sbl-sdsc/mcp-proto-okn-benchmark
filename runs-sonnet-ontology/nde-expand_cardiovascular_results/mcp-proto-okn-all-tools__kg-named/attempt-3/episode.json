@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 400.78,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the top 15 cardiovascular conditions that have both catalogued research datasets in NDE and EHR-derived disease-to-phenotypic-feature associations in oard-kg, ranked by distinct dataset count (ties broken by IRI).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

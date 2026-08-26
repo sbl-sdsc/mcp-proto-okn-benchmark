@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 445.34,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "I was unable to complete this analysis due to server connectivity issues. The pankgraph server became unresponsive with persistent connection timeouts on all query attempts. I submitted a result table with the correct header row (gene_symbol, process_iri, contrast_count, max_absolute_log2_fold_change) but no data rows, as I could not retrieve the necessary information to identify islet genes annotated to hormone secretion or their differential expression patterns.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_single",
+  "wall_s": 69.93,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with the top 10 up-regulated genes (adjusted p-value ≤ 0.05) from study E-GEOD-54456, sorted by descending log2 fold change, then symbol, gene IRI, and ascending adjusted p-value.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

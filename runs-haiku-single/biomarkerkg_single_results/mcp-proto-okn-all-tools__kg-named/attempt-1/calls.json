@@ -1,0 +1,81 @@
+{
+  "calls": [
+    {
+      "name": "get_schema",
+      "args": "{\"graph_name\": \"biomarkerkg\"}",
+      "duration_s": 0.24,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"biomarkerkg\",\n  \"schema\": {\n    \"classes\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\"\n      ],\n      \"data\": [\n        [\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"Dataset\",\n          \"A set of RDF triples published, maintained, or aggregated by a single provider and described using the VoID vocabulary.\",\n          \"Class\"\n        ]\n      ],\n      \"count\": 1\n    },\n    \"predicates\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"source_class\",\n        \"target_class\",\n        \"has_edge_properties\"\n      ],\n      \"data\": [\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000002\",\n          \"diagnostic for\",\n          \"A relationship between a biomarker 'b' and a disease or condition of clinical interest 'd', where the presence or occurrence of 'b' is used to infer the presence or occurrence of 'd' or determine its subtype.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000003\",\n          \"monitors status of\",\n          \"A relationship between a serially-measured biomarker 'b' and a disease or condition of clinical interest 'd', where 'b' is used to infer the status of 'd'.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000006\",\n          \"prognostic for\",\n          \"A relationship between a biomarker 'b' and a disease or condition of clinical interest 'd', where the presence or occurrence of 'b' is used to infer the likelihood of a clinical event, disease recurrence or progression in patients who have 'd'.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000008\",\n          \"indicates risk of developing\",\n          \"A relationship between a biomarker 'b' and a disease or condition of clinical interest 'd', where the presence or occurrence of 'b' is used to infer the potential for developing 'd' in an individual that currently does not have 'd'.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000009\",\n          \"indicated by above normal level of\",\n          \"A relationship between a biomarker 'b' and its assessed entity 'e', whereby the level of 'e' is--to some statistically significant degree--above the range typically considered normal (for an individual or population of interest).\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000011\",\n          \"has BEST classification\",\n          \"A relationship between a biomarker 'b' and its purpose as defined by the BEST classification system.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000015\",\n          \"indicated by below normal level of\",\n          \"A relationship between a biomarker 'b' and its assessed entity 'e', whereby the level of 'e' is--to some statistically significant degree--below the range typically considered normal (for an individual or population of interest).\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000016\",\n          \"indicated by presence of\",\n          \"A relationship between a biomarker 'b' and its assessed entity 'e', whereby 'e' is found to be present in cases where it is typically absent (in an individual or population of interest).\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.obolibrary.org/obo/OBCI_1000018\",\n          \"determined using sample from\",\n          \"A relationship between a biomarker 'b' and an anatomical source 'a', whereby a sample of 'a' is used to determine some quality of an assessed entity 'e'.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.org/dc/terms/modified\",\n          \"modified\",\n          \"Date on which the resource was changed.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.org/pav/lastUpdatedOn\",\n          \"last updated on\",\n          \"Date on which the resource was last updated.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ],\n        [\n          \"http://purl.org/pav/version\",\n          \"version\",\n          \"The version number or version identifier of a resource.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ],\n        [\n          \"http://rdfs.org/ns/void#distinctObjects\",\n          \"distinct objects\",\n          \"The total number of distinct objects occurring in a dataset or property partition.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ],\n        [\n          \"http://rdfs.org/ns/void#distinctSubjects\",\n          \"distinct subjects\",\n          \"The total number of distinct subjects occurring in a dataset or property partition.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ],\n        [\n          \"http://rdfs.org/ns/void#properties\",\n          \"properties\",\n          \"The total number of distinct properties used in a dataset.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ],\n        [\n          \"http://rdfs.org/ns/void#property\",\n          \"property\",\n          \"The RDF property that defines a VoID property partition.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ],\n        [\n          \"http://rdfs.org/ns/void#propertyPartition\",\n          \"property partition\",\n          \"Relates a dataset to a subset containing only triples with a specific predicate.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          false\n        ],\n        [\n          \"http://rdfs.org/ns/void#triples\",\n          \"triples\",\n          \"The total number of triples contained in a dataset or linkset.\",\n          \"Predicate\",\n          \"http://rdfs.org/ns/void#Dataset\",\n          \"\",\n          false\n        ]\n      ],\n      \"count\": 18\n    },\n    \"edge_properties\": {},\n    \"node_properties\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"class\"\n      ],\n      \"data\": [],\n      \"count\": 0\n    }\n  }\n}",
+      "result_chars": 6872,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": true, \"graph_name\": \"biomarkerkg\", \"query_string\": \"PREFIX obo: <http://purl.obolibrary.org/obo/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT DISTINCT ?biomarkerIRI ?biomarkerName ?specimenName\\nWHERE {\\n  # Find biomarkers diagnostic for cirrhosis (MONDO:0005155 is cirrhosis of liver)\\n  ?biomarkerIRI obo:OBCI_1000002 ?cirrhosis .\\n  \\n  # Get biomarker name/label\\n  ?biomarkerIRI rdfs:label ?biomarkerName .\\n  \\n  # Find anatomical sample source\\n  ?biomarkerIRI obo:OBCI_1000018 ?specimen .\\n  \\n  # Get specimen name/label\\n  ?specimen rdfs:label ?specimenName .\\n  \\n  # Filter for cirrhosis of liver specifically\\n  FILTER(\\n    ?cirrhosis = <http://purl.obolibrary.org/obo/MONDO_0005155> ||\\n    ?cirrhosis = <http://purl.obolibrary.org/obo/MONDO_0005156> ||\\n    ?cirrhosis = <http://purl.obolibrary.org/obo/MONDO_0005157> ||\\n    ?cirrhosis = <http://purl.obolibrary.org/obo/MONDO_0005158>\\n  )\\n}\\nORDER BY ?specimenName ?biomarkerName ?biomarkerIRI\"}",
+      "duration_s": 120.003,
+      "ok": false,
+      "error": "Timed out while waiting for response to ClientRequest. Waited 120.0 seconds.",
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"biomarkerkg\", \"query_string\": \"PREFIX obo: <http://purl.obolibrary.org/obo/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT DISTINCT ?biomarkerIRI ?biomarkerName ?specimenName\\nWHERE {\\n  ?biomarkerIRI obo:OBCI_1000002 <http://purl.obolibrary.org/obo/MONDO_0005155> .\\n  ?biomarkerIRI rdfs:label ?biomarkerName .\\n  ?biomarkerIRI obo:OBCI_1000018 ?specimen .\\n  ?specimen rdfs:label ?specimenName .\\n}\\nORDER BY ?specimenName ?biomarkerName ?biomarkerIRI\"}",
+      "duration_s": 120.003,
+      "ok": false,
+      "error": "Timed out while waiting for response to ClientRequest. Waited 120.0 seconds.",
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"biomarkerkg\", \"query_string\": \"PREFIX obo: <http://purl.obolibrary.org/obo/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT ?cirrhosis (COUNT(DISTINCT ?biomarker) as ?count)\\nWHERE {\\n  ?biomarker obo:OBCI_1000002 ?cirrhosis .\\n  FILTER(CONTAINS(STR(?cirrhosis), \\\"MONDO\\\"))\\n  FILTER(CONTAINS(STR(?cirrhosis), \\\"cirrhosis\\\") || CONTAINS(STR(?cirrhosis), \\\"0005155\\\") || CONTAINS(STR(?cirrhosis), \\\"0005156\\\"))\\n}\\nGROUP BY ?cirrhosis\"}",
+      "duration_s": 120.002,
+      "ok": false,
+      "error": "Timed out while waiting for response to ClientRequest. Waited 120.0 seconds.",
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_schema",
+      "query"
+    ],
+    "tool_calls": {
+      "get_schema": 1,
+      "query": 3
+    },
+    "tool_sequence": [
+      "get_schema",
+      "query",
+      "query",
+      "query"
+    ],
+    "total_calls": 4,
+    "queries_run": 3,
+    "queries_ok": 0,
+    "queries_errored": 3,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 360.248,
+    "submitted": false,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": "3 consecutive upstream failures, last: Timed out while waiting for response to ClientRequest. Waited 120.0 seconds."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\nPREFIX obo:     <http://purl.obolibrary.org/obo/>\nPREFIX pk:      <https://purl.org/okn/frink/kg/pankgraph/schema/>\n\nSELECT DISTINCT ?symbol ?gene ?log2fc ?adj_p\nWHERE {\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\n    ?stmt rdf:predicate           biolink:expressed_in ;\n          rdf:subject             ?gene ;\n          rdf:object              obo:CL_0000169 ;\n          pk:UpOrDownRegulation   \"Upregulated in T1D\" ;\n          pk:Log2FoldChange       ?log2fc ;\n          pk:Adjusted_P_value     ?adj_p .\n\n    ?gene rdfs:label ?symbol .\n\n    FILTER(?adj_p <= 0.05)\n  }\n}\nORDER BY DESC(?log2fc) ASC(?symbol) ASC(?gene)\nLIMIT 10",
+  "answer_key_digest": "e89984953a88efde",
+  "tags": [
+    "pankgraph"
+  ],
+  "id": "pankgraph_single",
+  "ok": true,
+  "row_count": 10,
+  "elapsed_s": 0.48,
+  "error": null,
+  "vars": [
+    "symbol",
+    "gene",
+    "log2fc",
+    "adj_p"
+  ],
+  "rows": [
+    {
+      "symbol": "NEFL",
+      "gene": "http://identifiers.org/ensembl/ENSG00000277586",
+      "log2fc": 4.1264,
+      "adj_p": 0.0107
+    },
+    {
+      "symbol": "GHRL",
+      "gene": "http://identifiers.org/ensembl/ENSG00000157017",
+      "log2fc": 3.936,
+      "adj_p": 0.0107
+    },
+    {
+      "symbol": "ASCL1",
+      "gene": "http://identifiers.org/ensembl/ENSG00000139352",
+      "log2fc": 3.4027,
+      "adj_p": 0.006
+    },
+    {
+      "symbol": "TYMP",
+      "gene": "http://identifiers.org/ensembl/ENSG00000025708",
+      "log2fc": 3.3778,
+      "adj_p": 0.0023
+    },
+    {
+      "symbol": "PLAAT4",
+      "gene": "http://identifiers.org/ensembl/ENSG00000133321",
+      "log2fc": 3.3691,
+      "adj_p": 0.0007
+    },
+    {
+      "symbol": "BTBD17",
+      "gene": "http://identifiers.org/ensembl/ENSG00000204347",
+      "log2fc": 3.3193,
+      "adj_p": 0.0037
+    },
+    {
+      "symbol": "PAPPA2",
+      "gene": "http://identifiers.org/ensembl/ENSG00000116183",
+      "log2fc": 3.1771,
+      "adj_p": 0.0121
+    },
+    {
+      "symbol": "TXNIP",
+      "gene": "http://identifiers.org/ensembl/ENSG00000265972",
+      "log2fc": 3.0891,
+      "adj_p": 0.0004
+    },
+    {
+      "symbol": "IL15",
+      "gene": "http://identifiers.org/ensembl/ENSG00000164136",
+      "log2fc": 3.0438,
+      "adj_p": 0.0018
+    },
+    {
+      "symbol": "SLC44A3",
+      "gene": "http://identifiers.org/ensembl/ENSG00000143036",
+      "log2fc": 2.989,
+      "adj_p": 0.0091
+    }
+  ]
+}

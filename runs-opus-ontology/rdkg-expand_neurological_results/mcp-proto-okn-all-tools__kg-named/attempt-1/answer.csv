@@ -1,0 +1,16 @@
+gene_symbol,neurological_feature_count,disease_count,contrast_count,max_abs_log2fc
+TRANK1,24,1,68,5.0
+DYSF,7,1,53,7.5
+LDLR,3,1,49,4.4
+ACVRL1,10,1,41,6.7
+ITGB3,2,2,36,8.0
+ENG,13,2,35,9.7
+BRCA2,27,5,34,6.0
+ADA,2,2,32,8.1
+BRCA1,6,2,32,5.3
+MYO7A,32,2,32,8.3
+KCNQ1,5,1,31,6.1
+ANO5,1,1,30,9.4
+FBN1,32,3,27,8.0
+RUNX1,1,2,27,8.2
+GATM,5,1,26,9.3

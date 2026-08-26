@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 592.91,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "I've completed the analysis and submitted the results. \n\n**Summary of findings:**\n\nI queried the pankgraph knowledge graph to identify genes annotated to hormone secretion (GO:0046883), which returned 202 genes. Then I searched the gene-expression-atlas-okn for these genes appearing in human expression experiments with strong differential expression (absolute log2 fold change ≥ 6 and adjusted p-value < 1e-20).\n\nOnly **2 genes** from the hormone secretion pathway met both criteria in the published human expression data:\n\n1. **INHBA** - 16 contrasts with maximum absolute log2 fold change of 12.5\n2. **GCG** - 1 contrast with maximum absolute log2 fold change of 10.9\n\nBoth genes are annotated to hormone secretion (process IRI: http://purl.obolibrary.org/obo/GO_0046883). The results have been saved as CSV with no additional prose as requested.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

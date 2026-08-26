@@ -1,0 +1,16 @@
+condition_name,condition_iri,dataset_count
+cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0004994,384
+dilated cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0005021,215
+preeclampsia,http://purl.obolibrary.org/obo/MONDO_0005081,144
+multifocal atrial tachycardia,http://purl.obolibrary.org/obo/MONDO_0017988,143
+Kaposi's sarcoma,http://purl.obolibrary.org/obo/MONDO_0005055,123
+pulmonary arterial hypertension,http://purl.obolibrary.org/obo/MONDO_0015924,100
+hypertrophic cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0005045,97
+myocarditis,http://purl.obolibrary.org/obo/MONDO_0004496,70
+capillary malformation-arteriovenous malformation syndrome,http://purl.obolibrary.org/obo/MONDO_0012016,68
+eclampsia,http://purl.obolibrary.org/obo/MONDO_0001754,61
+vasculitis,http://purl.obolibrary.org/obo/MONDO_0018882,50
+arrhythmogenic right ventricular cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0016587,43
+adrenal cortex carcinoma,http://purl.obolibrary.org/obo/MONDO_0006639,37
+aortic valve stenosis,http://purl.obolibrary.org/obo/MONDO_0042981,35
+mucocutaneous lymph node syndrome,http://purl.obolibrary.org/obo/MONDO_0012727,33

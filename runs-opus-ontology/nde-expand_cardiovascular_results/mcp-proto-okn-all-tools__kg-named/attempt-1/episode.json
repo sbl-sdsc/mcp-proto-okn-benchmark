@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 288.81,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — 15 cardiovascular conditions (MONDO:0004995 subtree) present in both NDE (catalogued datasets) and OARD (EHR-derived disease→phenotypic-feature associations), ranked by distinct dataset count with ties broken by IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 480.0,
+  "source": "measured"
+}

@@ -1,0 +1,5 @@
+gene_symbol,process_iri,contrast_count,largest_absolute_log2fc
+ANXA1,http://purl.obolibrary.org/obo/GO_0046883,4,6.9
+HNF1A,http://purl.obolibrary.org/obo/GO_0046883,3,7.3
+SCG5,http://purl.obolibrary.org/obo/GO_0046883,2,7.9
+CCKAR,http://purl.obolibrary.org/obo/GO_0046883,1,7.3

@@ -1,0 +1,6 @@
+Among rare diseases recorded as having mitochondrial inheritance and listing sensorineural hearing impairment among their phenotypes, return the 10 with the largest number of distinct phenotype terms attached to them. Return disease name, that phenotype count, and disease IRI, ordered by descending phenotype count, then alphabetically by disease name, then by disease IRI to break ties.
+
+Use this knowledge graph: rdkg.
+
+Save the results as a csv file, no prose!
+Call the submit_csv tool with the complete result table. Use a header row of column names. If nothing satisfies the question, submit the header row on its own — an empty result is an answer, and is not the same as not answering. Write IRIs in full — the complete IRI, not a prefixed or abbreviated form.

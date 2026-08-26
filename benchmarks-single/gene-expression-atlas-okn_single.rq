@@ -1,0 +1,31 @@
+#+ summary: For the study with accession E-GEOD-54456, take the differential expression results of
+#+          that study's assays and keep the genes recorded as up-regulated with an adjusted
+#+          p-value at or below 0.05. Return gene symbol, gene IRI, log2 fold
+#+          change, and adjusted p-value for the top 10 by descending log2 fold change, then
+#+          alphabetically by gene symbol, then by gene IRI, then by ascending adjusted p-value.
+#+ tags:
+#+   - gene-expression-atlas-okn
+
+PREFIX biolink: <https://w3id.org/biolink/vocab/>
+PREFIX wobd:    <http://purl.org/okn/wobd/>
+
+SELECT DISTINCT ?geneSymbol ?gene ?log2fc ?adjPValue
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {
+    ?study a biolink:Study ;
+           biolink:name "E-GEOD-54456" ;
+           biolink:has_output ?assay .
+
+    ?assoc biolink:subject  ?assay ;
+           biolink:object   ?gene ;
+           wobd:direction   "up" ;
+           wobd:log2fc      ?log2fc ;
+           wobd:adj_p_value ?adjPValue .
+
+    ?gene biolink:symbol ?geneSymbol .
+
+    FILTER(?adjPValue <= 0.05)
+  }
+}
+ORDER BY DESC(?log2fc) ASC(?geneSymbol) ASC(?gene) ASC(?adjPValue)
+LIMIT 10

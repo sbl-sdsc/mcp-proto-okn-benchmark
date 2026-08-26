@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>`benchmarks-cross` — questions no single knowledge graph can answer</title>
+<style>
+:root { --ink:#0b0b0b; --muted:#52514e; --rule:#e1e0d9; --surface:#fcfcfb; }
+* { box-sizing: border-box; }
+body { margin:0 auto; padding:40px 24px 80px; max-width:1080px; background:#fff;
+  color:var(--ink); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 1rem; text-wrap:balance; }
+h2 { font-size:1.4rem; margin:3rem 0 .75rem; padding-top:.5rem; }
+h3 { font-size:1.1rem; margin:2rem 0 .5rem; }
+p { margin:0 0 1rem; }
+hr { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+a { color:#1c5cab; }
+code { font:0.9em ui-monospace,Menlo,monospace; background:#f4f3ef;
+  padding:.1em .35em; border-radius:3px; }
+pre { background:#f7f6f2; border:1px solid var(--rule); border-radius:4px;
+  padding:.9rem 1rem; overflow-x:auto; margin:0 0 1.25rem; }
+pre code { background:none; padding:0; font-size:.82rem; line-height:1.5;
+  white-space:pre; }
+figure { margin:1.5rem 0 2rem; }
+figure svg { display:block; border:1px solid var(--rule); border-radius:4px;
+  background:var(--surface); }
+figcaption { color:var(--muted); font-size:.875rem; line-height:1.55; margin-top:.7rem; }
+figcaption p { margin:0 0 .55rem; }
+figcaption p:last-child { margin-bottom:0; }
+blockquote { margin:0 0 1.25rem; padding:.1rem 0 .1rem 1rem;
+  border-left:3px solid var(--rule); color:var(--muted); }
+blockquote p:last-child { margin-bottom:0; }
+table { border-collapse:collapse; margin:0 0 1.5rem; font-size:.9rem;
+  font-variant-numeric:tabular-nums; display:block; overflow-x:auto; }
+th,td { border-bottom:1px solid var(--rule); padding:.45rem .8rem; text-align:left;
+  white-space:nowrap; }
+th { font-weight:600; border-bottom:1.5px solid #c3c2b7; }
+ul { margin:0 0 1rem; padding-left:1.3rem; }
+li { margin:0 0 .4rem; }
+@media print { body { max-width:none; padding:0; } figure { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<h1><code>benchmarks-cross</code> — questions no single knowledge graph can answer</h1>
+<p>The 12-question cross-graph corpus behind <a href="../results-cross/SUMMARY.html"><code>results-cross/SUMMARY.md</code></a>. Every record joins <strong>two</strong> knowledge graphs, and neither graph alone holds the answer.</p>
+<p><strong>What it tests:</strong> whether an agent can pick two graphs out of twenty-seven, find the identifier they have in common, and join on it correctly. That is three separable skills, and a record can fail at any of them — the corpus does not try to isolate which, because the <a href="../benchmarks-single/README.html">single-graph corpus</a> already establishes that the models can query one graph on its own. A failure here that is not a failure there is a failure at the join.</p>
+<p>Each record is a prose <code>#+ summary:</code> — the prompt given to the agent — paired with a SPARQL answer key. <strong>The summary never names either graph</strong>; choosing them is half the task. It states every limit and every tie-breaker, so the result set is fully determined by the prose. See <a href="../README.html#the-corpus">the corpus format</a> for the conventions all three corpora share.</p>
+<h2>The twelve records</h2>
+<p>Named for the graph the key <strong>anchors</strong> on — the smaller, more selective side, which every key touches first. The partner is the second tag.</p>
+<table><thead><tr>
+<th>File</th>
+<th>Anchored on</th>
+<th>Joined to</th>
+<th>Joins on</th>
+</tr></thead><tbody>
+<tr><td><a href="biobricks-aopwiki_cross.rq"><code>biobricks-aopwiki_cross.rq</code></a></td><td>biobricks-aopwiki</td><td>spoke-genelab</td><td>NCBI Gene ↺</td></tr>
+<tr><td><a href="biomarkerkg_cross.rq"><code>biomarkerkg_cross.rq</code></a></td><td>biomarkerkg</td><td>biobricks-aopwiki</td><td>UniProt ↺</td></tr>
+<tr><td><a href="digcfdekg_cross.rq"><code>digcfdekg_cross.rq</code></a></td><td>digcfdekg</td><td>rdkg</td><td>NCBI Gene ↺</td></tr>
+<tr><td><a href="gene-expression-atlas-okn_cross.rq"><code>gene-expression-atlas-okn_cross.rq</code></a></td><td>gene-expression-atlas-okn</td><td>pankgraph</td><td>Ensembl ↺</td></tr>
+<tr><td><a href="ncipidkg_cross.rq"><code>ncipidkg_cross.rq</code></a></td><td>ncipidkg</td><td>prokn</td><td>UniProt</td></tr>
+<tr><td><a href="nde_cross.rq"><code>nde_cross.rq</code></a></td><td>nde</td><td>spoke-okn</td><td>DOID</td></tr>
+<tr><td><a href="oard-kg_cross.rq"><code>oard-kg_cross.rq</code></a></td><td>oard-kg</td><td>biomarkerkg</td><td>MONDO</td></tr>
+<tr><td><a href="pankgraph_cross.rq"><code>pankgraph_cross.rq</code></a></td><td>pankgraph</td><td>prokn</td><td>GO</td></tr>
+<tr><td><a href="prokn_cross.rq"><code>prokn_cross.rq</code></a></td><td>prokn</td><td>spoke-okn</td><td>InChIKey ↺</td></tr>
+<tr><td><a href="rdkg_cross.rq"><code>rdkg_cross.rq</code></a></td><td>rdkg</td><td>oard-kg</td><td>MONDO + HP</td></tr>
+<tr><td><a href="spoke-genelab_cross.rq"><code>spoke-genelab_cross.rq</code></a></td><td>spoke-genelab</td><td>gene-expression-atlas-okn</td><td>UBERON</td></tr>
+<tr><td><a href="spoke-okn_cross.rq"><code>spoke-okn_cross.rq</code></a></td><td>spoke-okn</td><td>digcfdekg</td><td>NCBI Gene</td></tr>
+</tbody></table>
+<p><strong>↺ marks the five records whose join needs an identifier rewrite.</strong> The other seven join on an IRI both graphs mint identically. That split is deliberate and is the corpus's main axis of difficulty: a direct join needs the agent to notice that two graphs share a key, while a rewrite needs it to notice that they <em>nearly</em> share one.</p>
+<p>The rewrites, in full — each is one <code>BIND</code> in the key:</p>
+<table><thead><tr>
+<th>Record</th>
+<th>From</th>
+<th>To</th>
+</tr></thead><tbody>
+<tr><td><code>biobricks-aopwiki</code></td><td><code>identifiers.org/ncbigene/{id}</code></td><td><code>www.ncbi.nlm.nih.gov/gene/{id}</code></td></tr>
+<tr><td><code>biomarkerkg</code></td><td><code>purl.uniprot.org/uniprot/{acc}</code></td><td><code>identifiers.org/uniprot/{acc}</code></td></tr>
+<tr><td><code>digcfdekg</code></td><td><code>www.ncbi.nlm.nih.gov/gene/{id}</code></td><td><code>identifiers.org/ncbigene/{id}</code></td></tr>
+<tr><td><code>gene-expression-atlas-okn</code></td><td>a bare Ensembl literal</td><td><code>identifiers.org/ensembl/{id}</code></td></tr>
+<tr><td><code>prokn</code></td><td>an InChIKey in the IRI's local name</td><td>the same key as a plain literal</td></tr>
+</tbody></table>
+<p>Note that <code>biobricks-aopwiki</code> and <code>digcfdekg</code> rewrite the <em>same pair of namespaces in opposite directions</em>. Neither direction is canonical; which one a record uses is decided by which graph it anchors on.</p>
+<p><strong>All twelve graphs are covered, but not evenly.</strong> Twelve pairs over twelve graphs cannot be a perfect matching once each graph anchors exactly one record: <code>prokn</code> and <code>spoke-okn</code> appear three times, <code>ncipidkg</code> and <code>nde</code> once, the rest twice.</p>
+<p><strong>Key sizes.</strong> Eleven records return exactly 10 rows under an explicit <code>LIMIT 10</code>. <code>nde_cross</code> has no <code>LIMIT</code> — it asks for <em>all</em> diseases meeting two conditions, and there happen to be 8. A capped key measures ranking; an uncapped one measures membership, and the corpus wanted at least one of the latter.</p>
+<h2>Aligned with the single-graph corpus</h2>
+<p>For each of the twelve graphs there is one record here and one in <a href="../benchmarks-single/README.html"><code>benchmarks-single/</code></a>, anchored on the same graph. They are <em>different questions</em> — not the same question with a join bolted on — but the alignment is what lets a failure be attributed: <code>rdkg_cross</code> failing while <code>rdkg_single</code> passes says the agent can query rdkg and cannot join it. Read the two corpora together for exactly this reason.</p>
+<h2>What actually makes a record hard</h2>
+<p>Twelve rounds of "add a join" would have produced twelve variations on one difficulty. These are the distinct traps the corpus ended up encoding instead, each discovered by watching a record fail:</p>
+<p><strong>A polymorphic predicate.</strong> <code>biomarkerkg_cross</code> is the corpus's hardest question by a wide margin — 9 of 27 attempts across all models and arms. The property linking an adverse-outcome-pathway event to its protein target, <code>edam:data_1025</code>, is asserted on both <code>aop:KeyEvent</code> and <code>aop:KeyEventRelationship</code>, and only the first is a key event. An agent that omits the type restriction gets 43 links where it should get 18. <a href="../results-cross/QUESTIONS.html#what-is-wrong-with-biomarkerkg">The full diagnosis is in <code>results-cross/QUESTIONS.md</code></a>.</p>
+<p><strong>A crosswalk predicate that means something else.</strong> <code>ncipidkg_cross</code> joins UniProt to UniProt with no rewrite at all, because both graphs already mint <code>purl.uniprot.org</code>. The trap is the tempting hop: in ncipidkg, <code>owl:sameAs</code> maps a canonical accession to its <strong>secondary and obsolete</strong> accessions (P04637 → Q15086, Q15087, …), so an agent that follows it to "normalize" the identifier lands on merged-away entries and silently answers a different question.</p>
+<p><strong>A counted unit that is not the obvious one.</strong> <code>spoke-genelab_cross</code> counts assays in a graph that asserts the same attribute on studies as well as assays — 11,313 assay subjects against 2,472 study subjects. Dropping the type restriction still returns every correct member and gets the <em>order</em> wrong, scoring F1 0.97 rather than visibly breaking. The prose now says "count only its assays" outright, because a trap that produces a near-miss is a bad trap: it is indistinguishable from noise.</p>
+<p><strong>A filter that changes the answer without touching the ranking key.</strong> Also <code>spoke-genelab_cross</code>. Restricting to flight-flagged assays cuts 7,106 assays to 2,022 and drops lung and embryo out of the join entirely — even though the ordering key comes from the <em>other</em> graph and no filter touches it. Inner joins propagate filters across the join in a way that is easy to reason past.</p>
+<p><strong>A cross-graph count that cannot be stated unambiguously.</strong> <code>gene-expression-atlas-okn_cross</code> deliberately carries none. Two earlier versions ranked by "count of things in the other graph" and both failed blind runs on what the counted unit was — association records or assays. The record now ranks by the anchor study's own log2 fold change and lets the partner graph contribute a categorical label instead of a number.</p>
+<h2>Cautions for anyone adding a record</h2>
+<p><strong>Verify the record before building it.</strong> Measure the density and the discriminating power of the join key first. A graph's advertised <code>identifier_namespaces</code> are frequently crosswalk annotations rather than primary identifiers, and one candidate graph in this project advertised HPO while carrying it on about 1% of its traits — not enough to key an answer against.</p>
+<p><strong>Anchor on the selective side.</strong> Every key here binds the smaller graph first, and several say so in a comment. Anchoring on the large side turns a fast query into a federation-wide scan, and the 900s agent deadline is real.</p>
+<p><strong>State every limit in the prose.</strong> The result set has to be fully determined by the summary alone. <code>spoke-genelab_cross</code> was reworded twice after runs showed its prose admitted a second honest reading — once for the control assays, once for studies-versus-assays. When an agent's wrong answer is defensible from the prompt, the record is wrong, not the agent.</p>
+<p><strong>Prefer a trap that breaks the answer to one that perturbs it.</strong> See the assay/study note above.</p>
+<p><strong>Do not trust the server's own join recipe.</strong> For the <code>ncipidkg</code> × <code>prokn</code> pair the federation's cataloged recipe prescribes an identifiers.org rewrite that returns <strong>0 rows</strong> today. The key here joins directly and says so in a comment.</p>
+<h2>How the corpus behaved</h2>
+<p>Full results are in <a href="../results-cross/README.html"><code>results-cross/</code></a>. Per record, in the fully-equipped arm (all tools, graph named), out of 3 attempts each for Opus 5 / Sonnet 5 / Haiku 4.5:</p>
+<table><thead><tr>
+<th>Record</th>
+<th>Opus</th>
+<th>Sonnet</th>
+<th>Haiku</th>
+<th>Total</th>
+</tr></thead><tbody>
+<tr><td><code>spoke-genelab</code></td><td>3</td><td>3</td><td>3</td><td><strong>9/9</strong></td></tr>
+<tr><td><code>biobricks-aopwiki</code></td><td>3</td><td>3</td><td>2</td><td>8/9</td></tr>
+<tr><td><code>digcfdekg</code></td><td>3</td><td>3</td><td>2</td><td>8/9</td></tr>
+<tr><td><code>nde</code></td><td>3</td><td>2</td><td>2</td><td>7/9</td></tr>
+<tr><td><code>oard-kg</code></td><td>3</td><td>3</td><td>1</td><td>7/9</td></tr>
+<tr><td><code>rdkg</code></td><td>3</td><td>3</td><td>1</td><td>7/9</td></tr>
+<tr><td><code>gene-expression-atlas-okn</code></td><td>3</td><td>3</td><td>0</td><td>6/9</td></tr>
+<tr><td><code>prokn</code></td><td>3</td><td>2</td><td>1</td><td>6/9</td></tr>
+<tr><td><code>spoke-okn</code></td><td>3</td><td>3</td><td>0</td><td>6/9</td></tr>
+<tr><td><code>ncipidkg</code></td><td>3</td><td>2</td><td>0</td><td>5/9</td></tr>
+<tr><td><code>pankgraph</code></td><td>3</td><td>1</td><td>1</td><td>5/9</td></tr>
+<tr><td><code>biomarkerkg</code></td><td>1</td><td>1</td><td>0</td><td><strong>2/9</strong></td></tr>
+</tbody></table>
+<p>The 2/9 to 9/9 spread is what a corpus needs: one record everybody answers, one record almost nobody does, and ten in between. Compare the single-graph corpus, where the same twelve graphs produce a 6/9-to-9/9 spread — that compression is the floor being a floor.</p>
+<h2>Running it</h2>
+<pre><code>okn-benchmark reference --corpus benchmarks-cross
+okn-benchmark run --corpus benchmarks-cross --tools all-tools --kg-hint tags \
+  --profile profiles/mcp-proto-okn.local.toml --model claude-opus-5 --effort high \
+  --repeat 3 --agent-timeout 900 --out runs-opus-cross</code></pre>
+<p>The recorded sweep adds two ablated arms — <code>--kg-hint none</code>, and six tools withheld at the proxy. <a href="../results-cross/SUMMARY.html"><code>results-cross/SUMMARY.md</code> §12</a> has the full command set.</p>
+</body>
+</html>

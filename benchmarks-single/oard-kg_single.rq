@@ -1,0 +1,31 @@
+#+ summary: Return the top 10 phenotypic features associated with Marfan syndrome, where
+#+          "associated" means the disease and the phenotype are the two ends of a recorded
+#+          association whose supporting study reports a log odds ratio. Return phenotype IRI,
+#+          phenotype name, log odds ratio, and the sample size behind that log odds ratio, ranked
+#+          by descending log odds ratio, then alphabetically by phenotype name, then by phenotype
+#+          IRI to break ties.
+#+ tags:
+#+   - oard-kg
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bl:   <https://w3id.org/biolink/vocab/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+
+SELECT DISTINCT ?phenotype ?phenotypeName ?logOddsRatio ?totalSampleSize
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {
+    ?assoc bl:subject obo:MONDO_0007947 ;
+           bl:object  ?phenotype ;
+           bl:has_supporting_studies ?study .
+
+    ?study  bl:has_study_results ?result .
+    ?result bl:log_odds_ratio    ?logOddsRatio ;
+            bl:total_sample_size ?totalSampleSize .
+
+    ?phenotype rdfs:label ?phenotypeName .
+
+    FILTER(STRSTARTS(STR(?phenotype), "http://purl.obolibrary.org/obo/HP_"))
+  }
+}
+ORDER BY DESC(?logOddsRatio) ASC(?phenotypeName) ASC(?phenotype)
+LIMIT 10

@@ -22,11 +22,14 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from . import paths
 from .results import Attempt, CellResult, QuestionResult, parse_csv
 from .score import DEFAULT_PRECISION, NUMERIC_REL_TOL, compare
+
+if TYPE_CHECKING:  # a type-only edge; importing it at runtime would
+    from .controls import ControlSet  # cycle back through .score
 
 
 @dataclass
@@ -85,6 +88,8 @@ def _attempts(
     reference: list[dict[str, Any]],
     *,
     precision: int,
+    question_id: str = "",
+    controls: ControlSet | None = None,
 ) -> list[Attempt]:
     """Rebuild a cell's attempts, re-scoring each submitted CSV.
 
@@ -103,7 +108,12 @@ def _attempts(
         comparison = None
         if answer.is_file():
             rows = parse_csv(answer.read_text(encoding="utf-8"))
-            comparison = compare(reference, rows, precision=precision)
+            comparison = compare(
+                reference,
+                rows,
+                precision=precision,
+                controls=controls.for_record(question_id) if controls else None,
+            )
 
         timing = prior.get("timing") or {}
         out.append(
@@ -154,7 +164,12 @@ def _label(question: dict[str, Any]) -> str:
     return ", ".join(parts)
 
 
-def rescore(root: Path, *, precision: int = DEFAULT_PRECISION) -> RescoreReport:
+def rescore(
+    root: Path,
+    *,
+    precision: int = DEFAULT_PRECISION,
+    controls: ControlSet | None = None,
+) -> RescoreReport:
     """Re-score every condition under ``root`` in place.
 
     Rewrites each ``result.json``, each ``conditions/<name>.json`` and both
@@ -188,6 +203,8 @@ def rescore(root: Path, *, precision: int = DEFAULT_PRECISION) -> RescoreReport:
                 stored.get("attempts") or [],
                 reference,
                 precision=precision,
+                question_id=question_id,
+                controls=controls,
             )
             report.attempts += len(attempts)
 

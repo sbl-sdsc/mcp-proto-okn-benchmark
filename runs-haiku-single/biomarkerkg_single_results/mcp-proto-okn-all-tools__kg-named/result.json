@@ -1,0 +1,250 @@
+{
+  "id": "biomarkerkg_single",
+  "tier": "single",
+  "tags": [
+    "biomarkerkg"
+  ],
+  "skipped": false,
+  "error": "no CSV submitted",
+  "diagnosis": null,
+  "runs": 3,
+  "attempted": 3,
+  "blocked": 0,
+  "blocked_reason": null,
+  "exact_count": 2,
+  "exact_rate": 0.6667,
+  "flaky": true,
+  "f1": 0.6667,
+  "ordered_exact": false,
+  "mean_queries": 1.7,
+  "mean_tool_calls": {
+    "get_schema": 1.0,
+    "query": 1.7,
+    "submit_csv": 0.7
+  },
+  "comparison": null,
+  "metrics": {
+    "tools_used": [
+      "get_schema",
+      "query"
+    ],
+    "tool_calls": {
+      "get_schema": 1,
+      "query": 3
+    },
+    "tool_sequence": [
+      "get_schema",
+      "query",
+      "query",
+      "query"
+    ],
+    "total_calls": 4,
+    "queries_run": 3,
+    "queries_ok": 0,
+    "queries_errored": 3,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 360.248,
+    "submitted": false,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": "3 consecutive upstream failures, last: Timed out while waiting for response to ClientRequest. Waited 120.0 seconds."
+  },
+  "timing": {
+    "wall_s": 158.16,
+    "server_s": 124.6,
+    "agent_s": 33.55,
+    "reference_s": 0.43
+  },
+  "attempts": [
+    {
+      "index": 1,
+      "exact": false,
+      "ordered_exact": false,
+      "f1": 0.0,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": "no CSV submitted",
+      "diagnosis": null,
+      "comparison": null,
+      "metrics": {
+        "tools_used": [
+          "get_schema",
+          "query"
+        ],
+        "tool_calls": {
+          "get_schema": 1,
+          "query": 3
+        },
+        "tool_sequence": [
+          "get_schema",
+          "query",
+          "query",
+          "query"
+        ],
+        "total_calls": 4,
+        "queries_run": 3,
+        "queries_ok": 0,
+        "queries_errored": 3,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 360.248,
+        "submitted": false,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": "3 consecutive upstream failures, last: Timed out while waiting for response to ClientRequest. Waited 120.0 seconds."
+      },
+      "timing": {
+        "wall_s": 390.81,
+        "server_s": 360.248,
+        "agent_s": 30.56
+      }
+    },
+    {
+      "index": 2,
+      "exact": true,
+      "ordered_exact": true,
+      "f1": 1.0,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": null,
+      "diagnosis": null,
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 40,
+        "candidate_rows": 40,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_schema",
+          "query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_schema": 1,
+          "query": 1,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "query",
+          "submit_csv"
+        ],
+        "total_calls": 3,
+        "queries_run": 1,
+        "queries_ok": 1,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 0.717,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 36.61,
+        "server_s": 0.717,
+        "agent_s": 35.89
+      }
+    },
+    {
+      "index": 3,
+      "exact": true,
+      "ordered_exact": true,
+      "f1": 1.0,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": null,
+      "diagnosis": null,
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 40,
+        "candidate_rows": 40,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_schema",
+          "query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_schema": 1,
+          "query": 1,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "query",
+          "submit_csv"
+        ],
+        "total_calls": 3,
+        "queries_run": 1,
+        "queries_ok": 1,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 12.84,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 47.05,
+        "server_s": 12.84,
+        "agent_s": 34.21
+      }
+    }
+  ]
+}

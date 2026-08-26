@@ -1,0 +1,16 @@
+condition_name,condition_iri,dataset_count
+systemic lupus erythematosus,http://purl.obolibrary.org/obo/MONDO_0007915,594
+juvenile idiopathic arthritis,http://purl.obolibrary.org/obo/MONDO_0011429,82
+lupus nephritis,http://purl.obolibrary.org/obo/MONDO_0005556,57
+mucocutaneous lymph node syndrome,http://purl.obolibrary.org/obo/MONDO_0012727,33
+nephrogenic diabetes insipidus,http://purl.obolibrary.org/obo/MONDO_0016383,21
+cutaneous lupus erythematosus,http://purl.obolibrary.org/obo/MONDO_0005282,12
+discoid lupus erythematosus,http://purl.obolibrary.org/obo/MONDO_0019558,11
+negative rheumatoid factor polyarthritis,http://purl.obolibrary.org/obo/MONDO_0043152,9
+maturity-onset diabetes of the young,http://purl.obolibrary.org/obo/MONDO_0018911,5
+maternally-inherited diabetes and deafness,http://purl.obolibrary.org/obo/MONDO_0010785,3
+medullary thyroid gland carcinoma,http://purl.obolibrary.org/obo/MONDO_0015277,3
+central diabetes insipidus,http://purl.obolibrary.org/obo/MONDO_0015790,3
+parathyroid gland carcinoma,http://purl.obolibrary.org/obo/MONDO_0012004,2
+polyarticular juvenile rheumatoid arthritis,http://purl.obolibrary.org/obo/MONDO_0023249,2
+hypoparathyroidism,http://purl.obolibrary.org/obo/MONDO_0001220,1

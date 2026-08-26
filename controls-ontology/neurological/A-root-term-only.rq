@@ -1,0 +1,60 @@
+# CONTROL A -- no expansion: ask for the phenotype category itself.
+#
+# Identical to the answer key except that the subClassOf* closure is replaced by the category term
+# used literally. Everything else is unchanged.
+#
+# Result: ZERO rows. Verified 2026-08-24.
+#
+# ── WHY THIS ONE IS EMPTY RATHER THAN SHORT. rdkg annotates diseases at specific phenotypes --
+# Hypotonia, Seizure, Intellectual disability, Global developmental delay -- and never at the
+# abstract parent HP_0000707. The parent is empty by construction, the same property GO has and
+# for the same reason: a curator annotates to the most specific term that fits.
+#
+# So the failure mode here is unmissable. An agent that does not expand returns an empty table,
+# not a plausible subset, and cannot score partial credit by accident.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bl:   <https://w3id.org/biolink/vocab/>
+PREFIX wobd: <http://purl.org/okn/wobd/>
+
+SELECT ?geneSymbol (COUNT(DISTINCT ?phen) AS ?phenotypeCount)
+       (COUNT(DISTINCT ?disease) AS ?diseaseCount)
+       (COUNT(DISTINCT ?assoc) AS ?contrastCount) (MAX(ABS(?log2fc)) AS ?maxAbsLog2FC)
+WHERE {
+  # THE DEFECT: the category term used literally, with no closure.
+  VALUES ?phen { <http://purl.obolibrary.org/obo/HP_0000707> }
+
+  GRAPH <https://purl.org/okn/frink/kg/rdkg> {
+    # CAUSAL, not associated: the question turns on a variant being on record as CAUSING the
+    # disease. rdkg also carries gene-disease association entries; counting those would answer a
+    # different and much looser question, which is why the prompt spells the distinction out.
+    ?disease bl:has_phenotype ?phen .
+    ?variant bl:causes_condition ?disease ;
+             bl:has_gene        ?gene .
+  }
+
+  # rdkg mints genes under identifiers.org/ncbigene/; the atlas uses ncbi.nlm.nih.gov/gene/.
+  # Same NCBI number, different authority — so the join needs this rewrite and nothing announces
+  # it. Verified 2026-08-24: all 94 of rdkg's causal genes resolve in the atlas this way.
+  BIND(IRI(REPLACE(STR(?gene), "^http://identifiers[.]org/ncbigene/",
+                   "https://www.ncbi.nlm.nih.gov/gene/")) AS ?ncbi)
+
+  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {
+    ?ncbi bl:symbol ?geneSymbol .
+    ?assoc bl:object  ?ncbi ;
+           bl:subject ?assay ;
+           wobd:log2fc      ?log2fc ;
+           wobd:adj_p_value ?adjP .
+    # ── THE SPECIES CONSTRAINT, which the prompt states outright. The atlas is MULTI-SPECIES and
+    # keeps organism on the STUDY, never on the gene — an atlas gene node carries only rdf:type,
+    # bl:id and bl:symbol. Without this filter the counts pool orthologs from cow, pig, macaque
+    # and frog into what the question framed as human biology. Same trap as
+    # pankgraph-expand_hormonesecretion; see that record for the full argument.
+    ?study bl:has_output ?assay ;
+           bl:in_taxon   <http://purl.obolibrary.org/obo/NCBITaxon_9606> .
+    FILTER(ABS(?log2fc) >= 2 && ?adjP < 1e-10)
+  }
+}
+GROUP BY ?geneSymbol
+ORDER BY DESC(?contrastCount) ASC(?geneSymbol)
+LIMIT 15

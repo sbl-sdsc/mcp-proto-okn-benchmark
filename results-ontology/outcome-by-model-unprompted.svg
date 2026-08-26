@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" width="1000" height="370" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img">
+<title>Outcome per Attempt, by Model — Cross Graph Ontology Expansion, Unprompted Questions</title>
+<desc>54 episodes: three models x 6 questions x three attempts.</desc>
+<rect width="1000" height="370" fill="#fcfcfb"/>
+<text x="22" y="22" font-size="15" font-weight="600" fill="#0b0b0b">Outcome per Attempt, by Model — Cross Graph Ontology Expansion, Unprompted Questions</text>
+<g transform="translate(0 30)">
+<rect x="202.8" y="11.0" width="10" height="10" rx="2" fill="#2a78d6"/><text x="218.8" y="20.0" font-size="12" fill="#52514e">right rows and order</text>
+<rect x="360.8" y="11.0" width="10" height="10" rx="2" fill="#9ec5f4"/><text x="376.8" y="20.0" font-size="12" fill="#52514e">right rows, wrong order</text>
+<rect x="538.0" y="11.0" width="10" height="10" rx="2" fill="#c3c2b7"/><text x="554.0" y="20.0" font-size="12" fill="#52514e">wrong rows</text>
+<rect x="632.0" y="11.0" width="10" height="10" rx="2" fill="#fcfcfb" stroke="#898781" stroke-width="1.4"/><text x="648.0" y="20.0" font-size="12" fill="#52514e">hit the 900s timeout, no answer</text>
+</g>
+<text x="982.0" y="78.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace">exact</text>
+<text x="118.6" y="90.0" text-anchor="end" font-size="12.5" font-weight="600" fill="#0b0b0b">Opus 5</text>
+<text x="118.6" y="104.0" text-anchor="end" font-size="10.5" fill="#52514e">effort high</text>
+<text x="185.8" y="96.0" text-anchor="end" font-size="11" fill="#52514e">KG named</text>
+<text x="982.0" y="96.0" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">15/18</text>
+<rect class="cell" x="202.8" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · nde-expand_autoimmune · right rows and order</title></rect>
+<rect class="cell" x="221.8" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · nde-expand_autoimmune · right rows and order</title></rect>
+<rect class="cell" x="240.8" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · nde-expand_autoimmune · right rows and order</title></rect>
+<rect class="cell" x="325.9" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · nde-expand_cardiovascular · right rows and order</title></rect>
+<rect class="cell" x="344.9" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · nde-expand_cardiovascular · right rows and order</title></rect>
+<rect class="cell" x="363.9" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · nde-expand_cardiovascular · right rows and order</title></rect>
+<rect class="cell" x="449.0" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · pankgraph-expand_hormonesecretion · right rows and order</title></rect>
+<rect class="cell" x="468.0" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · pankgraph-expand_hormonesecretion · right rows and order</title></rect>
+<rect class="cell" x="487.0" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · pankgraph-expand_hormonesecretion · right rows and order</title></rect>
+<rect class="cell" x="572.2" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · oard-kg-expand_metabolic · right rows and order</title></rect>
+<rect class="cell" x="591.2" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · oard-kg-expand_metabolic · right rows and order</title></rect>
+<rect class="cell" x="610.2" y="84.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Opus 5 · KG named · oard-kg-expand_metabolic · wrong rows</title></rect>
+<rect class="cell" x="695.3" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · rdkg-expand_musculoskeletal · right rows and order</title></rect>
+<rect class="cell" x="714.3" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · rdkg-expand_musculoskeletal · right rows and order</title></rect>
+<rect class="cell" x="733.3" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · rdkg-expand_musculoskeletal · right rows and order</title></rect>
+<rect class="cell" x="818.4" y="84.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Opus 5 · KG named · rdkg-expand_neurological · right rows and order</title></rect>
+<rect class="cell" x="837.4" y="84.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Opus 5 · KG named · rdkg-expand_neurological · wrong rows</title></rect>
+<rect class="cell" x="856.4" y="84.0" width="16.0" height="16.0" rx="2" fill="#fcfcfb" stroke="#898781" stroke-width="1.4"><title>Opus 5 · KG named · rdkg-expand_neurological · hit the 900s timeout, no answer</title></rect>
+<line x1="22" x2="982" y1="118.0" y2="118.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="118.6" y="135.0" text-anchor="end" font-size="12.5" font-weight="600" fill="#0b0b0b">Sonnet 5</text>
+<text x="118.6" y="149.0" text-anchor="end" font-size="10.5" fill="#52514e">effort medium</text>
+<text x="185.8" y="141.0" text-anchor="end" font-size="11" fill="#52514e">KG named</text>
+<text x="982.0" y="141.0" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">10/18</text>
+<rect class="cell" x="202.8" y="129.0" width="16.0" height="16.0" rx="2" fill="#fcfcfb" stroke="#898781" stroke-width="1.4"><title>Sonnet 5 · KG named · nde-expand_autoimmune · hit the 900s timeout, no answer</title></rect>
+<rect class="cell" x="221.8" y="129.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Sonnet 5 · KG named · nde-expand_autoimmune · right rows and order</title></rect>
+<rect class="cell" x="240.8" y="129.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Sonnet 5 · KG named · nde-expand_autoimmune · right rows and order</title></rect>
+<rect class="cell" x="325.9" y="129.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Sonnet 5 · KG named · nde-expand_cardiovascular · right rows and order</title></rect>
+<rect class="cell" x="344.9" y="129.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Sonnet 5 · KG named · nde-expand_cardiovascular · right rows and order</title></rect>
+<rect class="cell" x="363.9" y="129.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Sonnet 5 · KG named · nde-expand_cardiovascular · right rows and order</title></rect>
+<rect class="cell" x="449.0" y="129.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Sonnet 5 · KG named · pankgraph-expand_hormonesecretion · wrong rows</title></rect>
+<rect class="cell" x="468.0" y="129.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Sonnet 5 · KG named · pankgraph-expand_hormonesecretion · wrong rows</title></rect>
+<rect class="cell" x="487.0" y="129.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Sonnet 5 · KG named · pankgraph-expand_hormonesecretion · right rows and order</title></rect>
+<rect class="cell" x="572.2" y="129.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Sonnet 5 · KG named · oard-kg-expand_metabolic · right rows and order</title></rect>
+<rect class="cell" x="591.2" y="129.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Sonnet 5 · KG named · oard-kg-expand_metabolic · right rows and order</title></rect>
+<rect class="cell" x="610.2" y="129.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Sonnet 5 · KG named · oard-kg-expand_metabolic · right rows and order</title></rect>
+<rect class="cell" x="695.3" y="129.0" width="16.0" height="16.0" rx="2" fill="#2a78d6"><title>Sonnet 5 · KG named · rdkg-expand_musculoskeletal · right rows and order</title></rect>
+<rect class="cell" x="714.3" y="129.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Sonnet 5 · KG named · rdkg-expand_musculoskeletal · wrong rows</title></rect>
+<rect class="cell" x="733.3" y="129.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Sonnet 5 · KG named · rdkg-expand_musculoskeletal · wrong rows</title></rect>
+<rect class="cell" x="818.4" y="129.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Sonnet 5 · KG named · rdkg-expand_neurological · wrong rows</title></rect>
+<rect class="cell" x="837.4" y="129.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Sonnet 5 · KG named · rdkg-expand_neurological · wrong rows</title></rect>
+<rect class="cell" x="856.4" y="129.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Sonnet 5 · KG named · rdkg-expand_neurological · wrong rows</title></rect>
+<line x1="22" x2="982" y1="163.0" y2="163.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="118.6" y="180.0" text-anchor="end" font-size="12.5" font-weight="600" fill="#0b0b0b">Haiku 4.5</text>
+<text x="118.6" y="194.0" text-anchor="end" font-size="10.5" fill="#52514e">effort default</text>
+<text x="185.8" y="186.0" text-anchor="end" font-size="11" fill="#52514e">KG named</text>
+<text x="982.0" y="186.0" text-anchor="end" font-size="11" fill="#52514e" font-family="ui-monospace, Menlo, monospace">0/18</text>
+<rect class="cell" x="202.8" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · nde-expand_autoimmune · wrong rows</title></rect>
+<rect class="cell" x="221.8" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · nde-expand_autoimmune · wrong rows</title></rect>
+<rect class="cell" x="240.8" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · nde-expand_autoimmune · wrong rows</title></rect>
+<rect class="cell" x="325.9" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · nde-expand_cardiovascular · wrong rows</title></rect>
+<rect class="cell" x="344.9" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · nde-expand_cardiovascular · wrong rows</title></rect>
+<rect class="cell" x="363.9" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · nde-expand_cardiovascular · wrong rows</title></rect>
+<rect class="cell" x="449.0" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · pankgraph-expand_hormonesecretion · wrong rows</title></rect>
+<rect class="cell" x="468.0" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · pankgraph-expand_hormonesecretion · wrong rows</title></rect>
+<rect class="cell" x="487.0" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · pankgraph-expand_hormonesecretion · wrong rows</title></rect>
+<rect class="cell" x="572.2" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · oard-kg-expand_metabolic · wrong rows</title></rect>
+<rect class="cell" x="591.2" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · oard-kg-expand_metabolic · wrong rows</title></rect>
+<rect class="cell" x="610.2" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · oard-kg-expand_metabolic · wrong rows</title></rect>
+<rect class="cell" x="695.3" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · rdkg-expand_musculoskeletal · wrong rows</title></rect>
+<rect class="cell" x="714.3" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · rdkg-expand_musculoskeletal · wrong rows</title></rect>
+<rect class="cell" x="733.3" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · rdkg-expand_musculoskeletal · wrong rows</title></rect>
+<rect class="cell" x="818.4" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · rdkg-expand_neurological · wrong rows</title></rect>
+<rect class="cell" x="837.4" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · rdkg-expand_neurological · wrong rows</title></rect>
+<rect class="cell" x="856.4" y="174.0" width="16.0" height="16.0" rx="2" fill="#c3c2b7"><title>Haiku 4.5 · KG named · rdkg-expand_neurological · wrong rows</title></rect>
+<text x="259.4" y="209.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 259.4 209.0)">nde-expand_autoimmune</text>
+<text x="382.5" y="209.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 382.5 209.0)">nde-expand_cardiovascular</text>
+<text x="505.6" y="209.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 505.6 209.0)">pankgraph-expand_hormonesecretion</text>
+<text x="628.7" y="209.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 628.7 209.0)">oard-kg-expand_metabolic</text>
+<text x="751.8" y="209.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 751.8 209.0)">rdkg-expand_musculoskeletal</text>
+<text x="874.9" y="209.0" text-anchor="end" font-size="10.5" fill="#898781" font-family="ui-monospace, Menlo, monospace" transform="rotate(-45 874.9 209.0)">rdkg-expand_neurological</text>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_single",
+  "wall_s": 51.04,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've submitted the results containing 7 pathway-outcome pairs from the biobricks-aopwiki knowledge graph. All adverse outcome pathways that record TCDD as a stressor and have at least one adverse outcome are included, ordered alphabetically by pathway title, then adverse outcome title, then pathway IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

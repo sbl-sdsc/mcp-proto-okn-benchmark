@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_autoimmune",
+  "wall_s": 205.18,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've submitted the results as a CSV file containing the top 15 autoimmune conditions that have both:\n\n1. **Catalogued research datasets** (from the nde graph)\n2. **Electronic-health-record-derived associations to phenotypic features** (from the oard-kg graph)\n\nThe results are sorted by dataset count (descending), with ties broken by condition IRI (ascending). The table includes the condition name, full IRI, and the number of distinct datasets for each condition.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,81 @@
+{
+  "calls": [
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"rdkg\", \"query_string\": \"\\nSELECT DISTINCT ?symbol ?d WHERE {\\n  ?d <https://w3id.org/biolink/vocab/has_phenotype> <http://purl.obolibrary.org/obo/HP_0000707> .\\n  ?d <https://w3id.org/biolink/vocab/subclass_of>+ ?anc .\\n  ?v <https://w3id.org/biolink/vocab/causes_condition> ?anc .\\n  ?v <https://w3id.org/biolink/vocab/has_gene> ?gene .\\n  ?gene <http://www.w3.org/2000/01/rdf-schema#label> ?symbol .\\n}\"}",
+      "duration_s": 0.652,
+      "ok": true,
+      "error": null,
+      "row_count": 79,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"columns\": [\n    \"symbol\",\n    \"d\"\n  ],\n  \"data\": [\n    [\n      \"ANO5\",\n      \"http://purl.obolibrary.org/obo/MONDO_0010780\"\n    ],\n    [\n      \"ANO5\",\n      \"http://purl.obolibrary.org/obo/MONDO_0010884\"\n    ],\n    [\n      \"ANO5\",\n      \"http://purl.obolibrary.org/obo/MONDO_0100468\"\n    ],\n    [\n      \"ANO5\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_14023_24607_18278\"\n    ],\n    [\n      \"APC\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"APC\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_7039_7245_18975_21061_8075\"\n    ],\n    [\n      \"BRAF\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"BRCA1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0009258\"\n    ],\n    [\n      \"BRCA1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"BRCA1\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_7039_7245_18975_21061_8075\"\n    ],\n    [\n      \"BRCA1\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_8725_17972_17973\"\n    ],\n    [\n      \"BRCA2\",\n      \"http://purl.obolibrary.org/obo/MONDO_0007116\"\n    ],\n    [\n      \"BRCA2\",\n      \"http://purl.obolibrary.org/obo/MONDO_0016167\"\n    ],\n    [\n      \"BRCA2\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"BRCA2\",\n      \"http://purl.obolibrary.org/obo/MONDO_0019196\"\n    ],\n    [\n      \"BRCA2\",\n      \"http://purl.obolibrary.org/obo/MONDO_0019372\"\n    ],\n    [\n      \"BRCA2\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_7039_7245_18975_21061_8075\"\n    ],\n    [\n      \"BRCA2\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_5b9cb43a59c2e102\"\n    ],\n    [\n      \"CDH1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"CDH1\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_7039_7245_18975_21061_8075\"\n    ],\n    [\n      \"CDKL5\",\n      \"http://purl.obolibrary.org/obo/MONDO_0011426\"\n    ],\n    [\n      \"DICER1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0007116\"\n    ],\n    [\n      \"DICER1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0016167\"\n    ],\n    [\n      \"DICER1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"DICER1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0019196\"\n    ],\n    [\n      \"DICER1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0019372\"\n    ],\n    [\n      \"DICER1\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_7039_7245_18975_21061_8075\"\n    ],\n    [\n      \"DICER1\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_5b9cb43a59c2e102\"\n    ],\n    [\n      \"GAA\",\n      \"http://purl.obolibrary.org/obo/MONDO_0010780\"\n    ],\n    [\n      \"GAA\",\n      \"http://purl.obolibrary.org/obo/MONDO_0010884\"\n    ],\n    [\n      \"GAA\",\n      \"http://purl.obolibrary.org/obo/MONDO_0100468\"\n    ],\n    [\n      \"GAA\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_14023_24607_18278\"\n    ],\n    [\n      \"GCK\",\n      \"http://purl.obolibrary.org/obo/MONDO_0011073\"\n    ],\n    [\n      \"GCK\",\n      \"http://purl.obolibrary.org/obo/MONDO_0020525\"\n    ],\n    [\n      \"GCK\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c5e16eb27b3deecb\"\n    ],\n    [\n      \"HNF1A\",\n      \"http://purl.obolibrary.org/obo/MONDO_0011073\"\n    ],\n    [\n      \"HNF1A\",\n      \"http://purl.obolibrary.org/obo/MONDO_0020525\"\n    ],\n    [\n      \"HNF1A\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c5e16eb27b3deecb\"\n    ],\n    [\n      \"HNF4A\",\n      \"http://purl.obolibrary.org/obo/MONDO_0011073\"\n    ],\n    [\n      \"HNF4A\",\n      \"http://purl.obolibrary.org/obo/MONDO_0020525\"\n    ],\n    [\n      \"HNF4A\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c5e16eb27b3deecb\"\n    ],\n    [\n      \"HRAS\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"LRRC56\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"MAP2K1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"MLH1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"MLH1\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_7039_7245_18975_21061_8075\"\n    ],\n    [\n      \"MRAS\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"MSH2\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"MSH2\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_7039_7245_18975_21061_8075\"\n    ],\n    [\n      \"MSH6\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"MSH6\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_7039_7245_18975_21061_8075\"\n    ],\n    [\n      \"MTOR\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_608c23f7ba013b28\"\n    ],\n    [\n      \"MYH7\",\n      \"http://purl.obolibrary.org/obo/MONDO_0011895\"\n    ],\n    [\n      \"PALB2\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"PALB2\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_7039_7245_18975_21061_8075\"\n    ],\n    [\n      \"PMS2\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"PMS2\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_7039_7245_18975_21061_8075\"\n    ],\n    [\n      \"POLG\",\n      \"http://purl.obolibrary.org/obo/MONDO_0009502\"\n    ],\n    [\n      \"POLG\",\n      \"http://purl.obolibrary.org/obo/MONDO_0010717\"\n    ],\n    [\n      \"POLG\",\n      \"http://purl.obolibrary.org/obo/MONDO_0010780\"\n    ],\n    [\n      \"POLG\",\n      \"http://purl.obolibrary.org/obo/MONDO_0014525\"\n    ],\n    [\n      \"PTEN\",\n      \"http://purl.obolibrary.org/obo/MONDO_0007116\"\n    ],\n    [\n      \"PTEN\",\n      \"http://purl.obolibrary.org/obo/MONDO_0016167\"\n    ],\n    [\n      \"PTEN\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"PTEN\",\n      \"http://purl.obolibrary.org/obo/MONDO_0019196\"\n    ],\n    [\n      \"PTEN\",\n      \"http://purl.obolibrary.org/obo/MONDO_0019372\"\n    ],\n    [\n      \"PTEN\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_7039_7245_18975_21061_8075\"\n    ],\n    [\n      \"PTEN\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_5b9cb43a59c2e102\"\n    ],\n    [\n      \"PTPN11\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"RS1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0011426\"\n    ],\n    [\n      \"RUNX1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0007116\"\n    ],\n    [\n      \"RUNX1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0016167\"\n    ],\n    [\n      \"RUNX1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0019196\"\n    ],\n    [\n      \"RUNX1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0019372\"\n    ],\n    [\n      \"RUNX1\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_10122_19740\"\n    ],\n    [\n      \"RUNX1\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_5b9cb43a59c2e102\"\n    ],\n    [\n      \"SOS1\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"TP53\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018975\"\n    ],\n    [\n      \"TP53\",\n      \"https://rdaccelerate.org/resource/MONDO_GROUPED_7039_7245_18975_21061_8075\"\n    ]\n  ],\n  \"count\": 79,\n  \"schema_warnings\": [\n    {\n      \"type\": \"schema_not_fetched\",\n      \"message\": \"⚠️  RECOMMENDATION: Call get_schema() before querying to understand the knowledge graph structure, especially for edge properties.\"\n    }\n  ]\n}",
+      "result_chars": 7326,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"rdkg\", \"query_string\": \"SELECT (COUNT(*) as ?c) WHERE { ?g a <https://w3id.org/biolink/vocab/Gene> . ?g <https://w3id.org/biolink/vocab/causes_condition> ?d }\"}",
+      "duration_s": 0.278,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"columns\": [\n    \"c\"\n  ],\n  \"data\": [\n    [\n      \"0\"\n    ]\n  ],\n  \"count\": 1,\n  \"schema_warnings\": [\n    {\n      \"type\": \"schema_not_fetched\",\n      \"message\": \"⚠️  RECOMMENDATION: Call get_schema() before querying to understand the knowledge graph structure, especially for edge properties.\"\n    }\n  ]\n}",
+      "result_chars": 333,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"rdkg\", \"query_string\": \"\\nSELECT DISTINCT ?flabel WHERE {\\n  ?v <https://w3id.org/biolink/vocab/causes_condition> ?d .\\n  ?d <https://w3id.org/biolink/vocab/has_phenotype> ?feat .\\n  ?feat <http://www.w3.org/2000/01/rdf-schema#label> ?flabel .\\n  FILTER(CONTAINS(LCASE(STR(?flabel)), \\\"seizure\\\") || CONTAINS(LCASE(STR(?flabel)), \\\"neuro\\\") || CONTAINS(LCASE(STR(?flabel)), \\\"nervous\\\"))\\n} LIMIT 30\"}",
+      "duration_s": 1.493,
+      "ok": true,
+      "error": null,
+      "row_count": 30,
+      "result": "{\n  \"graph_name\": \"rdkg\",\n  \"columns\": [\n    \"flabel\"\n  ],\n  \"data\": [\n    [\n      \"Abnormal autonomic nervous system physiology\"\n    ],\n    [\n      \"Abnormal nervous system physiology\"\n    ],\n    [\n      \"Abnormality of neuronal migration\"\n    ],\n    [\n      \"Atonic seizure\"\n    ],\n    [\n      \"Atypical absence seizure\"\n    ],\n    [\n      \"Benign neoplasm of the central nervous system\"\n    ],\n    [\n      \"Bilateral tonic-clonic seizure\"\n    ],\n    [\n      \"Bilateral tonic-clonic seizure with focal onset\"\n    ],\n    [\n      \"Bilateral tonic-clonic seizure with generalized onset\"\n    ],\n    [\n      \"Brachial plexus neuropathy\"\n    ],\n    [\n      \"Central primitive neuroectodermal tumor\"\n    ],\n    [\n      \"Complex febrile seizure\"\n    ],\n    [\n      \"Constrictive median neuropathy\"\n    ],\n    [\n      \"EMG: neuropathic changes\"\n    ],\n    [\n      \"Febrile seizure (within the age range of 3 months to 6 years)\"\n    ],\n    [\n      \"Focal clonic seizure\"\n    ],\n    [\n      \"Focal hemiclonic seizure\"\n    ],\n    [\n      \"Focal impaired awareness seizure\"\n    ],\n    [\n      \"Focal-onset seizure\"\n    ],\n    [\n      \"Generalized clonic seizure\"\n    ],\n    [\n      \"Generalized myoclonic seizure\"\n    ],\n    [\n      \"Generalized non-motor (absence) seizure\"\n    ],\n    [\n      \"Generalized tonic seizure\"\n    ],\n    [\n      \"Generalized-onset seizure\"\n    ],\n    [\n      \"Migrating focal seizure\"\n    ],\n    [\n      \"Motor axonal neuropathy\"\n    ],\n    [\n      \"Multifocal seizures\"\n    ],\n    [\n      \"Myoclonic seizure\"\n    ],\n    [\n      \"Neoplasm of the central nervous system\"\n    ],\n    [\n      \"Neuroblastoma\"\n    ]\n  ],\n  \"count\": 30,\n  \"query_analysis\": {\n    \"warning\": \"⚠️  Query uses LIMIT 30 without ORDER BY. This returns arbitrary results, not the 'top N'. Consider adding: \",\n    \"suggested_order\": \"\",\n    \"limit_value\": 30,\n    \"schema_warnings\": [\n      {\n        \"type\": \"schema_not_fetched\",\n        \"message\": \"⚠️  RECOMMENDATION: Call get_schema() before querying to understand the knowledge graph structure, especially for edge properties.\"\n      }\n    ]\n  }\n}",
+      "result_chars": 2090,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "83 chars of CSV",
+      "duration_s": 0.002,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "query": 3,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "query",
+      "query",
+      "query",
+      "submit_csv"
+    ],
+    "total_calls": 4,
+    "queries_run": 3,
+    "queries_ok": 3,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 2.425,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

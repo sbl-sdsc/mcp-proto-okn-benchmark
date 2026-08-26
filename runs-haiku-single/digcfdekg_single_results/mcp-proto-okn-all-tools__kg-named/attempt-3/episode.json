@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_single",
+  "wall_s": 198.66,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done. Results submitted with the top 10 human genes linked to type 2 diabetes mellitus from the digcfdekg knowledge graph, sorted by descending association weight with alphabetic tie-breaking by gene symbol and gene IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

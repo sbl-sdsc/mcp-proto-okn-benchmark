@@ -1,0 +1,56 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX aop: <http://aopkb.org/aop_ontology#>\nPREFIX dc:  <http://purl.org/dc/elements/1.1/>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\n\nSELECT DISTINCT ?aopTitle ?adverseOutcomeTitle ?aop\nWHERE {\n  GRAPH <https://purl.org/okn/frink/kg/biobricks-aopwiki> {\n    ?stressor a obo:NCIT_C54571 ;\n              dc:title \"2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD)\" .\n\n    ?aop a aop:AdverseOutcomePathway ;\n         obo:NCIT_C54571 ?stressor ;\n         dc:title ?aopTitle ;\n         aop:has_adverse_outcome ?ao .\n\n    ?ao dc:title ?adverseOutcomeTitle .\n  }\n}\nORDER BY ASC(?aopTitle) ASC(?adverseOutcomeTitle) ASC(?aop)",
+  "answer_key_digest": "1f091eb9da3ef1f7",
+  "tags": [
+    "biobricks-aopwiki"
+  ],
+  "id": "biobricks-aopwiki_single",
+  "ok": true,
+  "row_count": 7,
+  "elapsed_s": 0.75,
+  "error": null,
+  "vars": [
+    "aopTitle",
+    "adverseOutcomeTitle",
+    "aop"
+  ],
+  "rows": [
+    {
+      "aopTitle": "Activation of the AhR leading to metastatic breast cancer ",
+      "adverseOutcomeTitle": "metastatic breast cancer",
+      "aop": "https://identifiers.org/aop/439"
+    },
+    {
+      "aopTitle": "AhR activation in the liver leading to Subsequent Adverse Neurodevelopmental Outcomes in Mammals",
+      "adverseOutcomeTitle": "Cognitive function, decreased ",
+      "aop": "https://identifiers.org/aop/458"
+    },
+    {
+      "aopTitle": "AhR activation in the thyroid leading to Subsequent Adverse Neurodevelopmental Outcomes in Mammals",
+      "adverseOutcomeTitle": "Cognitive function, decreased ",
+      "aop": "https://identifiers.org/aop/459"
+    },
+    {
+      "aopTitle": "AhR activation leading to liver fibrosis ",
+      "adverseOutcomeTitle": "N/A, Liver fibrosis",
+      "aop": "https://identifiers.org/aop/494"
+    },
+    {
+      "aopTitle": "Aryl hydrocarbon receptor activation leading to early life stage mortality via sox9 repression induced cardiovascular toxicity",
+      "adverseOutcomeTitle": "Increase, Early Life Stage Mortality",
+      "aop": "https://identifiers.org/aop/456"
+    },
+    {
+      "aopTitle": "Aryl hydrocarbon receptor activation leading to early life stage mortality via sox9 repression induced impeded craniofacial development",
+      "adverseOutcomeTitle": "Facial cartilage structures are reduced in size and morphologically distorted",
+      "aop": "https://identifiers.org/aop/455"
+    },
+    {
+      "aopTitle": "Aryl hydrocarbon receptor activation leading to early life stage mortality via sox9 repression induced impeded craniofacial development",
+      "adverseOutcomeTitle": "Increase, Early Life Stage Mortality",
+      "aop": "https://identifiers.org/aop/455"
+    }
+  ]
+}

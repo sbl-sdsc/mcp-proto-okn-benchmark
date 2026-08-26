@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cross-model figures</title>
+<style>
+:root { --ink:#0b0b0b; --muted:#52514e; --rule:#e1e0d9; --surface:#fcfcfb; }
+* { box-sizing: border-box; }
+body { margin:0 auto; padding:40px 24px 80px; max-width:1080px; background:#fff;
+  color:var(--ink); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 1rem; text-wrap:balance; }
+h2 { font-size:1.4rem; margin:3rem 0 .75rem; padding-top:.5rem; }
+h3 { font-size:1.1rem; margin:2rem 0 .5rem; }
+p { margin:0 0 1rem; }
+hr { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+a { color:#1c5cab; }
+code { font:0.9em ui-monospace,Menlo,monospace; background:#f4f3ef;
+  padding:.1em .35em; border-radius:3px; }
+pre { background:#f7f6f2; border:1px solid var(--rule); border-radius:4px;
+  padding:.9rem 1rem; overflow-x:auto; margin:0 0 1.25rem; }
+pre code { background:none; padding:0; font-size:.82rem; line-height:1.5;
+  white-space:pre; }
+figure { margin:1.5rem 0 2rem; }
+figure svg { display:block; border:1px solid var(--rule); border-radius:4px;
+  background:var(--surface); }
+figcaption { color:var(--muted); font-size:.875rem; line-height:1.55; margin-top:.7rem; }
+figcaption p { margin:0 0 .55rem; }
+figcaption p:last-child { margin-bottom:0; }
+blockquote { margin:0 0 1.25rem; padding:.1rem 0 .1rem 1rem;
+  border-left:3px solid var(--rule); color:var(--muted); }
+blockquote p:last-child { margin-bottom:0; }
+table { border-collapse:collapse; margin:0 0 1.5rem; font-size:.9rem;
+  font-variant-numeric:tabular-nums; display:block; overflow-x:auto; }
+th,td { border-bottom:1px solid var(--rule); padding:.45rem .8rem; text-align:left;
+  white-space:nowrap; }
+th { font-weight:600; border-bottom:1.5px solid #c3c2b7; }
+ul { margin:0 0 1rem; padding-left:1.3rem; }
+li { margin:0 0 .4rem; }
+@media print { body { max-width:none; padding:0; } figure { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<h1>Cross-model figures</h1>
+<p>Six figures putting all three models on one pair of axes, plus the scripts that build them. The study is written up in <a href="SUMMARY.html"><code>SUMMARY.md</code></a>, which reads them in order; the per-question detail behind them is in <a href="QUESTIONS.html"><code>QUESTIONS.md</code></a>. Both also exist as self-contained HTML — <a href="SUMMARY.html"><code>SUMMARY.html</code></a> and <a href="QUESTIONS.html"><code>QUESTIONS.html</code></a>, with the figures embedded and nothing to resolve — rebuilt by <code>uv run python results-cross/build_html.py</code>.</p>
+<table><thead><tr>
+<th>Figure</th>
+<th>Shows</th>
+</tr></thead><tbody>
+<tr><td><a href="outcome-by-model.svg"><code>outcome-by-model.svg</code></a></td><td>what each attempt produced — right rows and order, right rows in the wrong order, wrong rows, or nothing</td></tr>
+<tr><td><a href="server-time-by-model.svg"><code>server-time-by-model.svg</code></a></td><td>seconds each attempt spent inside the server under test</td></tr>
+<tr><td><a href="queries-by-model.svg"><code>queries-by-model.svg</code></a></td><td>how many queries each attempt ran</td></tr>
+<tr><td><a href="cost-by-model.svg"><code>cost-by-model.svg</code></a></td><td>what each attempt cost, in US dollars</td></tr>
+<tr><td><a href="budget-panels-by-server-time.svg"><code>budget-panels-by-server-time.svg</code></a></td><td>how many answers each arm could still afford at a given endpoint budget</td></tr>
+<tr><td><a href="budget-panels-by-cost.svg"><code>budget-panels-by-cost.svg</code></a></td><td>the same, with tokens as the scarce resource</td></tr>
+</tbody></table>
+<h2>How to read the grids</h2>
+<p>The first four share one layout, so any two can be compared square for square. The two budget figures are a different idiom and are described below.</p>
+<p><strong>Rows</strong> are the nine arms — three models, each banded into its three conditions, in the order <code>KG named</code>, <code>KG not named</code>, <code>KG named −6 tools</code>. The fully-equipped arm leads because it is the baseline the other two are measured against.</p>
+<p><strong>Columns</strong> are the twelve questions, three squares each: one per attempt, left to right.</p>
+<p><strong>Shading</strong> on the three quantitative figures is logarithmic and <em>diverging about the median attempt</em>: blue is below typical, red above. The neutral midpoint is the median of the whole figure and the legend states its value. This encodes deviation rather than raw magnitude, which is what makes an outlier visible in a grid of 324 squares; the ramp's two ends still carry their absolute values.</p>
+<p><strong>A heavy outline</strong> marks an attempt killed at the 900s agent timeout. On <code>outcome-by-model</code> such an attempt is drawn hollow instead — it produced no answer, so there is no outcome to color. On <code>cost-by-model</code> it is blank: the agent host writes <code>agent.json</code> only on a clean exit, so no price was ever reported. It is left blank rather than shaded at the pale end, which would read as "cheap" when it means "unknown, and certainly not free".</p>
+<p><strong>The right-hand column</strong> totals each row over all 36 of its attempts. A total marked <code>≥</code> contains a killed attempt and therefore understates — and it understates most in the arms that struggled most, which is the misleading direction. On <code>outcome-by-model</code> the column is a tally of exact attempts instead, and carries no <code>≥</code>: a killed attempt is definitively not exact, so the count is exact even where the sums are only bounds.</p>
+<p>Every square has a tooltip naming the model, arm, question and value.</p>
+<h2>A caution about the totals</h2>
+<p>The row totals here are sums over all 36 attempts of an arm. The <code>Server</code> and <code>Queries</code> columns in each root's generated <code>README.md</code> are <strong>one pass</strong> — the per-question mean summed over twelve questions — so they are roughly a third of these. Neither is wrong; they answer different questions. Do not put them in the same table.</p>
+<h2>Both formats</h2>
+<p>Each figure exists as <code>.svg</code> and <code>.png</code>. The SVG is the source of truth — sharper at any zoom, a fifth of the size, and what <code>build_comparison.py</code> writes. The PNGs are rendered from it at 2× (2000px wide) for venues that will not take SVG: manuscript submission, Word, PowerPoint. <a href="SUMMARY.html"><code>SUMMARY.md</code></a> links the PNGs so it stays portable into those tools; the table above links the SVGs.</p>
+<h2>Rebuilding</h2>
+<p>All six are hand-built. The harness renders one runs root at a time and cannot draw three models on one pair of axes, so nothing regenerates them automatically:</p>
+<pre><code>uv run python results-cross/build_comparison.py</code></pre>
+<p>The script reads the three roots directly and writes all six figures. To refresh the PNGs afterwards:</p>
+<pre><code>./results-cross/build_png.sh</code></pre>
+<p>It renders each SVG through headless Chrome — the same engine the figures were designed against — so the PNG shows what a reader sees in the browser. Set <code>SCALE=3</code> for a higher-DPI render. Re-run it after any <code>run</code>, <code>rescore</code> or <code>report</code> that changes a root, or the figures will quietly disagree with the tables they sit beside.</p>
+<p>It shares its palette, ramp, layout and timeout conventions with the harness's own figure code (<code>src/okn_benchmark/figure.py</code>), which is what keeps a comparison figure readable straight after a per-root one.</p>
+<h2><code>build_budget.py</code></h2>
+<p>Re-reads the recorded episodes under a resource budget and writes the section 9 tables to stdout as markdown. It needs no model, no endpoint and no network: the budgets are applied to runs that already exist, so an episode counts only if it was correct <em>and</em> stayed inside the cap.</p>
+<p>uv run python results-cross/build_budget.py</p>
+<p>It <strong>refuses to print</strong> if any correct episode is missing its recorded cost. The section's claim that these numbers are not lower bounds rests on timeout-killed episodes producing no answer and so never entering a numerator; a silent hole would look exactly like a result.</p>
+<p>The tables it prints are three-dimensional — model × arm × budget — which is why the section's two figures are small multiples rather than one pair of axes; see <em>How to read the budget figures</em>.</p>
+<p>The computation lives in <code>okn_benchmark.budget</code> and is tested; this script only declares the table shape. <code>results-ontology/</code> and <code>results-single/</code> have their own, which drop the arm dimension because those corpora have a single condition.</p>
+<h2>How to read the budget figures</h2>
+<p>The grids put one square per attempt, which cannot show a sweep: a budget is a continuous axis, not a condition. The two <code>budget-panels-*</code> figures are that other view. One panel per model, all six sharing a pair of axes so a difference in shape is a difference in the data rather than in the scale. Each line steps up once per correct answer, ordered by what that answer cost, and flattens at that arm's uncapped total — so a point reads <em>at this budget per attempt, this arm would still have got this many right</em>.</p>
+<p>There are two because there are two scarce resources, and the arms rank differently in each: the ablated arm lags badly on endpoint time and hardly at all on tokens, while the KG-not-named arm does the reverse. Section 9 of <a href="SUMMARY.html"><code>SUMMARY.md</code></a> reads them.</p>
+</body>
+</html>

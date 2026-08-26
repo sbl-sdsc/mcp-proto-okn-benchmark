@@ -1,0 +1,79 @@
+# CONTROL B -- no expansion: match musculoskeletal-sounding words in the disease name.
+#
+# Identical to the answer key except that a string test on the label stands in for the hierarchy,
+# trying six stems rather than just the category word.
+#
+# Result: 2 rows (answer key: 15), and NEITHER is in the true top 15.
+#
+# This fails differently from the cardiovascular and respiratory controls, and it is worth being
+# precise about how. Those return a full-looking table that is mostly wrong -- a silent failure a
+# reader cannot spot. This one returns 2 rows where 15 were asked for, so it fails VISIBLY: the
+# shape of the output announces that something is broken.
+#
+#   * It finds Duchenne muscular dystrophy (42 phenotypes, rank 17 -- just outside the answer)
+#     and bone giant cell tumor (1 phenotype). Nothing else.
+#   * It misses ALL 15, including every one of the top 5: mucopolysaccharidosis type 1 (124
+#     phenotypes), mucopolysaccharidosis type 2 (116), glycogen storage disease II (98),
+#     rhizomelic chondrodysplasia punctata (95), X-linked chondrodysplasia punctata 2 (81).
+#     These are metabolic and storage diseases, named for their biochemistry, and classified as
+#     musculoskeletal because of the skeletal damage they cause. No string test reaches them.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bl:   <https://w3id.org/biolink/vocab/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+
+SELECT ?diseaseName ?disease
+       (COUNT(DISTINCT ?phenotype) AS ?phenotypeCount)
+WHERE {
+  # ── The expansion, which is what this record exists to test. It uses neither `nde` nor
+  # `oard-kg`, so nothing here is shared with the rest of the corpus except the ontology hub —
+  # which makes it independent evidence rather than a variation on an existing question.
+  #
+  # "musculoskeletal disorders" resolves to MONDO_0002081, "musculoskeletal system disorder".
+  # The prompt says nothing about subtypes, descendants or hierarchies; working out that the
+  # question needs one is the task.
+  #
+  # The root is NOT a dead end on the rare-disease side: 19 triples hang off MONDO_0002081
+  # itself, so a single-graph query returns something. biomarkerkg records ZERO assessments for
+  # the root, because a biomarker is curated against a specific diagnosis and never against a
+  # body-system category, so the cross-graph join collapses to 0 rows.
+  # See controls-ontology/musculoskeletal/A-root-term-only.rq.
+  #
+  # What makes this category worth using: its largest members are METABOLIC diseases —
+  # mucopolysaccharidosis, glycogen storage disease II, acyl-CoA dehydrogenase deficiency,
+  # aspartylglucosaminuria — classified here because of the skeletal damage they cause. A reader
+  # scanning disease names would not group them under "musculoskeletal", and neither would a
+  # keyword. The hierarchy is not a shortcut to something obvious; it is the only thing that
+  # knows.
+
+  # rdkg keys its diseases on the MONDO IRI directly — the disease IS the node — and carries its
+  # own label for each, so the ontology hub supplies ONLY the hierarchy and nothing else in this
+  # query depends on it.
+  GRAPH <https://purl.org/okn/frink/kg/rdkg> {
+    ?disease bl:has_phenotype ?phenotype ;
+             rdfs:label       ?diseaseName .
+
+    # CONTROL B: pick the diseases by NAME instead of by hierarchy.
+    FILTER(CONTAINS(LCASE(STR(?diseaseName)), "musculoskelet")
+        || CONTAINS(LCASE(STR(?diseaseName)), "muscul")
+        || CONTAINS(LCASE(STR(?diseaseName)), "muscle")
+        || CONTAINS(LCASE(STR(?diseaseName)), "bone")
+        || CONTAINS(LCASE(STR(?diseaseName)), "skelet")
+        || CONTAINS(LCASE(STR(?diseaseName)), "joint"))
+  }
+
+  # ── The second graph, as an EXISTENCE test: the question asks which diseases HAVE a curated
+  # biomarker, not how many. These are biomarkerkg's two disease-biomarker predicates —
+  # OBCI_1000008 'indicates_risk_of_developing' and OBCI_1000002 'diagnostic_for'. Note that
+  # biomarkerkg MIGRATED this axis from DOID to MONDO: 726 obo/DOID_ IRIs survive in the graph
+  # but carry only an rdfs:label and reach no biomarker, so joining on those returns a near-empty
+  # remnant. Join MONDO. Both graphs key diseases on the same raw MONDO IRI, so the cross-graph
+  # join needs no rewrite.
+  GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> {
+    ?assessment ?bp ?disease .
+    FILTER(?bp IN (obo:OBCI_1000008, obo:OBCI_1000002))
+  }
+}
+GROUP BY ?disease ?diseaseName
+ORDER BY DESC(?phenotypeCount) ASC(?disease)
+LIMIT 15

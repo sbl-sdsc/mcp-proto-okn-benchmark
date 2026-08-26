@@ -1,0 +1,27 @@
+#+ summary: Find the human genes linked to the trait type 2 diabetes mellitus and return the top
+#+          10 by descending association weight, the numeric score attached to each gene-to-trait
+#+          association. Return gene symbol, gene IRI, and weight, breaking ties alphabetically by
+#+          gene symbol and then by gene IRI.
+#+ tags:
+#+   - digcfdekg
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dig:  <https://purl.org/okn/frink/kg/digcfdekg/schema/>
+
+SELECT DISTINCT ?geneSymbol ?gene ?weight
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/digcfdekg> {
+    ?trait a dig:Trait ;
+           rdfs:label "type 2 diabetes mellitus" .
+
+    ?stmt rdf:object  ?trait ;
+          rdf:subject ?gene ;
+          dig:weight  ?weight .
+
+    ?gene rdfs:label ?geneSymbol .
+    FILTER(STRSTARTS(STR(?gene), "http://www.ncbi.nlm.nih.gov/gene/"))
+  }
+}
+ORDER BY DESC(?weight) ASC(?geneSymbol) ASC(?gene)
+LIMIT 10

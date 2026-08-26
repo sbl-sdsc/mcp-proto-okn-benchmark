@@ -1,0 +1,25 @@
+#+ summary: Among rare diseases recorded as having mitochondrial inheritance and listing
+#+          sensorineural hearing impairment among their phenotypes, return the 10 with the
+#+          largest number of distinct phenotype terms attached to them. Return disease name,
+#+          that phenotype count, and disease IRI, ordered by descending phenotype count, then
+#+          alphabetically by disease name, then by disease IRI to break ties.
+#+ tags:
+#+   - rdkg
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX bl:   <https://w3id.org/biolink/vocab/>
+
+SELECT ?diseaseName (COUNT(DISTINCT ?phenotype) AS ?phenotypeCount) ?disease
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/rdkg> {
+    ?disease a bl:Disease ;
+             rdfs:label ?diseaseName ;
+             bl:has_mode_of_inheritance obo:HP_0001427 ;
+             bl:has_phenotype obo:HP_0000407 ;
+             bl:has_phenotype ?phenotype .
+  }
+}
+GROUP BY ?disease ?diseaseName
+ORDER BY DESC(?phenotypeCount) ASC(?diseaseName) ASC(?disease)
+LIMIT 10

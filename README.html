@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mcp-proto-okn-benchmark</title>
+<style>
+:root { --ink:#0b0b0b; --muted:#52514e; --rule:#e1e0d9; --surface:#fcfcfb; }
+* { box-sizing: border-box; }
+body { margin:0 auto; padding:40px 24px 80px; max-width:1080px; background:#fff;
+  color:var(--ink); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 1rem; text-wrap:balance; }
+h2 { font-size:1.4rem; margin:3rem 0 .75rem; padding-top:.5rem; }
+h3 { font-size:1.1rem; margin:2rem 0 .5rem; }
+p { margin:0 0 1rem; }
+hr { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+a { color:#1c5cab; }
+code { font:0.9em ui-monospace,Menlo,monospace; background:#f4f3ef;
+  padding:.1em .35em; border-radius:3px; }
+pre { background:#f7f6f2; border:1px solid var(--rule); border-radius:4px;
+  padding:.9rem 1rem; overflow-x:auto; margin:0 0 1.25rem; }
+pre code { background:none; padding:0; font-size:.82rem; line-height:1.5;
+  white-space:pre; }
+figure { margin:1.5rem 0 2rem; }
+figure svg { display:block; border:1px solid var(--rule); border-radius:4px;
+  background:var(--surface); }
+figcaption { color:var(--muted); font-size:.875rem; line-height:1.55; margin-top:.7rem; }
+figcaption p { margin:0 0 .55rem; }
+figcaption p:last-child { margin-bottom:0; }
+blockquote { margin:0 0 1.25rem; padding:.1rem 0 .1rem 1rem;
+  border-left:3px solid var(--rule); color:var(--muted); }
+blockquote p:last-child { margin-bottom:0; }
+table { border-collapse:collapse; margin:0 0 1.5rem; font-size:.9rem;
+  font-variant-numeric:tabular-nums; display:block; overflow-x:auto; }
+th,td { border-bottom:1px solid var(--rule); padding:.45rem .8rem; text-align:left;
+  white-space:nowrap; }
+th { font-weight:600; border-bottom:1.5px solid #c3c2b7; }
+ul { margin:0 0 1rem; padding-left:1.3rem; }
+li { margin:0 0 .4rem; }
+@media print { body { max-width:none; padding:0; } figure { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<h1>mcp-proto-okn-benchmark</h1>
+<p>A benchmark harness for MCP servers over the <a href="https://github.com/frink-okn">Proto-OKN</a> knowledge graphs. It measures how well an agent turns a prose question into a correct SPARQL answer, and how much of that success comes from the server's tooling.</p>
+<p>It is server-agnostic by design: nothing here is specific to one server, and a second one is added by writing a profile. The examples throughout use <a href="https://github.com/sbl-sdsc/mcp-proto-okn"><code>mcp-proto-okn</code></a>, running <strong>locally</strong> over stdio or <strong>remotely</strong> over streamable HTTP.</p>
+<p><strong>Results so far</strong> — published at <strong><a href="https://pwrose.github.io/mcp-proto-okn-benchmark/">pwrose.github.io/mcp-proto-okn-benchmark</a></strong>, where the figures render.</p>
+<p><strong>Three corpora ship in this repo, and each has its own completed three-model study</strong> — Opus 5, Sonnet 5 and Haiku 4.5, three attempts per record, 540 recorded episodes in all. They are meant to be read in this order, because each one is the control for the next.</p>
+<table><thead><tr>
+<th>Study</th>
+<th>Asks</th>
+<th>Episodes</th>
+<th>Corpus</th>
+</tr></thead><tbody>
+<tr><td><a href="results-single/SUMMARY.html"><strong>The single-graph floor</strong></a> (<a href="https://pwrose.github.io/mcp-proto-okn-benchmark/results-single/SUMMARY.html">read it</a>)</td><td>can a model query <strong>one</strong> graph correctly, with nothing in the way?</td><td>108</td><td><a href="benchmarks-single/README.html"><code>benchmarks-single/</code></a></td></tr>
+<tr><td><a href="results-cross/SUMMARY.html"><strong>What the tooling is worth</strong></a> (<a href="https://pwrose.github.io/mcp-proto-okn-benchmark/results-cross/SUMMARY.html">read it</a>)</td><td>how much of a model's success on <strong>cross-graph joins</strong> comes from the server, not the model?</td><td>324</td><td><a href="benchmarks-cross/README.html"><code>benchmarks-cross/</code></a></td></tr>
+<tr><td><a href="results-ontology/SUMMARY.html"><strong>Unprompted ontology expansion</strong></a> (<a href="https://pwrose.github.io/mcp-proto-okn-benchmark/results-ontology/SUMMARY.html">read it</a>)</td><td>does a model walk a <strong>hierarchy</strong> when nobody tells it to?</td><td>108</td><td><a href="benchmarks-ontology/README.html"><code>benchmarks-ontology/</code></a></td></tr>
+</tbody></table>
+<p><strong>The floor comes first because it is what makes the other two readable.</strong> Opus answers 36 of 36 single-graph questions, so every Opus failure recorded in the other two studies is a failure at joining or at expanding a hierarchy — not at reading a schema and writing a query. Haiku, by contrast, already misses 14 of 36 at the floor, which is why its weak ontology score cannot be read as an ontology-specific weakness.</p>
+<p><strong>Only the cross-graph study has an ablation axis.</strong> It runs three tool conditions — the full toolkit with the graph named, the full toolkit with the graph withheld, and six tools withheld at the proxy — which is what lets it price the tooling. The other two run one condition each: adding that axis to a floor measurement would only make the floor harder to read.</p>
+<p>Each study directory holds a <code>SUMMARY.md</code>, the figures behind it, and the scripts that rebuild both from the recorded episodes. Each also holds a <code>QUESTIONS.md</code> reading the same episodes record by record — <a href="results-single/QUESTIONS.html">single</a>, <a href="results-cross/QUESTIONS.html">cross</a>, <a href="results-ontology/QUESTIONS.html">ontology</a> — which is where a question that defeats every model, or one that separates them, is named.</p>
+<p>Every corpus directory has a README explaining what its records test, what makes one hard, and how to add another. The runs behind every number are in <code>runs-{opus,sonnet,haiku}-{single,cross,ontology}/</code>, one directory per model per corpus, each with a generated README of its own.</p>
+<p>Every README here also exists as self-contained HTML beside it — the seven prose ones and the nine generated per-root reports — because GitHub Pages serves a <code>.md</code> file as plain text rather than rendering it. Rebuild after editing a README, or after any <code>run</code>, <code>rescore</code> or <code>report</code> that rewrites a runs root's own:</p>
+<pre><code>uv run python build_readme_html.py            # rewrite all sixteen
+uv run python build_readme_html.py --check    # fail if any is out of date; CI runs this</code></pre>
+<p>Two further scripts serve the manuscript rather than the repository. <code>build_paper_tables.py</code> reads the recorded episodes and prints the paper's tables as markdown, so a number in the manuscript cannot drift from the study it came from. <code>build_paper_doc.py</code> converts a markdown manuscript to HTML and RTF, optionally one file per table, for submission systems and word processors that will not take markdown. The manuscript itself is not kept here.</p>
+<pre><code>uv run python build_paper_tables.py                       # tables, to stdout
+uv run python build_paper_doc.py --tables paper.md        # paper.html, paper.rtf, paper-tableN.rtf</code></pre>
+<h2>Quick start</h2>
+<pre><code>uv sync                                    # no ANTHROPIC_API_KEY needed — see Authentication
+export CORPUS=benchmarks-cross                   # the corpus ships in this repo
+
+uv run okn-benchmark reference --corpus "$CORPUS"          # build ground truth (no model)
+uv run okn-benchmark run --corpus "$CORPUS" --tier cross --tools all-tools --out runs-demo \
+    --profile profiles/mcp-proto-okn.remote.toml \
+    --kg-hint tags --model claude-opus-5 --effort high --repeat 3 --limit 2
+uv run okn-benchmark report runs-demo --markdown runs-demo/README.md</code></pre>
+<p>Every subcommand takes <code>--help</code>. The rest of this file explains the inputs, the flags and what lands on disk.</p>
+<h2>The three inputs</h2>
+<table><thead><tr>
+<th>Input</th>
+<th>Flag</th>
+<th>What it is</th>
+</tr></thead><tbody>
+<tr><td><strong>Corpus</strong></td><td><code>--corpus</code></td><td>A directory of <code>.rq</code> files: the questions and their answer keys</td></tr>
+<tr><td><strong>Profile</strong></td><td><code>--profile</code></td><td>A TOML file saying how to reach the server under test</td></tr>
+<tr><td><strong>Agent</strong></td><td><code>--model</code>, <code>--effort</code></td><td>Which model answers, and at what reasoning effort</td></tr>
+</tbody></table>
+<h2>The corpus</h2>
+<p>A corpus is a directory of <code>.rq</code> files. Each pairs a prose <code>#+ summary:</code> — the <strong>prompt</strong> given to the agent — with a SPARQL query, the <strong>answer key</strong>. Three ship here — <a href="benchmarks-single/README.html"><code>benchmarks-single/</code></a>, <a href="benchmarks-cross/README.html"><code>benchmarks-cross/</code></a> and <a href="benchmarks-ontology/README.html"><code>benchmarks-ontology/</code></a>, twelve records each — and every one of them has a README describing its records. This is one from <code>benchmarks-cross/</code>:</p>
+<pre><code>#+ summary: Among places in New Mexico with a recorded total population of at least 5,000,
+#+          return the 10 with the highest age-adjusted prevalence of chronic obstructive
+#+          pulmonary disease, reported as a percentage. ...
+#+ tags:
+#+   - spoke-okn
+
+PREFIX ...
+SELECT DISTINCT ?placeName ?stateDesc ?prevalence ?population ?place
+WHERE { GRAPH &lt;https://purl.org/okn/frink/kg/spoke-okn&gt; { ... } }
+ORDER BY DESC(?prevalence) ASC(?placeName) ASC(?place)
+LIMIT 10</code></pre>
+<p>The summary never names the knowledge graph — choosing it is half the task. It states every limit and every tie-breaker, so the result set is fully determined by the prose.</p>
+<p><strong>Tiers are discovered, not hardcoded.</strong> A file's tier is whatever follows the last underscore in its name: <code>spoke-okn_hard.rq</code> → <code>hard</code>. Add a <code>spoke-okn_medium.rq</code> and a <code>medium</code> tier exists, with no code change. <code>--tier X</code> filters; omitting it runs everything.</p>
+<p><code>--corpus</code> accepts either a local directory or a git repository:</p>
+<pre><code>--corpus benchmarks-cross                                               # a local directory
+--corpus 'git+https://github.com/user/repo'                       # default branch
+--corpus 'git+https://github.com/user/repo@v2#benchmarks-cross/set1'    # ref and subdirectory</code></pre>
+<p>A git corpus is shallow-cloned into a local cache and reused. Its resolved commit is recorded with the run, so a result stays tied to the exact questions that produced it.</p>
+<p><code>--limit N</code> caps how many questions run — useful for a smoke test before committing to a full sweep.</p>
+<p><code>--exclude PATTERN</code> keeps a question out. The pattern is a glob over the record <strong>id</strong>, so one <code>oard-kg_*</code> covers that question in every tier; the flag is repeatable, and applies before <code>--limit</code> so the cap counts what will actually run.</p>
+<p>Check it against the corpus before spending a sweep on it — <code>corpus list</code> applies the same selection <code>run</code> would, and prints how much of the corpus survives:</p>
+<pre><code>uv run okn-benchmark corpus list --corpus "$CORPUS"                        # what ids exist
+uv run okn-benchmark corpus list --corpus "$CORPUS" --exclude 'oard-kg_*'  # "11 of 12 records"
+uv run okn-benchmark run --corpus "$CORPUS" --exclude 'oard-kg_*' ...</code></pre>
+<p>A pattern matching nothing is an <strong>error</strong>, not a no-op. Its whole purpose is to keep a question out of a run, and a typo would keep nothing out while looking exactly like success — you would find the question in the results afterwards. The same error is how you learn a pattern has gone stale because the corpus moved on: a pattern that matched yesterday and matches nothing today says so, rather than silently excluding nothing.</p>
+<p>Matching is on the id rather than the tag or the tier because ids are the only stable handle: tiers are discovered from filenames and are never named in this package, so a flag that matched on tier would be the one place contradicting that.</p>
+<p>The flag is shared by <code>corpus list</code>, <code>reference</code>, <code>selfcheck</code> and <code>run</code>, so a question can be kept out of ground truth as well as out of the sweep. <code>run</code> records what it dropped in <code>conditions/&lt;name&gt;.json</code>, and <code>report &lt;root&gt;</code> names it beside the counts — a corpus of thirteen with one question withheld is a different claim from a corpus of twelve. The generated markdown leaves it out, so the shareable summary stays about the results; the provenance is in the JSON and in the terminal report. What was excluded is also part of a condition's identity, so a 12-question run cannot silently blend into a 13-question folder.</p>
+<h3>What the agent is actually asked</h3>
+<p>The prompt is the summary, optionally a KG hint, then a fixed suffix — identical in every arm, so no condition is advantaged by its wording:</p>
+<pre><code>&lt;the #+ summary: text&gt;
+
+Use this knowledge graph: spoke-okn.        ← only when --kg-hint tags
+
+Save the results as a csv file, no prose!
+Call the submit_csv tool with the complete result table. Use a header row of
+column names. If nothing satisfies the question, submit the header row on its
+own — an empty result is an answer, and is not the same as not answering. Write
+IRIs in full — the complete IRI, not a prefixed or abbreviated form.</code></pre>
+<p>The assembled text is written to <code>prompt.txt</code> in every attempt directory, so what the agent received is auditable rather than reconstructed from the flags.</p>
+<p>The empty-result sentence is there because <strong>"the answer is the empty set" is a finding and "I could not do this" is a failure</strong>, and an agent needs a way to say the first. Without it, "the complete result table" reads as <em>do not call the tool when there is no table</em> — so an agent that correctly finds nothing submits nothing, and lands in the same bucket as one that timed out. The harness distinguishes them either way (a header-only submission records <code>submitted: true</code> with zero rows; a silent one records <code>submitted: false</code>), but only if the agent knows the move is available. It sits in the shared suffix rather than in the records that can actually return nothing: said to one question it would hint that empty is plausible there, said to every question it singles out none of them.</p>
+<h2>The profile</h2>
+<p>A profile is a small TOML file naming only the transport. Nothing about tools is configured — the proxy discovers the tool list from the server itself, so a server that gains or loses a tool needs no profile edit.</p>
+<p>Remote, over streamable HTTP:</p>
+<pre><code>name = "mcp-proto-okn"
+
+[upstream]
+transport = "http"
+url = "https://apps.okn.us/okn-mcp/mcp"
+# headers = { Authorization = "Bearer ..." }   # optional; omitted from the record</code></pre>
+<p>Local, over stdio:</p>
+<pre><code>name = "mcp-proto-okn"
+
+[upstream]
+transport = "stdio"
+command = "uv"
+args = ["run", "--directory", "~/GitRepositories/mcp-proto-okn", "mcp-proto-okn-unified"]
+# cwd = "..."
+# env = { KEY = "value" }</code></pre>
+<p><code>name</code> is what appears in condition folder names and reports. Profiles live in <code>profiles/</code>, each server as a <code>.local.toml</code> and a <code>.remote.toml</code> — <code>mcp-proto-okn</code> is the one used throughout this file.</p>
+<p>Any <code>headers</code> are omitted from <code>conditions/&lt;name&gt;.json</code> — they may carry credentials, and that file is meant to be shareable.</p>
+<p><code>--profile</code> is required for <code>--tools all-tools</code> and ignored for <code>--tools sparql-only</code>, which has no upstream.</p>
+<p><strong>Check a profile before spending model time:</strong></p>
+<pre><code>uv run okn-benchmark probe --profile profiles/mcp-proto-okn.remote.toml</code></pre>
+<p>It connects, prints the tool count and instruction length, shows what the agent would see at each level, and prints the <code>sparql-only</code> preamble digest — which must match across profiles, since that is what makes <code>sparql-only</code> a shared control.</p>
+<h2>Choosing the model and effort</h2>
+<pre><code>--model claude-opus-5      # exact model id — preferred
+--model opus               # alias; the default, but it moves over time
+--effort high              # low | medium | high | xhigh | max</code></pre>
+<p>Both are passed through to <code>claude -p</code> and recorded with the condition.</p>
+<p><strong>Prefer an exact model id.</strong> <code>opus</code> is an alias that resolves to whatever is current, so a result attributed to it is not reproducible later. The harness records <code>model_resolved</code> from the first episode's own report either way, and the generated report shows the exact id with the alias beside it — but naming the id up front removes the ambiguity entirely.</p>
+<p><code>--effort</code> has no default of its own: omit it and the run takes the CLI's own default, which is what the reports and figures call <strong>default</strong>. Set it explicitly whenever you intend to compare two runs, or the comparison silently spans two effort levels.</p>
+<p>Both fields are part of a condition's identity, so changing either makes <code>run</code> refuse to overwrite an existing condition folder (see <a href="#repeating-and-comparing">Repeating and comparing</a>).</p>
+<h2>What gets measured</h2>
+<p>Two tool levels, so the contribution of the server's tooling can be read off directly:</p>
+<table><thead><tr>
+<th>Tools</th>
+<th>The agent sees</th>
+<th>Server instructions</th>
+</tr></thead><tbody>
+<tr><td><strong><code>sparql-only</code></strong></td><td>A neutral <code>run_sparql</code> plus <code>submit_csv</code>. Its description carries only the calling convention: the federation endpoint, the <code>GRAPH &lt;…/kg/{shortname}&gt;</code> scoping rule, and a bare undescribed list of valid shortnames</td><td>none</td></tr>
+<tr><td><strong><code>all-tools</code></strong></td><td>The server's full toolkit plus <code>submit_csv</code></td><td>forwarded</td></tr>
+</tbody></table>
+<p><strong><code>all-tools</code> − <code>sparql-only</code></strong> is what the server's tools and instructions add over a bare ability to run SPARQL. <code>sparql-only</code> is server-independent, so it is run once <strong>per corpus and tier</strong> and reused as the shared control for every server, rather than re-run for each. That "once" is about the server axis only: <code>--repeat</code> applies to it exactly as to any other condition.</p>
+<p>A second axis — whether the prompt names the target KG (<code>--kg-hint none|tags</code>) — applies to <code>all-tools</code> only, where <code>tags − none</code> is what naming the graph saves. Together those give <strong>three conditions</strong>, not a 2×2:</p>
+<table><thead><tr>
+<th>Condition</th>
+<th><code>--tools</code></th>
+<th><code>--kg-hint</code></th>
+<th></th>
+</tr></thead><tbody>
+<tr><td><code>sparql-only__kg-named</code></td><td><code>sparql-only</code></td><td><code>tags</code></td><td>the control</td></tr>
+<tr><td><code>mcp-proto-okn-all-tools__kg-not-named</code></td><td><code>all-tools</code></td><td><code>none</code></td><td></td></tr>
+<tr><td><code>mcp-proto-okn-all-tools__kg-named</code></td><td><code>all-tools</code></td><td><code>tags</code></td><td></td></tr>
+</tbody></table>
+<p>The control is always given the graph. It has to be handed the list of valid shortnames simply to address the endpoint, and given that list it recognizes the right graph rather than choosing one — so withholding the name there measures name recognition, not graph selection: across 72 recorded episodes the floor's <em>first</em> query hit the target graph 59 times, with no exploratory calls at all. <code>run</code> refuses that combination.</p>
+<h3>Withholding individual tools</h3>
+<p><code>all-tools − sparql-only</code> is an aggregate. It cannot say <em>which</em> tools carried the gain, and routers and crosswalk helpers are the expensive ones to build. <code>--without-tool NAME</code> (repeatable) withholds named tools from an otherwise-full <code>all-tools</code> arm, so the drop is what those tools were worth:</p>
+<pre><code>okn-benchmark run --corpus benchmarks-cross --tier cross --tools all-tools \
+  --profile profiles/mcp-proto-okn.local.toml --kg-hint tags \
+  --without-tool get_schema --without-tool route_query --out runs-opus-cross</code></pre>
+<p>Crossed with the KG-hint axis this gives a four-cell study that needs no floor at all — and that is the point, because the floor cannot sit on both sides of the KG axis:</p>
+<table><thead><tr>
+<th></th>
+<th><code>--kg-hint none</code></th>
+<th><code>--kg-hint tags</code></th>
+</tr></thead><tbody>
+<tr><td><strong>all tools</strong></td><td>✓</td><td>✓</td></tr>
+<tr><td><strong>all tools, minus a named set</strong></td><td>✓</td><td>✓</td></tr>
+</tbody></table>
+<p><code>all tools − ablated</code> is what the withheld tools add; <code>tags − none</code> is what naming the graph saves; and because the axes cross you can also see whether a tool's value depends on the agent already knowing the graph — the question for a router like <code>route_query</code>.</p>
+<p>Three things make the measurement trustworthy:</p>
+<ul>
+<li><strong>Withholding is enforced on both halves of the protocol.</strong> Hiding a tool from <code>tools/list</code> is not enough: the proxy's tools arrive deferred, so the agent finds them through <code>ToolSearch</code> and a remembered name would still be forwarded. A call to a withheld tool is refused at the proxy and never reaches the server.</li>
+<li><strong>The names are checked against the server before anything runs.</strong> A typo would withhold nothing, score like the full toolkit, and report with confidence that the tool was worth zero. Preview an arm with <code>probe --without-tool NAME</code>, which costs no tokens.</li>
+<li><strong>Reaching for a withheld tool is recorded.</strong> The refusal is logged, so the report can say the agent had a use in mind for a tool it did not have — which no score can show.</li>
+</ul>
+<p><code>submit_csv</code> can never be withheld: it is injected after the filter, because an episode with nowhere to put its answer measures nothing.</p>
+<p>Alongside the score, every run records <strong>which tools were actually called</strong> and in what order, how many queries ran (split succeeded/errored), and elapsed time decomposed into server time and agent time. A tool that is never called contributes nothing regardless of the score.</p>
+<h3>Closing a runs root</h3>
+<p>Results are generated as well as recorded: <code>README.md</code> and <code>summary.csv</code> are rewritten by <code>run</code>, <code>report</code> and <code>rescore</code>, and <code>rescore</code> rewrites every <code>result.json</code> in place. Once a set of results is published that is a liability — one mistyped <code>--out</code>, or one change to the report format, silently rewrites them. <code>freeze</code> closes a root:</p>
+<pre><code>okn-benchmark freeze runs-opus-cross --reason "Published; new runs go elsewhere."</code></pre>
+<p><code>run</code> and <code>rescore</code> then refuse it by name, and <code>report</code> reads it without regenerating anything. Unfreezing means deleting the <code>.frozen</code> marker by hand.</p>
+<h2>How it works</h2>
+<pre><code>  runner            `claude -p`, authenticated by your existing Claude Code login
+     │  stdio, --strict-mcp-config
+     ▼
+  proxy             re-exposes a filtered tool set · strips or forwards the server's
+     │              instructions · injects submit_csv · times every call
+     ▼
+  server under test   local: stdio subprocess   ·   remote: streamable HTTP</code></pre>
+<p>The proxy is the ablation surface, for the level and for <code>--without-tool</code> alike — it filters <code>tools/list</code> and refuses <code>tools/call</code>, so a withheld tool is gone rather than merely hidden. It is also why local and remote are interchangeable: the transport choice lives entirely in its upstream connection.</p>
+<h2>The commands</h2>
+<table><thead><tr>
+<th>Command</th>
+<th>Costs model tokens?</th>
+<th>What it does</th>
+</tr></thead><tbody>
+<tr><td><code>corpus list</code></td><td>no</td><td>The records and tiers in a corpus</td></tr>
+<tr><td><code>reference</code></td><td>no</td><td>Runs the answer keys against the federation endpoint and caches the rows</td></tr>
+<tr><td><code>probe</code></td><td>no</td><td>What the agent would see at each level, for one profile</td></tr>
+<tr><td><code>selfcheck</code></td><td>no</td><td>Scores the answer keys against themselves; must be 1.0</td></tr>
+<tr><td><code>run</code></td><td><strong>yes</strong></td><td>One condition over the whole corpus</td></tr>
+<tr><td><code>report</code></td><td>no</td><td>Terminal tables, or a self-explaining markdown summary</td></tr>
+<tr><td><code>rescore</code></td><td>no</td><td>Re-judges recorded answers after a scorer change</td></tr>
+<tr><td><code>freeze</code></td><td>no</td><td>Closes a published runs root to further writes</td></tr>
+<tr><td><code>graphs</code></td><td>no</td><td>The served graph list behind tag validation and the sparql-only floor</td></tr>
+</tbody></table>
+<p>The four free commands catch nearly everything that can go wrong. Run them first.</p>
+<h3>1. Inspect and prepare</h3>
+<pre><code>uv run okn-benchmark corpus list --corpus "$CORPUS"     # what is in it, which tiers
+uv run okn-benchmark reference --corpus "$CORPUS"       # build ground truth
+uv run okn-benchmark selfcheck --corpus "$CORPUS"       # scoring wired correctly?
+uv run okn-benchmark probe --profile profiles/mcp-proto-okn.remote.toml</code></pre>
+<p><code>reference</code> is a prerequisite for <code>run</code> — without cached ground truth there is nothing to score against, and <code>run</code> will tell you so and stop. Re-run it after editing any answer key.</p>
+<h3>2. Run the conditions</h3>
+<p>One invocation runs <strong>one condition</strong> — a tool level crossed with a KG-hint mode — over the whole corpus. <code>--out</code> is the runs <em>root</em>, shared by every condition; the condition's own folder name is derived from the flags, so the label and the settings cannot disagree.</p>
+<p>There is no matrix subcommand: the full matrix for one server is three invocations, and running fewer leaves cells missing from the report rather than failing loudly.</p>
+<p><strong>One root per tier.</strong> A condition's folder name carries the tool level, the server and the KG hint — but <em>not</em> the tier. Two tiers in one root would therefore write to the same <code>conditions/&lt;name&gt;.json</code>; the collision guard catches it and stops the run, and the fix is a separate root. Name it after what it holds:</p>
+<pre><code># The control: a neutral SPARQL tool, no server, no instructions. KG named only —
+# with it unnamed the floor does not select the graph, it reads it off the
+# shortname list, so `run` refuses that combination.
+uv run okn-benchmark run --corpus "$CORPUS" --tier cross --tools sparql-only \
+    --kg-hint tags --out runs-demo \
+    --model claude-opus-5 --effort high --repeat 3
+
+# The server under test, both KG-hint modes.
+for hint in none tags; do
+  uv run okn-benchmark run --corpus "$CORPUS" --tier cross --tools all-tools \
+      --kg-hint "$hint" --out runs-demo \
+      --profile profiles/mcp-proto-okn.remote.toml \
+      --model claude-opus-5 --effort high --repeat 3
+done</code></pre>
+<p>Another tier is the same invocations with <code>--tier X --out runs-X</code>. Each root then gets its own <code>README.md</code> and <code>summary.csv</code>, and cross-tier comparison is done by reading the two — deltas are only ever computed within a corpus and tier, never across.</p>
+<p>The study in <a href="results-cross/SUMMARY.html"><code>results-cross/SUMMARY.md</code></a> drops the floor and uses <code>--without-tool</code> for its third arm instead; see <em>Withholding individual tools</em> for why the floor cannot sit on both sides of the KG-hint axis.</p>
+<p><code>sparql-only</code> is server-independent, so run it <strong>once per root</strong> and reuse it as the control for every server — its condition folder carries no server name, which is what makes the reuse possible. Point a second server at the same <code>--out</code> and the report grows a column against the same control. This is the one axis it is not repeated along; <code>--repeat 3</code> still attempts each of its questions three times, like any other condition.</p>
+<p>Questions run strictly one at a time, and so do attempts. Timings are meaningless under contention, which is why nothing here is parallel.</p>
+<h3>Resuming an interrupted run</h3>
+<p>A condition is only recorded once it finishes: <code>conditions/&lt;name&gt;.json</code> is written at the end, so a sweep killed halfway leaves attempt directories on disk and no condition. <code>--resume</code> picks it up from there.</p>
+<pre><code>uv run okn-benchmark run --corpus "$CORPUS" --tier cross --tools all-tools \
+    --kg-hint tags --out runs-demo --profile profiles/mcp-proto-okn.local.toml \
+    --model claude-opus-5 --effort high --repeat 3 --resume</code></pre>
+<p>Each attempt already recorded under <code>--out</code> is read back off disk instead of being run again; the rest run normally. Reused attempts are marked <code>[resumed]</code> in the output, so a resumed run never reads as a fresh one.</p>
+<p>Reuse is conditional. An attempt is only accepted when its recorded <code>command.txt</code> and <code>prompt.txt</code> match what the invocation would issue, byte for byte — otherwise it is re-run. That is the guard that matters when swapping a profile: pointing <code>--profile</code> at a local checkout instead of the deployment leaves the condition name, the model and the effort all unchanged, so nothing else on disk would notice half the attempts belonging to a different server.</p>
+<p>What makes an attempt resumable is <code>episode.json</code>, written last, holding what the runner itself observed — wall time, exit code, resolved model. An attempt killed mid-episode has no such file and is simply run again. A timeout, by contrast, <em>is</em> a recorded outcome and is reused rather than paid for twice.</p>
+<p>Attempts written before <code>episode.json</code> existed are still honoured, recovered from the agent host's own <code>agent.json</code> and stamped <code>"source": "agent.json"</code> — its <code>duration_ms</code> is the agent's clock and excludes process startup, so a wall time recovered that way is marked rather than passed off as measured.</p>
+<h3>3. Report</h3>
+<pre><code>uv run okn-benchmark report runs-opus-cross                # terminal tables
+uv run okn-benchmark report runs-opus-cross --markdown runs-opus-cross/README.md
+uv run okn-benchmark report runs-opus-cross --markdown -   # markdown to stdout</code></pre>
+<h2>Repeating and comparing</h2>
+<p><code>--repeat N</code> attempts each question N times. One episode cannot tell <em>"cannot do this"</em> from <em>"does this sometimes"</em>; repeats separate them, and the report gains <strong>always exact</strong>, <strong>ever exact</strong> and a flaky count. Under repeats every per-question figure is a per-attempt average.</p>
+<p>A condition's identity is <code>level</code>, <code>kg_hint</code>, <code>server</code>, <code>model</code>, <code>effort</code>, <code>tier</code> and <code>repeat</code>. Two runs differing in any of them would derive the same folder name and silently overwrite, so <code>run</code> refuses and names the first field that disagrees:</p>
+<pre><code>'mcp-proto-okn-all-tools__kg-named' already holds a run with different settings:
+  effort: 'high' -&gt; 'low'
+
+Use --label NAME to keep them apart, or --force to replace.</code></pre>
+<ul>
+<li><code>--label NAME</code> — keep both side by side, e.g. when sweeping effort levels</li>
+<li><code>--force</code> — replace the existing condition</li>
+</ul>
+<h2>Authentication and cost</h2>
+<p>No <code>ANTHROPIC_API_KEY</code> is needed. The runner drives the <code>claude</code> binary already on your <code>PATH</code>, which uses your existing Claude Code login, so <strong>runs consume Claude Code rate limits</strong> rather than API credit.</p>
+<p>Each episode is one <code>claude -p</code> invocation. A sweep is <code>conditions × questions × repeat</code> episodes, run serially — four conditions over 26 questions at <code>--repeat 3</code> is 312 episodes, so start with <code>--limit</code> or a small corpus.</p>
+<p>Two guards on a long run: <code>--agent-timeout</code> (default 900s per episode) and <code>--max-turns</code>.</p>
+<h2>When the server under test fails quietly</h2>
+<p>A tool can report success and put the failure in the payload. The remote <code>get_descendants</code> does exactly this when Ubergraph rate-limits it — <code>isError=false</code>, <code>descendant_count: 0</code>, and an <code>HTTP Error 429</code> in the body — and to every counter that reads as a successful call returning an empty set. An episode derailed by one is then scored as an agent that chose not to expand.</p>
+<p>Two things guard against that:</p>
+<ul>
+<li><strong>Every forwarded call carries a read timeout</strong> — the proxy's <code>--timeout</code>, 120s by default. Unbounded is the MCP client's default and it is the wrong one here: a server that accepts <code>tools/call</code> and then loses the response leaves the session blocked with no way out, so the episode spends the rest of its budget waiting and is filed as an agent timeout. Observed as a 900s episode whose call log stops mid-run after 35s of server time. Bounded, the same thing becomes an ordinary failed tool call the agent can act on.</li>
+<li><strong>A failure hidden in a successful reply is recorded.</strong> Each call in <code>calls.json</code> carries a <code>soft_error</code>, and <code>metrics</code> carries an <code>upstream_soft_errors</code> tally per tool. <code>ok</code> stays what the protocol said, because "the tool failed" and "the tool said it succeeded and failed anyway" are different facts about a server.</li>
+<li><strong>A session that dies quietly is caught too.</strong> The holder task below handles a connection that raises on its way out, but a session can also just stop answering: the transport closes, every call returns "Session terminated", and nothing raises. Three consecutive failed forwarded calls declare the session dead, which needs no guess about which exception a dead transport throws. Any success resets the count, so an intermittently-failing server is never cut off. Observed before this existed: one query hit its read timeout and the next <strong>73 calls</strong> all failed the same way while the agent polled <code>SELECT ?s WHERE { ?s ?p ?o } LIMIT 1</code> waiting for it to recover. With the breaker the same episode ends itself in 190s instead of burning a 480s budget.</li>
+<li><strong>The proxy outlives its upstream.</strong> A session can die mid-episode — the same 429 has taken the whole streamable-HTTP connection down with it. That used to end the proxy process, and with it <code>submit_csv</code>, which is served locally and needs no upstream at all. The connection is now held beside the stdio server: losing it marks the session, is recorded as <code>lost_upstream</code> in <code>metrics</code> (distinct from <code>startup_error</code> — an episode that never had tools is not one that lost them part-way), and every later call fails with a reply saying the connection will not come back and that the answer channel is still open. Without that last part an agent reads the error as transient and retries into a dead socket until its budget runs out.</li>
+</ul>
+<p><code>--strict-upstream-errors</code> goes one step further and relabels such a reply as an error before the agent sees it. The payload is forwarded verbatim either way; only the error flag differs. It is <strong>off by default</strong>, and the default is the honest one — a server that fails softly is a finding about that server, and hiding it behind the proxy would flatter the thing under test. It is part of a condition's identity, so a strict arm and a plain one cannot blend into one folder.</p>
+<h2>Re-scoring instead of re-running</h2>
+<pre><code>uv run okn-benchmark rescore runs-opus-cross</code></pre>
+<p>Everything the scorer needs is already on disk — the submitted <code>answer.csv</code> and the <code>ground_truth</code> beside it — so <code>rescore</code> re-judges without a model, a server or an endpoint, and rewrites <code>result.json</code>, <code>conditions/*.json</code>, both summary CSVs and <code>README.md</code>. It prints every score that moved.</p>
+<p>Use it whenever scoring changes. Re-running instead spends model time to correct arithmetic <em>and</em> produces different episodes, so the thing being compared moves underneath you. Re-scoring holds the episodes fixed and changes only the judgment.</p>
+<p>It does <strong>not</strong> re-run answer keys. If the corpus itself changed, that calls for a new run.</p>
+<h2>When an episode never reaches the tools</h2>
+<p>If the proxy cannot reach the server under test it dies at startup, the agent host registers no tools, and the agent correctly reports that it cannot do the task. That is <strong>not a wrong answer</strong>, and counting it as one attributes a plumbing failure to the server.</p>
+<p>Such an episode is marked <code>blocked</code> and excluded from every rate — but never silently. The run output, the per-question row and the summary CSVs all carry the count and the recorded reason:</p>
+<pre><code>| mcp-proto-okn, all tools · KG named | 2/2 | ✓ | 1.00 | 13.5 | ... | 1 of 3 never reached the tools |</code></pre>
+<p>Blocking requires positive evidence: an episode that submitted an answer is never blocked, and an episode with no metrics at all stays a miss. Guessing from absent evidence would drop real failures out of the denominator, which is the one direction that inflates a score.</p>
+<p>If a whole question is blocked throughout, it reports as measured nothing rather than as a pass or a failure.</p>
+<h2>Scoring</h2>
+<p>Answers are compared by <strong>denotation</strong>, not by SELECT clause: column names and column order are ignored, so a correct answer may name its variables freely.</p>
+<p>Where the answer uses the reference's column names, values are matched column by column. Only where the names differ does a row fall back to the sorted tuple of its values. Sorting is what makes names irrelevant, but it also makes same-typed columns interchangeable — a row reversing <code>source</code> and <code>target</code> sorts identically to the original — and three corpus questions pair columns that way, so sorting is the fallback rather than the rule.</p>
+<p>Two further adjustments make that fair across servers:</p>
+<ul>
+<li><strong>IRI normalization.</strong> Servers serialize IRIs differently — <code>MONDO_0000745</code>, <code>obo/MONDO_0000745</code>, and <code>http://purl.obolibrary.org/obo/MONDO_0000745</code> all occur. IRI-ish cells are reduced to their local name, guarded by a per-question check that the reduction is injective on the reference; if two distinct reference IRIs would collide, that question falls back to strict comparison.</li>
+<li><strong>Numeric tolerance.</strong> Computed decimals (<code>AVG</code>, division) print differently across engines, so non-integral numbers are rounded to a fixed number of significant figures rather than compared as strings — and, because rounding converges only when the target is coarser than <em>both</em> sides, a candidate decimal is additionally snapped onto the reference value it is printing when one lies within a relative tolerance of <code>5e-4</code>. Without that, an agent rendering <code>0.45356</code> for a reference <code>0.453562</code> scores zero for a right answer, and no choice of precision fixes it — rounding an already-5-figure value to 6 figures is a no-op. Snapping is withdrawn for the whole question if the reference's own decimals sit closer together than the tolerance, mirroring the IRI injectivity guard: where the reference cannot separate two values, the scorer must not pretend it can.</li>
+</ul>
+<p>Both strict and normalized scores are reported. The gap between them measures how far the servers' serializations diverge, which is worth seeing rather than hiding.</p>
+<p>Order matters too: the summaries state a total <code>ORDER BY</code> with named tie-breakers, so an order-sensitive exact match is reported alongside the order-insensitive one.</p>
+<h2>Where the results go</h2>
+<p>Results are organized <strong>by question</strong>, so every condition's answer to one question sits beside the expected rows rather than in four sibling directories:</p>
+<pre><code>runs-opus-cross/
+  README.md                          the generated summary, with a table per question
+  summary.csv                        one row per question × condition × attempt
+  conditions/
+    mcp-proto-okn-all-tools__kg-named.json      settings + aggregate, recorded once
+    mcp-proto-okn-all-tools__kg-not-named.json
+
+  spoke-okn_cross_results/
+    ground_truth.csv                 the expected rows, in the shape the agent submits
+    ground_truth.json                endpoint, engine, the answer key and its fingerprint
+    summary.csv                      this question across every condition and attempt
+    mcp-proto-okn-all-tools__kg-named/
+      result.json
+      attempt-1/
+        prompt.txt  answer.csv  calls.json  agent.json  command.txt  episode.json  cwd/
+    mcp-proto-okn-all-tools__kg-not-named/
+      ...</code></pre>
+<p><code>ground_truth.csv</code> is written in the answer key's SELECT order, so it diffs directly against any attempt's <code>answer.csv</code> — a correct answer differs only in the header row.</p>
+<p><code>summary.csv</code> carries one row per <strong>attempt</strong>, not per condition — question, tier, condition, server, tools, kg_hint, attempt, attempts_total, blocked, exact, ordered, f1, queries, tools_called, wall_s, server_s, notes. A question answered 2 of 3 times shows as three rows; averaging it into one is how flakiness hides. Filter on <code>blocked</code> before averaging anything.</p>
+<p>The <code>f1</code> column is partial credit for a near-miss, computed per attempt over the answer's <strong>rows</strong> as a multiset: <code>precision</code> = matching rows ÷ rows the answer returned, <code>recall</code> = matching rows ÷ rows the key returned, <code>F1 = 2PR/(P+R)</code>. A row matches only if it agrees cell for cell, after the same adjustments exactness uses — IRIs by local name where unambiguous, decimals at <code>--precision</code> significant digits within <code>numeric_rel_tol</code>. Column <em>names</em> are ignored unless both sides use the same set, in which case cells are matched column by column. Both sides empty is 1.0; no overlap is 0.0. The <code>f1</code> reported here is the IRI-normalized tier. Any <em>mean</em> F1 in the reports averages a question's attempts first and then the questions, so each question weighs the same.</p>
+<p>Inside an attempt directory:</p>
+<table><thead><tr>
+<th>File</th>
+<th>What it holds</th>
+</tr></thead><tbody>
+<tr><td><code>prompt.txt</code></td><td>Exactly what the agent was asked, suffix included</td></tr>
+<tr><td><code>answer.csv</code></td><td>What it submitted, if it submitted anything</td></tr>
+<tr><td><code>calls.json</code></td><td>Every tool call with timings, plus the derived metrics and any proxy <code>startup_error</code></td></tr>
+<tr><td><code>agent.json</code></td><td>The agent host's own result record, including the model it actually used</td></tr>
+<tr><td><code>command.txt</code></td><td>The <code>claude -p</code> invocation, re-runnable in place</td></tr>
+<tr><td><code>episode.json</code></td><td>What the runner observed — wall time, exit code, resolved model. Written last, so its presence is what <code>--resume</code> reads as "this attempt finished"</td></tr>
+<tr><td><code>cwd/</code></td><td>The empty scratch directory the agent ran in</td></tr>
+</tbody></table>
+<p>The scratch <code>cwd/</code> is deliberately empty: Claude Code's auto-memory and project <code>CLAUDE.md</code> are keyed by working directory, so running there means neither reaches the agent and every episode starts from the same state.</p>
+<p>Two other things are kept out, neither of which <code>--setting-sources ""</code> covers:</p>
+<ul>
+<li><strong>Skills</strong>, via <code>--disable-slash-commands</code>. Skills are not settings, so a personal or plugin skill would reach the agent, and the CLI's own bundled ones are advertised in context on any machine. <code>--bare</code> is no substitute — it states outright that skills still resolve.</li>
+<li><strong>Delegation</strong>, via <code>--disallowed-tools</code>: subagents, workflows, background tasks, cron, messages to other sessions. An episode that answers by spawning something else is not the episode being scored, whatever tools the delegate turns out to have.</li>
+</ul>
+<p><code>ToolSearch</code> is deliberately kept. The proxy's own tools arrive deferred, so it is how the agent reaches <code>run_sparql</code> at all.</p>
+<p>That list is a blocklist, and blocklists rot — it is only as complete as the tool surface on the day it was written. After upgrading <code>claude</code>, run one episode with these exact flags and ask it to name every tool and skill it has. Anything but <code>ToolSearch</code> and <code>mcp__okn__*</code> belongs in <code>DISALLOWED</code>.</p>
+<h2>Reproducibility</h2>
+<p>Every run writes <code>conditions/&lt;name&gt;.json</code> recording the corpus and its git ref, the profile, tool level, KG-hint mode, model, effort, <code>claude --version</code>, the reference endpoint and engine, the <code>sparql-only</code> preamble verbatim, the scoring precision and numeric tolerance, and — for a remote server — the build hash it was serving. A number is attributable to a specific deployment and a specific agent build, not to "the server" in the abstract.</p>
+<p>Ground truth is fingerprinted <strong>per question</strong>: editing an answer key invalidates that question's cached rows and nothing else, so a subsetted run (<code>--tier</code>, <code>--limit</code>) is not falsely reported as stale.</p>
+<p>Exclusions are recorded rather than merely absent. <code>run --exclude</code> writes them to <code>meta.excluded</code>, and <code>report &lt;root&gt;</code> names them beside the counts:</p>
+<pre><code>"excluded": [{"id": "oard-kg_cross", "reason": "excluded by --exclude oard-kg_*"}]</code></pre>
+<p>To drop a question from results that already exist, without re-running: remove its entry from each <code>conditions/&lt;name&gt;.json</code>, add it to that file's <code>meta.excluded</code> by hand in the same shape, and <code>rescore</code> to recompute the aggregates and both CSVs. Only the ids take part in a condition's identity, so a hand-written reason and a <code>--exclude</code> one describe the same run.</p>
+<p><code>command.txt</code> embeds absolute log paths in its <code>--mcp-config</code>, so it re-runs in place.</p>
+<p>Questions run strictly one at a time. Timings are meaningless if anything else is contending for the endpoint.</p>
+<h2>Development</h2>
+<pre><code>uv run ruff check . &amp;&amp; uv run ruff format --check . &amp;&amp; uv run mypy &amp;&amp; uv run pytest</code></pre>
+<p>CI runs three jobs: lint (<code>ruff check</code>, <code>ruff format --check</code>, then <code>mypy</code> over <code>src/okn_benchmark</code>), tests across the supported Python versions, and a guard that <strong>no tier name may appear in code</strong>. Run both ruff commands locally — a formatting-only difference turns CI red on its own.</p>
+<p>That last job is why tiers are discovered from filenames. If <code>"simple"</code> or <code>"hard"</code> were ever written into the source, a corpus introducing a new tier would silently stop working, so it fails the build rather than waiting to be noticed.</p>
+</body>
+</html>

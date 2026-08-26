@@ -1,0 +1,28 @@
+#+ summary: Counting cardiovascular disease together with every condition below it in the subclass
+#+          hierarchy at any depth, list the conditions that dataset records are tagged with as a
+#+          studied health condition, and the number of distinct dataset records tagged with each.
+#+          Return condition name, condition IRI, and dataset count for the top 20 by descending
+#+          dataset count, breaking ties by ascending condition name and then ascending condition
+#+          IRI.
+#+ tags:
+#+   - nde
+#+   - ubergraph
+
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+
+SELECT ?conditionName ?condition (COUNT(DISTINCT ?dataset) AS ?datasetCount)
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {
+    ?condition rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0004995> .
+  }
+  GRAPH <https://purl.org/okn/frink/kg/nde> {
+    ?dataset a schema:Dataset ;
+             schema:healthCondition ?condition .
+
+    ?condition schema:name ?conditionName .
+  }
+}
+GROUP BY ?condition ?conditionName
+ORDER BY DESC(?datasetCount) ASC(?conditionName) ASC(?condition)
+LIMIT 20

@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_single",
+  "wall_s": 65.69,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the top 10 differentially expressed genes (adjusted p ≤ 0.05) from the OSD-244 assay comparing Space Flight vs. Ground Control with matching secondary factors (assay OSD-244-57da8b7ca3c3b4af08d72a00029a2c70), ordered by descending log2 fold change.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

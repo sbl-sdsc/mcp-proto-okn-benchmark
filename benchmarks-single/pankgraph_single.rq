@@ -1,0 +1,30 @@
+#+ summary: Find the genes recorded as up-regulated in type 1 diabetes in pancreatic beta cells
+#+          whose adjusted p-value is at or below 0.05. Return gene symbol, gene IRI, log2 fold
+#+          change, and adjusted p-value for the top 10 by descending log2 fold change, breaking
+#+          ties by gene symbol and then by gene IRI.
+#+ tags:
+#+   - pankgraph
+
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX biolink: <https://w3id.org/biolink/vocab/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX pk:      <https://purl.org/okn/frink/kg/pankgraph/schema/>
+
+SELECT DISTINCT ?symbol ?gene ?log2fc ?adj_p
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {
+    ?stmt rdf:predicate           biolink:expressed_in ;
+          rdf:subject             ?gene ;
+          rdf:object              obo:CL_0000169 ;
+          pk:UpOrDownRegulation   "Upregulated in T1D" ;
+          pk:Log2FoldChange       ?log2fc ;
+          pk:Adjusted_P_value     ?adj_p .
+
+    ?gene rdfs:label ?symbol .
+
+    FILTER(?adj_p <= 0.05)
+  }
+}
+ORDER BY DESC(?log2fc) ASC(?symbol) ASC(?gene)
+LIMIT 10

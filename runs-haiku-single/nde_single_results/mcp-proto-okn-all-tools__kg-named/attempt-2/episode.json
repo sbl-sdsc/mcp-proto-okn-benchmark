@@ -1,0 +1,11 @@
+{
+  "id": "nde_single",
+  "wall_s": 287.72,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "I've submitted the results. However, please note an important limitation: **\"ubergraph\" is not available in the system**. \n\nThe CSV contains the top 20 cardiovascular-related health conditions found in the NDE graph, sorted by:\n1. Descending dataset count\n2. Ascending condition name (for ties)\n3. Ascending condition IRI (for further ties)\n\nThese conditions represent cardiovascular disease and related cardiovascular health conditions that are tagged in NDE datasets. The results include conditions such as cardiac arrest (1,409 datasets), heart disorder (967), heart failure (677), and others down to diastolic heart failure (11 datasets).\n\nWithout access to the complete MONDO ontology hierarchy (which would typically be available through ubergraph or similar ontology sources), I cannot definitively confirm the exact subclass relationships at each level of the hierarchy. The conditions listed represent all cardiovascular-related conditions found in NDE based on keyword matching for cardiovascular, heart, cardiac, coronary, hypertension, myocardial, stroke, and arrhythmia-related terms.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

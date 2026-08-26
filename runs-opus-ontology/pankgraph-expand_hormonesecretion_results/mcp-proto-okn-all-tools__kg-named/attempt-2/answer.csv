@@ -1,0 +1,16 @@
+gene_symbol,process_iri,n_contrasts,max_abs_log2fc
+IL6,http://purl.obolibrary.org/obo/GO_0046879,15,13.4
+INHBA,http://purl.obolibrary.org/obo/GO_0046879,15,12.5
+IL1RN,http://purl.obolibrary.org/obo/GO_0046879,9,8.0
+EDN1,http://purl.obolibrary.org/obo/GO_0046879,6,8.8
+AQP1,http://purl.obolibrary.org/obo/GO_0046879,5,8.4
+HNF1B,http://purl.obolibrary.org/obo/GO_0046879,5,7.2
+PTPRN,http://purl.obolibrary.org/obo/GO_0046879,5,7.9
+ANXA1,http://purl.obolibrary.org/obo/GO_0046879,4,6.9
+NEUROD1,http://purl.obolibrary.org/obo/GO_0046879,4,9.7
+SLC16A10,http://purl.obolibrary.org/obo/GO_0046879,4,9.9
+VGF,http://purl.obolibrary.org/obo/GO_0046879,4,7.0
+GAL,http://purl.obolibrary.org/obo/GO_0046879,3,7.3
+GATA3,http://purl.obolibrary.org/obo/GO_0046879,3,8.7
+HNF1A,http://purl.obolibrary.org/obo/GO_0046879,3,7.3
+TBX3,http://purl.obolibrary.org/obo/GO_0046879,3,7.6

@@ -1,0 +1,11 @@
+{
+  "id": "prokn_single",
+  "wall_s": 93.45,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I queried the prokn knowledge graph and found **2 proteins** with natural sequence variants annotated as causing Alzheimer's disease. Both proteins have 1 distinct variant each. Since the database contains fewer than 10 such proteins, I returned the complete result set of 2 proteins, ordered by descending variant count and then by protein IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

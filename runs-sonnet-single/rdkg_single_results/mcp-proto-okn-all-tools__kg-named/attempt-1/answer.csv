@@ -1,0 +1,11 @@
+disease_name,phenotype_count,disease_iri
+mitochondrial complex I deficiency,254,http://purl.obolibrary.org/obo/MONDO_0100133
+mitochondrial complex III deficiency,203,http://purl.obolibrary.org/obo/MONDO_0015448
+cytochrome-c oxidase deficiency disease,201,http://purl.obolibrary.org/obo/MONDO_0009068
+retinitis pigmentosa,176,https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c0f02cd08e75ece4
+familial isolated dilated cardiomyopathy,123,http://purl.obolibrary.org/obo/MONDO_0015470
+Leigh syndrome,117,http://purl.obolibrary.org/obo/MONDO_0009723
+MELAS syndrome,103,http://purl.obolibrary.org/obo/MONDO_0010789
+"mitochondrial DNA depletion syndrome, encephalomyopathic form with methylmalonic aciduria",59,http://purl.obolibrary.org/obo/MONDO_0012791
+maternally-inherited Leigh syndrome,57,http://purl.obolibrary.org/obo/MONDO_0016814
+mitochondrial myopathy with diabetes,51,http://purl.obolibrary.org/obo/MONDO_0010773

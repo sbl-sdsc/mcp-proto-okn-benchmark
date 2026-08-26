@@ -1,0 +1,189 @@
+{
+  "calls": [
+    {
+      "name": "get_schema",
+      "args": "{\"graph_name\": \"digcfdekg\"}",
+      "duration_s": 0.399,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"digcfdekg\",\n  \"schema\": {\n    \"classes\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\"\n      ],\n      \"data\": [\n        [\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"Statement\",\n          \"A reified RDF statement (subject-predicate-object) representing one association edge and carrying its probability weight, score type, edge type, and provenance (source and generating method).\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Factor\",\n          \"Factor\",\n          \"A latent factor (about 4,000) learned by the EAGGL method that models a disease mechanism shared across genes, gene sets, and traits.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Gene\",\n          \"Gene\",\n          \"A human gene, identified by its NCBI (Entrez) Gene identifier. About 20,000 genes are represented.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneFactorAssociation\",\n          \"GeneFactorAssociation\",\n          \"A reified association linking a gene to a latent factor (disease mechanism).\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneInGeneSetAssociation\",\n          \"GeneInGeneSetAssociation\",\n          \"A reified association recording membership of a gene in a gene set.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet\",\n          \"GeneSet\",\n          \"A set of genes derived from a CFDE data-generation program dataset, used as a unit of evidence that links genes to traits.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSetFactorAssociation\",\n          \"GeneSetFactorAssociation\",\n          \"A reified association linking a gene set to a latent factor.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSetTraitAssociation\",\n          \"GeneSetTraitAssociation\",\n          \"A reified association linking a gene set to a trait it predicts.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneTraitAssociation\",\n          \"GeneTraitAssociation\",\n          \"A reified association linking a gene to a trait, annotated with a probability weight, score type, and generating method.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GenerationMethod\",\n          \"GenerationMethod\",\n          \"A computational method used to infer associations in the graph, namely PIGEAN or EAGGL.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/ScoreType\",\n          \"ScoreType\",\n          \"The type of statistical score reported for an association, such as the PIGEAN combined score.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Trait\",\n          \"Trait\",\n          \"A human trait, disease, or phenotype endpoint (about 7,000), identified using ontologies such as Orphanet, EFO, MONDO, and HPO.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/TraitFactorAssociation\",\n          \"TraitFactorAssociation\",\n          \"A reified association linking a trait to a latent factor that models its mechanism.\",\n          \"Class\"\n        ]\n      ],\n      \"count\": 13\n    },\n    \"predicates\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"source_class\",\n        \"target_class\",\n        \"has_edge_properties\"\n      ],\n      \"data\": [\n        [\n          \"http://purl.org/dc/terms/source\",\n          \"source\",\n          \"The data source or method from which the association was derived (e.g. PIGEAN, EAGGL).\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n          \"object\",\n          \"The entity in the object position of a reified association.\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Trait|https://purl.org/okn/frink/kg/digcfdekg/schema/Factor|https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet\",\n          false\n        ],\n        [\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate\",\n          \"predicate\",\n          \"The relationship type (object property) asserted by a reified association.\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",\n          \"subject\",\n          \"The entity in the subject position of a reified association.\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Gene|https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet|https://purl.org/okn/frink/kg/digcfdekg/schema/Trait\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2000/01/rdf-schema#label\",\n          \"label\",\n          \"A human-readable label for an entity.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Gene|https://purl.org/okn/frink/kg/digcfdekg/schema/Trait|https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet|https://purl.org/okn/frink/kg/digcfdekg/schema/Factor|https://purl.org/okn/frink/kg/digcfdekg/schema/GenerationMethod|https://purl.org/okn/frink/kg/digcfdekg/schema/ScoreType\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/ns/prov#wasGeneratedBy\",\n          \"was generated by\",\n          \"The generation method (PIGEAN or EAGGL) that produced the association.\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GenerationMethod\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/edgeType\",\n          \"edgeType\",\n          \"A string describing the type of edge represented by the association (e.g. Gene_to_Trait).\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\n          \"Gene_in_GeneSet\",\n          \"Links a gene to a gene set it belongs to.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Gene\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneSetToFactor\",\n          \"GeneSet_to_Factor\",\n          \"Links a gene set to a latent factor.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Factor\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneSetToTrait\",\n          \"GeneSet_to_Trait\",\n          \"Links a gene set to a human trait it predicts.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Trait\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneToFactor\",\n          \"Gene_to_Factor\",\n          \"Links a gene to a latent factor (disease mechanism) it contributes to.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Gene\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Factor\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneToTrait\",\n          \"Gene_to_Trait\",\n          \"Links a gene to a human trait it is inferred to be relevant to.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Gene\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Trait\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/originalLabel\",\n          \"originalLabel\",\n          \"The original source label for a trait, before normalization to an ontology identifier.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Trait\",\n          \"\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/scoreType\",\n          \"scoreType\",\n          \"The type of statistical score reported for the association.\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/ScoreType\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/traitToFactor\",\n          \"Trait_to_Factor\",\n          \"Links a trait to a latent factor that models its mechanism.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Trait\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Factor\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/weight\",\n          \"weight\",\n          \"The probability or score of the association (a numeric value).\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"\",\n          false\n        ]\n      ],\n      \"count\": 16\n    },\n    \"edge_properties\": {},\n    \"node_properties\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"class\"\n      ],\n      \"data\": [],\n      \"count\": 0\n    }\n  }\n}",
+      "result_chars": 10000,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"graph_name\": \"digcfdekg\", \"query_string\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX sch: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?geneLabel ?weight WHERE {\\n  ?stmt rdf:predicate sch:geneToTrait ;\\n        rdf:subject ?gene ;\\n        rdf:object ?trait ;\\n        sch:weight ?weight .\\n  ?trait rdfs:label ?traitLabel .\\n  FILTER(LCASE(STR(?traitLabel)) = \\\"type 2 diabetes mellitus\\\")\\n  OPTIONAL { ?gene rdfs:label ?geneLabel }\\n}\\nORDER BY DESC(?weight)\\nLIMIT 20\\n\"}",
+      "duration_s": 30.163,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"digcfdekg\",\n  \"error\": \"Query execution failed: HTTP Error 429: Too Many Requests\",\n  \"query\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX sch: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?geneLabel ?weight FROM <https://purl.org/okn/frink/kg/digcfdekg>\\nWHERE {\\n  ?stmt rdf:predicate sch:geneToTrait ;\\n        rdf:subject ?gene ;\\n        rdf:object ?trait ;\\n        sch:weight ?weight .\\n  ?trait rdfs:label ?traitLabel .\\n  FILTER(LCASE(STR(?traitLabel)) = \\\"type 2 diabetes mellitus\\\")\\n  OPTIONAL { ?gene rdfs:label ?geneLabel }\\n}\\nORDER BY DESC(?weight)\\nLIMIT 20\\n\"\n}",
+      "result_chars": 696,
+      "redacted": [],
+      "soft_error": "Query execution failed: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "name": "query",
+      "args": "{\"graph_name\": \"digcfdekg\", \"query_string\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX sch: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?geneLabel ?weight WHERE {\\n  ?stmt rdf:predicate sch:geneToTrait ;\\n        rdf:subject ?gene ;\\n        rdf:object ?trait ;\\n        sch:weight ?weight .\\n  ?trait rdfs:label ?traitLabel .\\n  FILTER(LCASE(STR(?traitLabel)) = \\\"type 2 diabetes mellitus\\\")\\n  OPTIONAL { ?gene rdfs:label ?geneLabel }\\n}\\nORDER BY DESC(?weight)\\nLIMIT 20\\n\"}",
+      "duration_s": 30.157,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"digcfdekg\",\n  \"error\": \"Query execution failed: HTTP Error 429: Too Many Requests\",\n  \"query\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX sch: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?geneLabel ?weight FROM <https://purl.org/okn/frink/kg/digcfdekg>\\nWHERE {\\n  ?stmt rdf:predicate sch:geneToTrait ;\\n        rdf:subject ?gene ;\\n        rdf:object ?trait ;\\n        sch:weight ?weight .\\n  ?trait rdfs:label ?traitLabel .\\n  FILTER(LCASE(STR(?traitLabel)) = \\\"type 2 diabetes mellitus\\\")\\n  OPTIONAL { ?gene rdfs:label ?geneLabel }\\n}\\nORDER BY DESC(?weight)\\nLIMIT 20\\n\"\n}",
+      "result_chars": 696,
+      "redacted": [],
+      "soft_error": "Query execution failed: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "name": "query",
+      "args": "{\"graph_name\": \"digcfdekg\", \"query_string\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX sch: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?geneLabel ?weight WHERE {\\n  ?stmt rdf:predicate sch:geneToTrait ;\\n        rdf:subject ?gene ;\\n        rdf:object ?trait ;\\n        sch:weight ?weight .\\n  ?trait rdfs:label ?traitLabel .\\n  FILTER(LCASE(STR(?traitLabel)) = \\\"type 2 diabetes mellitus\\\")\\n  OPTIONAL { ?gene rdfs:label ?geneLabel }\\n}\\nORDER BY DESC(?weight)\\nLIMIT 20\\n\"}",
+      "duration_s": 30.166,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"digcfdekg\",\n  \"error\": \"Query execution failed: HTTP Error 429: Too Many Requests\",\n  \"query\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX sch: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?geneLabel ?weight FROM <https://purl.org/okn/frink/kg/digcfdekg>\\nWHERE {\\n  ?stmt rdf:predicate sch:geneToTrait ;\\n        rdf:subject ?gene ;\\n        rdf:object ?trait ;\\n        sch:weight ?weight .\\n  ?trait rdfs:label ?traitLabel .\\n  FILTER(LCASE(STR(?traitLabel)) = \\\"type 2 diabetes mellitus\\\")\\n  OPTIONAL { ?gene rdfs:label ?geneLabel }\\n}\\nORDER BY DESC(?weight)\\nLIMIT 20\\n\"\n}",
+      "result_chars": 696,
+      "redacted": [],
+      "soft_error": "Query execution failed: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "name": "query",
+      "args": "{\"graph_name\": \"digcfdekg\", \"query_string\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX sch: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?geneLabel ?weight WHERE {\\n  ?stmt rdf:predicate sch:geneToTrait ;\\n        rdf:subject ?gene ;\\n        rdf:object ?trait ;\\n        sch:weight ?weight .\\n  ?trait rdfs:label ?traitLabel .\\n  FILTER(LCASE(STR(?traitLabel)) = \\\"type 2 diabetes mellitus\\\")\\n  OPTIONAL { ?gene rdfs:label ?geneLabel }\\n}\\nORDER BY DESC(?weight)\\nLIMIT 20\\n\"}",
+      "duration_s": 30.165,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"digcfdekg\",\n  \"error\": \"Query execution failed: HTTP Error 429: Too Many Requests\",\n  \"query\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX sch: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?geneLabel ?weight FROM <https://purl.org/okn/frink/kg/digcfdekg>\\nWHERE {\\n  ?stmt rdf:predicate sch:geneToTrait ;\\n        rdf:subject ?gene ;\\n        rdf:object ?trait ;\\n        sch:weight ?weight .\\n  ?trait rdfs:label ?traitLabel .\\n  FILTER(LCASE(STR(?traitLabel)) = \\\"type 2 diabetes mellitus\\\")\\n  OPTIONAL { ?gene rdfs:label ?geneLabel }\\n}\\nORDER BY DESC(?weight)\\nLIMIT 20\\n\"\n}",
+      "result_chars": 696,
+      "redacted": [],
+      "soft_error": "Query execution failed: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "name": "query",
+      "args": "{\"graph_name\": \"digcfdekg\", \"query_string\": \"SELECT (COUNT(*) as ?c) WHERE {?s ?p ?o} LIMIT 1\"}",
+      "duration_s": 30.193,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"digcfdekg\",\n  \"error\": \"Query execution failed: HTTP Error 429: Too Many Requests\\n\\n⚠️  Query uses LIMIT 1 without ORDER BY. This returns arbitrary results, not the 'top N'. Consider adding: \",\n  \"query\": \"SELECT (COUNT(*) as ?c) FROM <https://purl.org/okn/frink/kg/digcfdekg>\\nWHERE {?s ?p ?o} LIMIT 1\"\n}",
+      "result_chars": 325,
+      "redacted": [],
+      "soft_error": "Query execution failed: HTTP Error 429: Too Many Requests\\n\\n⚠️  Query uses LIMIT 1 without ORDER BY. This returns arbitrary results, not the 'top N'. Consider adding: "
+    },
+    {
+      "name": "query",
+      "args": "{\"graph_name\": \"digcfdekg\", \"query_string\": \"SELECT (COUNT(*) as ?c) WHERE {?s ?p ?o}\"}",
+      "duration_s": 29.199,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"graph_name\": \"digcfdekg\",\n  \"columns\": [\n    \"c\"\n  ],\n  \"data\": [\n    [\n      \"330535806\"\n    ]\n  ],\n  \"count\": 1\n}",
+      "result_chars": 120,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"graph_name\": \"digcfdekg\", \"query_string\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX sch: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?geneLabel ?weight WHERE {\\n  ?stmt rdf:predicate sch:geneToTrait ;\\n        rdf:subject ?gene ;\\n        rdf:object ?trait ;\\n        sch:weight ?weight .\\n  ?trait rdfs:label ?traitLabel .\\n  FILTER(LCASE(STR(?traitLabel)) = \\\"type 2 diabetes mellitus\\\")\\n  OPTIONAL { ?gene rdfs:label ?geneLabel }\\n}\\nORDER BY DESC(?weight)\\nLIMIT 20\\n\"}",
+      "duration_s": 30.166,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"digcfdekg\",\n  \"error\": \"Query execution failed: HTTP Error 429: Too Many Requests\",\n  \"query\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX sch: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?geneLabel ?weight FROM <https://purl.org/okn/frink/kg/digcfdekg>\\nWHERE {\\n  ?stmt rdf:predicate sch:geneToTrait ;\\n        rdf:subject ?gene ;\\n        rdf:object ?trait ;\\n        sch:weight ?weight .\\n  ?trait rdfs:label ?traitLabel .\\n  FILTER(LCASE(STR(?traitLabel)) = \\\"type 2 diabetes mellitus\\\")\\n  OPTIONAL { ?gene rdfs:label ?geneLabel }\\n}\\nORDER BY DESC(?weight)\\nLIMIT 20\\n\"\n}",
+      "result_chars": 696,
+      "redacted": [],
+      "soft_error": "Query execution failed: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "name": "query",
+      "args": "{\"graph_name\": \"digcfdekg\", \"query_string\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX sch: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?trait ?traitLabel WHERE {\\n  ?trait a sch:Trait ; rdfs:label ?traitLabel .\\n  FILTER(LCASE(STR(?traitLabel)) = \\\"type 2 diabetes mellitus\\\")\\n}\\n\"}",
+      "duration_s": 0.455,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"graph_name\": \"digcfdekg\",\n  \"columns\": [\n    \"trait\",\n    \"traitLabel\"\n  ],\n  \"data\": [\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0005148\",\n      \"type 2 diabetes mellitus\"\n    ]\n  ],\n  \"count\": 1\n}",
+      "result_chars": 211,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"graph_name\": \"digcfdekg\", \"query_string\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX sch: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?geneLabel ?weight WHERE {\\n  ?stmt rdf:predicate sch:geneToTrait ;\\n        rdf:subject ?gene ;\\n        rdf:object <http://purl.obolibrary.org/obo/MONDO_0005148> ;\\n        sch:weight ?weight .\\n  OPTIONAL { ?gene rdfs:label ?geneLabel }\\n}\\nORDER BY DESC(?weight)\\nLIMIT 20\\n\"}",
+      "duration_s": 1.622,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"graph_name\": \"digcfdekg\",\n  \"columns\": [\n    \"gene\",\n    \"geneLabel\",\n    \"weight\"\n  ],\n  \"data\": [\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/3630\",\n      \"INS\",\n      \"10.3\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/3952\",\n      \"LEP\",\n      \"9.77\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/2645\",\n      \"GCK\",\n      \"9.73\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/2646\",\n      \"GCKR\",\n      \"8.97\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/7466\",\n      \"WFS1\",\n      \"8.62\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/6927\",\n      \"HNF1A\",\n      \"8.6\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/2696\",\n      \"GIPR\",\n      \"8.34\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/3667\",\n      \"IRS1\",\n      \"8.29\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/6514\",\n      \"SLC2A2\",\n      \"8.18\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/3767\",\n      \"KCNJ11\",\n      \"8.13\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/5468\",\n      \"PPARG\",\n      \"8.06\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/1050\",\n      \"CEBPA\",\n      \"7.91\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/6934\",\n      \"TCF7L2\",\n      \"7.85\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/169026\",\n      \"SLC30A8\",\n      \"7.67\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/3172\",\n      \"HNF4A\",\n      \"7.54\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/5728\",\n      \"PTEN\",\n      \"7.37\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/2740\",\n      \"GLP1R\",\n      \"7.32\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/79068\",\n      \"FTO\",\n      \"6.92\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/6928\",\n      \"HNF1B\",\n      \"6.9\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/54901\",\n      \"CDKAL1\",\n      \"6.55\"\n    ]\n  ],\n  \"count\": 20,\n  \"ontology_expansion\": {\n    \"expanded\": true,\n    \"original_uris\": [\n      \"http://purl.obolibrary.org/obo/MONDO_0005148\"\n    ],\n    \"expanded_uris\": {\n      \"http://purl.obolibrary.org/obo/MONDO_0005148\": 7\n    },\n    \"total_concepts\": 7,\n    \"batched\": false,\n    \"num_batches\": 1,\n    \"max_values_per_batch\": 20\n  }\n}",
+      "result_chars": 2201,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"digcfdekg\", \"query_string\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX sch: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?geneLabel ?weight WHERE {\\n  ?stmt rdf:predicate sch:geneToTrait ;\\n        rdf:subject ?gene ;\\n        rdf:object <http://purl.obolibrary.org/obo/MONDO_0005148> ;\\n        sch:weight ?weight .\\n  OPTIONAL { ?gene rdfs:label ?geneLabel }\\n}\\nORDER BY DESC(?weight)\\nLIMIT 20\\n\"}",
+      "duration_s": 0.993,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"graph_name\": \"digcfdekg\",\n  \"columns\": [\n    \"gene\",\n    \"geneLabel\",\n    \"weight\"\n  ],\n  \"data\": [\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/3630\",\n      \"INS\",\n      \"10.3\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/3952\",\n      \"LEP\",\n      \"9.77\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/2645\",\n      \"GCK\",\n      \"9.73\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/2646\",\n      \"GCKR\",\n      \"8.97\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/7466\",\n      \"WFS1\",\n      \"8.62\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/6927\",\n      \"HNF1A\",\n      \"8.6\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/2696\",\n      \"GIPR\",\n      \"8.34\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/3667\",\n      \"IRS1\",\n      \"8.29\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/6514\",\n      \"SLC2A2\",\n      \"8.18\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/3767\",\n      \"KCNJ11\",\n      \"8.13\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/5468\",\n      \"PPARG\",\n      \"8.06\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/1050\",\n      \"CEBPA\",\n      \"7.91\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/6934\",\n      \"TCF7L2\",\n      \"7.85\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/169026\",\n      \"SLC30A8\",\n      \"7.67\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/3172\",\n      \"HNF4A\",\n      \"7.54\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/5728\",\n      \"PTEN\",\n      \"7.37\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/2740\",\n      \"GLP1R\",\n      \"7.32\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/79068\",\n      \"FTO\",\n      \"6.92\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/6928\",\n      \"HNF1B\",\n      \"6.9\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/54901\",\n      \"CDKAL1\",\n      \"6.55\"\n    ]\n  ],\n  \"count\": 20\n}",
+      "result_chars": 1879,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "509 chars of CSV",
+      "duration_s": 0.002,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_schema",
+      "query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_schema": 1,
+      "query": 10,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_schema",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "query",
+      "submit_csv"
+    ],
+    "total_calls": 12,
+    "queries_run": 10,
+    "queries_ok": 10,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {
+      "query": 6
+    },
+    "server_time_s": 213.68,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

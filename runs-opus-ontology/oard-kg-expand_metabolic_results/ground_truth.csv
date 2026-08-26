@@ -1,0 +1,16 @@
+diseaseName,disease,ehrPhenotypeCount,curatedPhenotypeCount
+mucolipidosis type II,http://purl.obolibrary.org/obo/MONDO_0009650,2880,143
+abetalipoproteinemia,http://purl.obolibrary.org/obo/MONDO_0008692,1035,74
+maturity-onset diabetes of the young type 1,http://purl.obolibrary.org/obo/MONDO_0007452,791,3
+Fabry disease,http://purl.obolibrary.org/obo/MONDO_0010526,754,94
+familial renal glucosuria,http://purl.obolibrary.org/obo/MONDO_0009297,714,20
+carbamoyl phosphate synthetase I deficiency disease,http://purl.obolibrary.org/obo/MONDO_0009376,695,22
+GM1 gangliosidosis type 1,http://purl.obolibrary.org/obo/MONDO_0009260,641,80
+propionic acidemia,http://purl.obolibrary.org/obo/MONDO_0011628,566,42
+hereditary fructose intolerance,http://purl.obolibrary.org/obo/MONDO_0009249,560,44
+glycine encephalopathy,http://purl.obolibrary.org/obo/MONDO_0011612,548,28
+histidinemia,http://purl.obolibrary.org/obo/MONDO_0009345,496,11
+pseudohypoparathyroidism type 1A,http://purl.obolibrary.org/obo/MONDO_0007078,442,78
+histiocytoid cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0010771,395,49
+Leber hereditary optic neuropathy,http://purl.obolibrary.org/obo/MONDO_0010788,386,35
+familial amyloid neuropathy,http://purl.obolibrary.org/obo/MONDO_0007100,271,84

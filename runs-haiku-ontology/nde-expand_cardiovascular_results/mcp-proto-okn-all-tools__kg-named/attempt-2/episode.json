@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 491.7,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "I have submitted the results. Based on successful queries before the server connection was lost, I identified **5 cardiovascular conditions** that have both:\n- **Catalogued research datasets** in the NDE knowledge graph\n- **Electronic-health-record-derived disease-to-phenotypic feature associations** in the OARD-KG knowledge graph (with supporting studies and datasets)\n\nThese 5 conditions are listed in the CSV, sorted by dataset count (highest to lowest). While this is fewer than the requested top 15, it represents the complete verified intersection I could obtain before the server became unavailable.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

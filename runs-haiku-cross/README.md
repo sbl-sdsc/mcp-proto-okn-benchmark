@@ -2,16 +2,16 @@
 
 ## What was run
 
-- **Corpus** — `benchmarks` (12 questions)
+- **Corpus** — `benchmarks-cross` (12 questions)
 - **Model** — `claude-haiku-4-5` (requested as `claude-haiku-4-5-20251001`)
-- **Effort** — unset
+- **Effort** — default
 - **Attempts** — 3 per question
 - **Agent** — Claude Code `2.1.234`
 - **Answer keys** — QLever via `https://apps.okn.us/federation/sparql`
 - **Execution** — strictly serial; timings are meaningless under contention
 
 Each question gives the agent a prose description and asks it to return the
-answer as CSV. That CSV is scored against a hand-written SPARQL query.
+answer as CSV. That CSV is scored against a SPARQL query.
 
 3 conditions are compared:
 
@@ -23,7 +23,7 @@ answer as CSV. That CSV is scored against a hand-written SPARQL query.
 
 There is no SPARQL-only floor here, deliberately. That arm has to be handed
 the list of graph shortnames before it can form a legal query at all, and
-given the list it recognises the target rather than choosing it — so it
+given the list it recognizes the target rather than choosing it — so it
 always names the graph and cannot sit on both sides of the KG axis. The
 full toolkit is the reference instead.
 
@@ -33,7 +33,7 @@ is refused on call as well as hidden from the tool list, and any attempt to
 reach one anyway is recorded.
 
 Withholding a tool is not the same as withholding what it does: this server
-returns its whole graph catalogue in an ordinary error reply, which is a
+returns its whole graph catalog in an ordinary error reply, which is a
 working replacement for the graph listing an ablation removes. Guarded arms
 therefore also strip graph names the agent has not already used from replies
 and tool descriptions, and every cut is counted below.
@@ -334,7 +334,7 @@ _The answer key itself runs in 18.0s — the floor any agent query is judged aga
 | `mcp-proto-okn-all-tools__kg-not-named/` | mcp-proto-okn, all tools · KG not named |
 | `mcp-proto-okn-all-tools__kg-named__no-6-tools-130ff1/` | mcp-proto-okn, all tools minus 6 tools · KG named |
 
-Results are organised by **question**, not by condition:
+Results are organized by **question**, not by condition:
 
 ```
 <question>_results/

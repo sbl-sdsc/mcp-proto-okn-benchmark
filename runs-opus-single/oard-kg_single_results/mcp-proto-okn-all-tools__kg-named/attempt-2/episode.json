@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_single",
+  "wall_s": 38.0,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: top 10 phenotypic features for Marfan syndrome (MONDO_0007947) by descending log odds ratio, with sample sizes.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

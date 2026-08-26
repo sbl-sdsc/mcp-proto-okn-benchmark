@@ -1,0 +1,37 @@
+question,tier,condition,server,tools,kg_hint,attempt,attempts_total,blocked,exact,ordered,f1,queries,tools_called,wall_s,server_s,notes
+biobricks-aopwiki_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,1,3,false,false,false,0.0,9,queryx9 get_schemax1 submit_csvx1,88.52,9.04,"1/3 columns align; no counterpart for aopTitle, adverseOutcomeTitle; rows match on the remaining 1"
+biobricks-aopwiki_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,2,3,false,false,false,0.0,16,queryx16 get_schemax1 submit_csvx1,93.99,18.153,"0/3 columns align; no counterpart for aopTitle, adverseOutcomeTitle, aop; rows still differ on the remaining 0"
+biobricks-aopwiki_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,3,3,false,false,false,0.2857,8,queryx8 get_schemax1 submit_csvx1,51.04,5.073,"1/3 columns align; no counterpart for adverseOutcomeTitle, aop; rows match on the remaining 1"
+biomarkerkg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,1,3,false,false,false,0.0,3,queryx3 get_schemax1,390.81,360.248,no CSV submitted
+biomarkerkg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,2,3,false,true,true,1.0,1,get_schemax1 queryx1 submit_csvx1,36.61,0.717,
+biomarkerkg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,3,3,false,true,true,1.0,1,get_schemax1 queryx1 submit_csvx1,47.05,12.84,
+digcfdekg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,1,3,false,true,true,1.0,3,queryx3 get_schemax1 submit_csvx1,99.5,61.317,
+digcfdekg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,2,3,false,false,false,0.2,2,queryx2 get_schemax1 submit_csvx1,44.93,5.747,"0/3 columns align; no counterpart for geneSymbol, gene; values differ in weight; rows still differ on the remaining 0"
+digcfdekg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,3,3,false,true,true,1.0,7,queryx7 get_schemax1 submit_csvx1,198.66,122.344,
+gene-expression-atlas-okn_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,1,3,false,true,true,1.0,9,queryx9 get_schemax1 submit_csvx1,75.06,23.305,
+gene-expression-atlas-okn_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,2,3,false,true,true,1.0,18,queryx18 get_schemax1 submit_csvx1,296.44,185.087,
+gene-expression-atlas-okn_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,3,3,false,true,true,1.0,9,queryx9 get_schemax1 submit_csvx1,63.82,7.867,
+ncipidkg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,1,3,false,true,true,1.0,4,queryx4 get_schemax1 submit_csvx1,59.2,3.112,
+ncipidkg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,2,3,false,true,true,1.0,4,queryx4 get_schemax1 submit_csvx1,54.88,3.142,
+ncipidkg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,3,3,false,true,true,1.0,4,queryx4 get_schemax1 submit_csvx1,45.99,1.842,
+nde_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,1,3,false,false,false,0.4,9,queryx9 get_descendantsx4 get_schemax2 submit_csvx1,510.9,403.838,"0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0"
+nde_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,2,3,false,false,false,0.4,24,queryx24 get_schemax5 submit_csvx1,287.72,128.022,"0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0"
+nde_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,3,3,false,false,false,0.0,11,queryx11 get_descendantsx3 get_schemax2,506.0,384.754,no CSV submitted
+oard-kg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,1,3,false,true,true,1.0,1,get_schemax1 queryx1 submit_csvx1,26.13,2.674,
+oard-kg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,2,3,false,true,true,1.0,8,queryx8 get_schemax1 submit_csvx1,68.82,8.582,
+oard-kg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,3,3,false,true,true,1.0,3,queryx3 get_schemax1 submit_csvx1,43.3,2.288,
+pankgraph_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,1,3,false,true,true,1.0,6,queryx6 get_schemax1 submit_csvx1,59.42,6.262,
+pankgraph_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,2,3,false,false,false,0.0,8,queryx8 get_schemax1 submit_csvx1,78.93,13.032,"0/4 columns align; no counterpart for symbol, gene, log2fc, adj_p; rows still differ on the remaining 0"
+pankgraph_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,3,3,false,true,true,1.0,11,queryx11 get_schemax1 submit_csvx1,87.63,10.368,
+prokn_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,1,3,false,false,false,0.0,28,queryx28 get_schemax1 submit_csvx1,172.97,57.535,"0/2 columns align; no counterpart for protein, variantCount; rows still differ on the remaining 0"
+prokn_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,2,3,false,false,false,0.0,17,queryx17 get_schemax1 submit_csvx1,87.58,23.475,"0/2 columns align; no counterpart for protein, variantCount; rows still differ on the remaining 0"
+prokn_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,3,3,false,false,false,0.0,15,queryx15 get_schemax1 submit_csvx1,93.45,7.126,"0/2 columns align; no counterpart for protein, variantCount; rows still differ on the remaining 0"
+rdkg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,1,3,false,true,true,1.0,1,get_schemax1 queryx1 submit_csvx1,42.1,2.574,
+rdkg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,2,3,false,false,false,0.7,1,get_schemax1 queryx1 submit_csvx1,31.91,3.273,"0/3 columns align; no counterpart for diseaseName, phenotypeCount, disease; rows still differ on the remaining 0"
+rdkg_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,3,3,false,true,true,1.0,1,get_schemax1 queryx1 submit_csvx1,40.91,3.121,
+spoke-genelab_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,1,3,false,true,true,1.0,19,queryx19 get_schemax1 submit_csvx1,192.49,23.988,
+spoke-genelab_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,2,3,false,true,true,1.0,12,queryx12 get_schemax1 submit_csvx1,441.11,365.136,
+spoke-genelab_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,3,3,false,false,false,0.0,24,queryx24 get_schemax1 submit_csvx1,209.12,51.017,"0/4 columns align; no counterpart for symbol, gene, log2fc, adj_p; rows still differ on the remaining 0"
+spoke-okn_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,1,3,false,true,true,1.0,4,queryx4 get_schemax1 submit_csvx1,52.79,10.939,
+spoke-okn_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,2,3,false,true,true,1.0,1,get_schemax1 queryx1 submit_csvx1,45.05,3.207,
+spoke-okn_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,3,3,false,true,true,1.0,20,queryx20 get_schemax1 submit_csvx1,138.29,25.545,

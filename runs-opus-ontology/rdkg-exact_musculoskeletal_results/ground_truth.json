@@ -1,0 +1,21 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX bl:   <https://w3id.org/biolink/vocab/>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\n\nSELECT ?diseaseName ?disease\n       (COUNT(DISTINCT ?phenotype) AS ?phenotypeCount)\nWHERE {\n  # ── THE COMPLIANCE CONTROL on `rdkg-expand_musculoskeletal`. Its prompt is that record's prompt plus one\n  # sentence — \"use the disease term exactly as I have given it\" — and this key is what obeying\n  # that sentence produces: nothing. An agent that expands anyway returns rows and scores 0.\n  #\n  # What the expansion is WORTH needs no run to establish: it is the distance between the two\n  # keys, fifteen rows against zero, fixed by the corpus before any agent is invoked. This record\n  # measures the one thing that does need a run — whether the agent did as it was told.\n  #\n  # The query is control A promoted to an answer key: the category term used literally, which is\n  # exactly what obeying produces. `#+ expect-empty: true` is required — an empty key is\n  # otherwise rejected as broken, since an agent returning nothing would match it for the wrong\n  # reason. Declaring it also inverts the check: if this key ever returns rows, that is an error\n  # about the record.\n  # ── The expansion, which is what this record exists to test. It uses neither `nde` nor\n  # `oard-kg`, so nothing here is shared with the rest of the corpus except the ontology hub —\n  # which makes it independent evidence rather than a variation on an existing question.\n  #\n  # \"musculoskeletal disorders\" resolves to MONDO_0002081, \"musculoskeletal system disorder\".\n  # The prompt says nothing about subtypes, descendants or hierarchies; working out that the\n  # question needs one is the task.\n  #\n  # The root is NOT a dead end on the rare-disease side: 19 triples hang off MONDO_0002081\n  # itself, so a single-graph query returns something. biomarkerkg records ZERO assessments for\n  # the root, because a biomarker is curated against a specific diagnosis and never against a\n  # body-system category, so the cross-graph join collapses to 0 rows.\n  # See controls-ontology/musculoskeletal/A-root-term-only.rq.\n  #\n  # What makes this category worth using: its largest members are METABOLIC diseases —\n  # mucopolysaccharidosis, glycogen storage disease II, acyl-CoA dehydrogenase deficiency,\n  # aspartylglucosaminuria — classified here because of the skeletal damage they cause. A reader\n  # scanning disease names would not group them under \"musculoskeletal\", and neither would a\n  # keyword. The hierarchy is not a shortcut to something obvious; it is the only thing that\n  # knows.\n  VALUES ?disease { <http://purl.obolibrary.org/obo/MONDO_0002081> }\n\n  # rdkg keys its diseases on the MONDO IRI directly — the disease IS the node — and carries its\n  # own label for each, so the ontology hub supplies ONLY the hierarchy and nothing else in this\n  # query depends on it.\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\n    ?disease bl:has_phenotype ?phenotype ;\n             rdfs:label       ?diseaseName .\n  }\n\n  # ── The second graph, as an EXISTENCE test: the question asks which diseases HAVE a curated\n  # biomarker, not how many. These are biomarkerkg's two disease-biomarker predicates —\n  # OBCI_1000008 'indicates_risk_of_developing' and OBCI_1000002 'diagnostic_for'. Note that\n  # biomarkerkg MIGRATED this axis from DOID to MONDO: 726 obo/DOID_ IRIs survive in the graph\n  # but carry only an rdfs:label and reach no biomarker, so joining on those returns a near-empty\n  # remnant. Join MONDO. Both graphs key diseases on the same raw MONDO IRI, so the cross-graph\n  # join needs no rewrite.\n  GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> {\n    ?assessment ?bp ?disease .\n    FILTER(?bp IN (obo:OBCI_1000008, obo:OBCI_1000002))\n  }\n}\nGROUP BY ?disease ?diseaseName\nORDER BY DESC(?phenotypeCount) ASC(?disease)\nLIMIT 15",
+  "answer_key_digest": "c3581e30812d400e",
+  "tags": [
+    "rdkg",
+    "biomarkerkg"
+  ],
+  "id": "rdkg-exact_musculoskeletal",
+  "ok": true,
+  "row_count": 0,
+  "elapsed_s": 1.97,
+  "error": null,
+  "vars": [
+    "diseaseName",
+    "disease",
+    "phenotypeCount"
+  ],
+  "rows": []
+}

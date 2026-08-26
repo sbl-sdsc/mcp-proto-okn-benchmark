@@ -1,0 +1,6 @@
+List every biomarker recorded as diagnostic for cirrhosis of the liver — as opposed to indicating risk of developing it, its prognosis, or its ongoing status — and for which an anatomical source of the assayed sample is recorded. Return biomarker IRI, biomarker name, and specimen name for all matches, one row per biomarker-and-specimen pair, ordered alphabetically by specimen name, then by biomarker name, then by biomarker IRI to break ties.
+
+Use this knowledge graph: biomarkerkg.
+
+Save the results as a csv file, no prose!
+Call the submit_csv tool with the complete result table. Use a header row of column names. If nothing satisfies the question, submit the header row on its own — an empty result is an answer, and is not the same as not answering. Write IRIs in full — the complete IRI, not a prefixed or abbreviated form.

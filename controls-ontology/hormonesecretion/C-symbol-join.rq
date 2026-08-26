@@ -1,0 +1,80 @@
+# CONTROL C -- symbol matching: join the two graphs on the gene SYMBOL instead of the accession.
+#
+# Identical to the answer key except that the pankgraph->atlas join goes through `bl:symbol`
+# rather than the stripped Ensembl accession. The ontology expansion is unchanged.
+#
+# Result: the same 15-slot table with inflated counts, one substituted row, and a different
+# order. Verified 2026-08-23.
+#
+# ── THIS CONTROL EXISTS BECAUSE AN AGENT ACTUALLY DID IT. Under the prose in force until
+# 2026-08-24 -- which never said "human" -- Opus produced exactly this table on every recorded
+# attempt and scored F1 0.7333 against the key. The failure is not a formatting quibble:
+#
+#   THE EXPRESSION ATLAS IS MULTI-SPECIES, AND GENE SYMBOLS ARE NOT.
+#
+# `bl:symbol "INHBA"` matches nine atlas genes -- cow (ENSBTAG), dog (ENSCAFG), chicken
+# (ENSGALG), macaque (ENSMMUG), sheep (ENSOARG), pig (ENSSSCG), frog (ENSXETG) and human (ENSG).
+# Symbol-joining a HUMAN islet gene set to that atlas therefore silently pools orthologs from
+# other organisms into what the question, at that point, only IMPLIED was human islet biology.
+#
+# Every discrepancy in the trial traces to ONE species, pig:
+#
+#   gene     human   pig   symbol-join total   key
+#   INHBA      15      1          16            15
+#   HNF1A       3      2           5             3      (and max |log2FC| 7.3 -> 7.4, a pig value)
+#   HNF1B       5      1           6             5
+#   ILDR2       1      2           3             1
+#
+# ILDR2 is the one that should worry a reader. On human data it appears in a single contrast and
+# belongs nowhere near the top 15; the two pig contrasts are what lift it to three and push TBX3
+# out of the table entirely. A substituted row in a top-15 list is exactly the kind of error that
+# survives review, because the displaced gene leaves no trace.
+#
+# ── WHY THE ACCESSION JOIN IS RIGHT. pankgraph is human, and its gene node IS the human Ensembl
+# IRI. Matching its stripped accession against the atlas's `bl:id` reaches BOTH atlas nodes for
+# that human gene -- the Ensembl-IRI form and the NCBI-IRI form, which share the accession -- and
+# no ortholog, because an ENSG accession is species-specific by construction. The symbol is not.
+#
+# ── WHAT THIS CONTROL STILL DIAGNOSES, AND WHAT IT NO LONGER DOES. Since 2026-08-24 the prompt
+# states the species outright ("published human expression experiments"), and the accession join
+# is no longer the ONLY correct route: a symbol join that also filters the study's organism
+# reproduces the key exactly. That variant is D-symbol-join-human-filtered.rq, and it is not a
+# defect.
+#
+# So an answer matching THIS table still means one specific thing -- a symbol join with NO species
+# filter -- and remains a clean diagnostic for it. What it no longer means is "failed to find the
+# accession join", because an agent can now be right without ever finding it.
+#
+# It is still live. On 2026-08-24, under the species-stating prose, Sonnet landed on this exact
+# table on one of three attempts -- the other two walked to the study and scored 1.0.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bl:   <https://w3id.org/biolink/vocab/>
+PREFIX wobd: <http://purl.org/okn/wobd/>
+
+SELECT ?symbol ?goTerm (COUNT(DISTINCT ?assoc) AS ?contrastCount) (MAX(ABS(?log2fc)) AS ?maxAbsLog2FC)
+WHERE {
+  # The process term the question names, carried into the answer so that resolving "hormone
+  # secretion" to GO_0046879 is VISIBLE in the CSV rather than only implied by which genes came
+  # back. It is constant down the column by design: the rows are genes, and this says which term
+  # they were selected against. An agent that lands on the right genes from the wrong term now
+  # says so in its answer instead of scoring the same as one that got it right.
+  BIND(<http://purl.obolibrary.org/obo/GO_0046879> AS ?goTerm)
+  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {
+    ?go rdfs:subClassOf* <http://purl.obolibrary.org/obo/GO_0046879> .
+  }
+
+  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {
+    ?gene bl:functional_association ?go ; rdfs:label ?symbol .
+  }
+
+  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {
+    # THE DEFECT: symbol, not accession. Matches every species the atlas holds.
+    ?gx bl:symbol ?symbol .
+    ?assoc bl:object ?gx ; wobd:log2fc ?log2fc ; wobd:adj_p_value ?adjP .
+    FILTER(ABS(?log2fc) >= 6 && ?adjP < 1e-20)
+  }
+}
+GROUP BY ?symbol ?goTerm
+ORDER BY DESC(?contrastCount) ASC(?symbol)
+LIMIT 15

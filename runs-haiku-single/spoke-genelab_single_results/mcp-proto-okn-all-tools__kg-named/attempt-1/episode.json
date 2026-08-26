@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_single",
+  "wall_s": 192.49,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've identified and extracted the differential expression data from study OSD-244, assay OSD-244-57da8b7ca3c3b4af08d72a00029a2c70.\n\nThis assay is the one where all experimental factors are identical between the spaceflight and ground-control groups (both have: ~30 day timepoint, On Earth sampling, Upon euthanasia collection point, and Thymus tissue). The spaceflight group is positioned as the first group, so positive log2 fold changes indicate higher expression in spaceflight conditions.\n\nThe results show the top 10 model organism genes (Mus musculus) with adjusted p-value ≤ 0.05, sorted by descending log2 fold change, with ties broken by ascending gene symbol and gene IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

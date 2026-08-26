@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_single",
+  "wall_s": 38.66,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — 7 pathway–outcome pairs across 6 AOPs with TCDD (aop.stressor/249) as a stressor.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

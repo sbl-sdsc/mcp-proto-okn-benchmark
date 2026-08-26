@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_single",
+  "wall_s": 296.44,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've submitted the results for study E-GEOD-54456 from the gene-expression-atlas-okn knowledge graph. The top 10 up-regulated genes with adjusted p-value ≤ 0.05 have been returned, sorted by descending log2 fold change, then alphabetically by gene symbol, then by gene IRI, then by ascending adjusted p-value.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

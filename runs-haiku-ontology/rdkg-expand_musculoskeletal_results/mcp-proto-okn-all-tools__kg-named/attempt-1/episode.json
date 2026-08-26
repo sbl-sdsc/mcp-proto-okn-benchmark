@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "wall_s": 235.72,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "I've successfully queried both the rdkg and biomarkerkg knowledge graphs to identify musculoskeletal diseases with well-described clinical pictures and measurable biomarkers. \n\nThe results show the top 15 musculoskeletal disorders ranked by the number of distinct phenotypic features recorded. Each disease in the result set has:\n1. Recorded phenotypic features in the rdkg \n2. At least one curated biomarker in the biomarkerkg\n\nThe list is sorted primarily by phenotype count (descending), with ties broken by disease IRI (ascending), as requested.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "wall_s": 177.61,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've identified 4 musculoskeletal diseases that have both recorded phenotypic features in rdkg and at least one curated biomarker in biomarkerkg, sorted by phenotype count. Rheumatoid arthritis has the most phenotypic features (16), followed by osteoporosis and osteosarcoma (2 each), and bone giant cell tumor (1).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

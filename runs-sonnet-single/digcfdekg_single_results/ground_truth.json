@@ -1,0 +1,71 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX dig:  <https://purl.org/okn/frink/kg/digcfdekg/schema/>\n\nSELECT DISTINCT ?geneSymbol ?gene ?weight\nWHERE {\n  GRAPH <https://purl.org/okn/frink/kg/digcfdekg> {\n    ?trait a dig:Trait ;\n           rdfs:label \"type 2 diabetes mellitus\" .\n\n    ?stmt rdf:object  ?trait ;\n          rdf:subject ?gene ;\n          dig:weight  ?weight .\n\n    ?gene rdfs:label ?geneSymbol .\n    FILTER(STRSTARTS(STR(?gene), \"http://www.ncbi.nlm.nih.gov/gene/\"))\n  }\n}\nORDER BY DESC(?weight) ASC(?geneSymbol) ASC(?gene)\nLIMIT 10",
+  "answer_key_digest": "67514cc1770d319c",
+  "tags": [
+    "digcfdekg"
+  ],
+  "id": "digcfdekg_single",
+  "ok": true,
+  "row_count": 10,
+  "elapsed_s": 0.32,
+  "error": null,
+  "vars": [
+    "geneSymbol",
+    "gene",
+    "weight"
+  ],
+  "rows": [
+    {
+      "geneSymbol": "INS",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/3630",
+      "weight": 10.3
+    },
+    {
+      "geneSymbol": "LEP",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/3952",
+      "weight": 9.77
+    },
+    {
+      "geneSymbol": "GCK",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/2645",
+      "weight": 9.73
+    },
+    {
+      "geneSymbol": "GCKR",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/2646",
+      "weight": 8.97
+    },
+    {
+      "geneSymbol": "WFS1",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/7466",
+      "weight": 8.62
+    },
+    {
+      "geneSymbol": "HNF1A",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/6927",
+      "weight": 8.6
+    },
+    {
+      "geneSymbol": "GIPR",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/2696",
+      "weight": 8.34
+    },
+    {
+      "geneSymbol": "IRS1",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/3667",
+      "weight": 8.29
+    },
+    {
+      "geneSymbol": "SLC2A2",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/6514",
+      "weight": 8.18
+    },
+    {
+      "geneSymbol": "KCNJ11",
+      "gene": "http://www.ncbi.nlm.nih.gov/gene/3767",
+      "weight": 8.13
+    }
+  ]
+}

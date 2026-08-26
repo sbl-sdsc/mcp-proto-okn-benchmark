@@ -1,0 +1,61 @@
+#+ summary: I want to find autoimmune conditions where I could pair open research data with
+#+          real-world clinical evidence. For autoimmune disease, give me the conditions that
+#+          have both catalogued research datasets and electronic-health-record-derived
+#+          associations to phenotypic features. Report the condition's name, its IRI and the
+#+          number of distinct datasets. Give me the top 15 by dataset count, breaking ties
+#+          by condition IRI.
+#+ tags:
+#+   - nde
+#+   - oard-kg
+
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX bl:     <https://w3id.org/biolink/vocab/>
+
+SELECT ?conditionName ?condition
+       (COUNT(DISTINCT ?dataset) AS ?datasetCount)
+WHERE {
+  # ── The expansion, which is what this record exists to test. "autoimmune disease" resolves to
+  # MONDO_0007179. Its precomputed subClassOf* closure is 259 concepts — SIX TIMES SMALLER than
+  # the 1,592 behind `nde-expand_cardiovascular`'s cardiovascular question, which is the whole point of this
+  # record: it tests the same skill for a fraction of the work. The prompt says nothing about
+  # subtypes, descendants or hierarchies; working out that the question needs one is the task.
+  #
+  # Why an autoimmune category rather than a narrower, more familiar one: the members must NOT be
+  # named after the category, or a substring test on the name reproduces the answer and the
+  # ontology is decorative. Measured on 2026-08-21, matching "leukemia" against the names inside
+  # MONDO_0005059 recovers 15 of the true top 15 — that question cannot tell an agent that
+  # expanded from one that grepped. Autoimmune disease behaves the opposite way: its largest
+  # members are eponymous or descriptive — systemic lupus erythematosus, systemic sclerosis,
+  # scleroderma, Sjogren syndrome, Graves disease, myasthenia gravis — and the word "autoimmune"
+  # appears in none of them. See controls-ontology/autoimmune/B-keyword-matching.rq.
+  #
+  # As in `nde-expand_cardiovascular`, the root term is NOT a dead end on the dataset side: 1,055 datasets are
+  # tagged at MONDO_0007179 itself, so a single-graph query returns a plausible number and nothing
+  # signals that anything is missing. oard-kg records ZERO phenotype associations for the root —
+  # clinical records are coded at specific conditions, never at the abstract category — so the
+  # moment the question crosses to the second graph the unexpanded form collapses to 0 rows.
+  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {
+    ?condition rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0007179> .
+  }
+
+  # The dataset catalogue tags its datasets with MONDO IRIs and carries its own name for each
+  # condition, so the ontology hub supplies ONLY the hierarchy — nothing else in this query
+  # depends on it.
+  GRAPH <https://purl.org/okn/frink/kg/nde> {
+    ?dataset   schema:healthCondition ?condition .
+    ?condition schema:name            ?conditionName .
+  }
+
+  # The EHR graph enters as an existence test: the question asks which conditions HAVE EHR
+  # evidence, not how much. oard-kg reifies its disease-to-phenotype associations, so the disease
+  # hangs off the association node rather than carrying the phenotype directly. Both graphs key
+  # diseases on the same raw MONDO IRI, so the cross-graph join needs no rewrite.
+  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {
+    ?assoc a          bl:DiseaseToPhenotypicFeatureAssociation ;
+           bl:subject ?condition .
+  }
+}
+GROUP BY ?condition ?conditionName
+ORDER BY DESC(?datasetCount) ASC(?condition)
+LIMIT 15

@@ -1,0 +1,221 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\n\nSELECT DISTINCT ?biomarker ?biomarkerName ?specimenName\nWHERE {\n  GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> {\n    ?disease rdfs:label \"cirrhosis of liver\" .\n\n    ?biomarker obo:OBCI_1000002 ?disease ;\n               obo:OBCI_1000018 ?specimen ;\n               rdfs:label ?biomarkerName .\n\n    ?specimen rdfs:label ?specimenName .\n  }\n}\nORDER BY ASC(?specimenName) ASC(?biomarkerName) ASC(?biomarker)",
+  "answer_key_digest": "62d365e4641d7732",
+  "tags": [
+    "biomarkerkg"
+  ],
+  "id": "biomarkerkg_single",
+  "ok": true,
+  "row_count": 40,
+  "elapsed_s": 0.43,
+  "error": null,
+  "vars": [
+    "biomarker",
+    "biomarkerName",
+    "specimenName"
+  ],
+  "rows": [
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2632-3",
+      "biomarkerName": "Decreased Albumin to Globulin Ratio (A/G) [biomarker_term_in_review]",
+      "specimenName": "amniotic fluid"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2790-9",
+      "biomarkerName": "Increased level of metabolite alpha-1-fetoprotein/LOINC:15019-3",
+      "specimenName": "amniotic fluid"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2619-2",
+      "biomarkerName": "Increased Aspartate aminotransferase [biomarker_term_in_review]",
+      "specimenName": "ascitic fluid"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2728-3",
+      "biomarkerName": "Decreased [biomarker_term_in_review]",
+      "specimenName": "blood plasma"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2084-3",
+      "biomarkerName": "Decreased level of metabolite carnitine/LOINC:10876-1",
+      "specimenName": "blood plasma"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2880-7",
+      "biomarkerName": "Increased Alanine aminotransferase (ALT) [biomarker_term_in_review]",
+      "specimenName": "blood plasma"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2788-1",
+      "biomarkerName": "Increased Alkaline phosphatase [biomarker_term_in_review]",
+      "specimenName": "blood plasma"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2663-3",
+      "biomarkerName": "Increased Alkaline phosphatase isoenzymes [biomarker_term_in_review]",
+      "specimenName": "blood plasma"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2868-3",
+      "biomarkerName": "Increased Alkaline phosphatase isoenzymes [biomarker_term_in_review]",
+      "specimenName": "blood plasma"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2881-2",
+      "biomarkerName": "Increased Aspartate aminotransferase (AST) [biomarker_term_in_review]",
+      "specimenName": "blood plasma"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB1927-2",
+      "biomarkerName": "Increased Aspartate aminotransferase [biomarker_term_in_review]",
+      "specimenName": "blood plasma"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2853-2",
+      "biomarkerName": "Increased Glucuronidated bilirubin [biomarker_term_in_review]",
+      "specimenName": "blood plasma"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2697-1",
+      "biomarkerName": "Increased level of metabolite estrogens/LOINC:14715-7",
+      "specimenName": "blood plasma"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2728-3",
+      "biomarkerName": "Decreased [biomarker_term_in_review]",
+      "specimenName": "blood serum"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2139-3",
+      "biomarkerName": "Decreased Albumin to Globulin Ratio (A/G) [biomarker_term_in_review]",
+      "specimenName": "blood serum"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2084-3",
+      "biomarkerName": "Decreased level of metabolite carnitine/LOINC:10876-1",
+      "specimenName": "blood serum"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2880-7",
+      "biomarkerName": "Increased Alanine aminotransferase (ALT) [biomarker_term_in_review]",
+      "specimenName": "blood serum"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2788-1",
+      "biomarkerName": "Increased Alkaline phosphatase [biomarker_term_in_review]",
+      "specimenName": "blood serum"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2663-3",
+      "biomarkerName": "Increased Alkaline phosphatase isoenzymes [biomarker_term_in_review]",
+      "specimenName": "blood serum"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2868-3",
+      "biomarkerName": "Increased Alkaline phosphatase isoenzymes [biomarker_term_in_review]",
+      "specimenName": "blood serum"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2881-2",
+      "biomarkerName": "Increased Aspartate aminotransferase (AST) [biomarker_term_in_review]",
+      "specimenName": "blood serum"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB1927-2",
+      "biomarkerName": "Increased Aspartate aminotransferase [biomarker_term_in_review]",
+      "specimenName": "blood serum"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2853-2",
+      "biomarkerName": "Increased Glucuronidated bilirubin [biomarker_term_in_review]",
+      "specimenName": "blood serum"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2154-1",
+      "biomarkerName": "Increased level of metabolite estrogens/LOINC:12213-5",
+      "specimenName": "blood serum"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2156-1",
+      "biomarkerName": "Increased level of metabolite estrogens/LOINC:12214-3",
+      "specimenName": "blood serum"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2697-1",
+      "biomarkerName": "Increased level of metabolite estrogens/LOINC:14715-7",
+      "specimenName": "blood serum"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2138-3",
+      "biomarkerName": "Decreased level of metabolite globulin/LOINC:12174-9",
+      "specimenName": "bodily fluid"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2110-2",
+      "biomarkerName": "Increased Glucuronidated bilirubin [biomarker_term_in_review]",
+      "specimenName": "bodily fluid"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2634-3",
+      "biomarkerName": "Decreased Albumin to Globulin Ratio (A/G) [biomarker_term_in_review]",
+      "specimenName": "cerebrospinal fluid"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2638-3",
+      "biomarkerName": "Decreased Albumin to Globulin Ratio (A/G) [biomarker_term_in_review]",
+      "specimenName": "peritoneal fluid"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2617-2",
+      "biomarkerName": "Increased Aspartate aminotransferase [biomarker_term_in_review]",
+      "specimenName": "peritoneal fluid"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2636-3",
+      "biomarkerName": "Decreased Albumin to Globulin Ratio (A/G) [biomarker_term_in_review]",
+      "specimenName": "pleural fluid"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2616-2",
+      "biomarkerName": "Increased Aspartate aminotransferase [biomarker_term_in_review]",
+      "specimenName": "pleural fluid"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2640-3",
+      "biomarkerName": "Decreased Albumin to Globulin Ratio (A/G) [biomarker_term_in_review]",
+      "specimenName": "semen"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2642-3",
+      "biomarkerName": "Decreased Albumin to Globulin Ratio (A/G) [biomarker_term_in_review]",
+      "specimenName": "synovial fluid"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2618-2",
+      "biomarkerName": "Increased Aspartate aminotransferase [biomarker_term_in_review]",
+      "specimenName": "synovial fluid"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2083-3",
+      "biomarkerName": "Decreased level of metabolite carnitine/LOINC:10875-3",
+      "specimenName": "urine"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2620-2",
+      "biomarkerName": "Increased Aspartate aminotransferase [biomarker_term_in_review]",
+      "specimenName": "urine"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2404-1",
+      "biomarkerName": "Increased level of metabolite estradiol/LOINC:13736-4",
+      "specimenName": "urine"
+    },
+    {
+      "biomarker": "https://biomarkerkb.org/biomarker/BB2199-1",
+      "biomarkerName": "Increased level of metabolite estrogens/LOINC:12595-5",
+      "specimenName": "urine"
+    }
+  ]
+}

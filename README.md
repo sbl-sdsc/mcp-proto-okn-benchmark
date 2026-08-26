@@ -11,22 +11,65 @@ or **remotely** over streamable HTTP.
 
 **Results so far** — published at
 **[pwrose.github.io/mcp-proto-okn-benchmark](https://pwrose.github.io/mcp-proto-okn-benchmark/)**,
-where the figures render. The sources are in [`results/`](results/):
+where the figures render.
 
-- [`SUMMARY.md`](results/SUMMARY.md) — the completed three-model study: what it measures, what
-  the numbers say, and what they do not support.
-  ([read it](https://pwrose.github.io/mcp-proto-okn-benchmark/results/SUMMARY.html))
-- [`QUESTIONS.md`](results/QUESTIONS.md) — the same study read question by question.
-  ([read it](https://pwrose.github.io/mcp-proto-okn-benchmark/results/QUESTIONS.html))
-- Four cross-model figures, built by `results/build_comparison.py`.
+**Three corpora ship in this repo, and each has its own completed three-model study** — Opus 5,
+Sonnet 5 and Haiku 4.5, three attempts per record, 540 recorded episodes in all. They are meant to
+be read in this order, because each one is the control for the next.
 
-The runs behind them are in `runs-opus-cross/`, `runs-sonnet-cross/` and `runs-haiku-cross/`.
+| Study | Asks | Episodes | Corpus |
+|---|---|---:|---|
+| [**The single-graph floor**](results-single/SUMMARY.md) ([read it](https://pwrose.github.io/mcp-proto-okn-benchmark/results-single/SUMMARY.html)) | can a model query **one** graph correctly, with nothing in the way? | 108 | [`benchmarks-single/`](benchmarks-single) |
+| [**What the tooling is worth**](results-cross/SUMMARY.md) ([read it](https://pwrose.github.io/mcp-proto-okn-benchmark/results-cross/SUMMARY.html)) | how much of a model's success on **cross-graph joins** comes from the server, not the model? | 324 | [`benchmarks-cross/`](benchmarks-cross) |
+| [**Unprompted ontology expansion**](results-ontology/SUMMARY.md) ([read it](https://pwrose.github.io/mcp-proto-okn-benchmark/results-ontology/SUMMARY.html)) | does a model walk a **hierarchy** when nobody tells it to? | 108 | [`benchmarks-ontology/`](benchmarks-ontology) |
+
+**The floor comes first because it is what makes the other two readable.** Opus answers 36 of 36
+single-graph questions, so every Opus failure recorded in the other two studies is a failure at
+joining or at expanding a hierarchy — not at reading a schema and writing a query. Haiku, by
+contrast, already misses 14 of 36 at the floor, which is why its weak ontology score cannot be read
+as an ontology-specific weakness.
+
+**Only the cross-graph study has an ablation axis.** It runs three tool conditions — the full
+toolkit with the graph named, the full toolkit with the graph withheld, and six tools withheld at
+the proxy — which is what lets it price the tooling. The other two run one condition each: adding
+that axis to a floor measurement would only make the floor harder to read.
+
+Each study directory holds a `SUMMARY.md`, the figures behind it, and the scripts that rebuild
+both from the recorded episodes. Each also holds a `QUESTIONS.md` reading the same episodes record
+by record — [single](results-single/QUESTIONS.md), [cross](results-cross/QUESTIONS.md),
+[ontology](results-ontology/QUESTIONS.md) — which is where a question that defeats every model, or
+one that separates them, is named.
+
+Every corpus directory has a README explaining what its records test, what makes one hard, and how
+to add another. The runs behind every number are in `runs-{opus,sonnet,haiku}-{single,cross,ontology}/`,
+one directory per model per corpus, each with a generated README of its own.
+
+Every README here also exists as self-contained HTML beside it — the seven prose ones and the nine
+generated per-root reports — because GitHub Pages serves a `.md` file as plain text rather than
+rendering it. Rebuild after editing a README, or after any `run`, `rescore` or `report` that
+rewrites a runs root's own:
+
+```bash
+uv run python build_readme_html.py            # rewrite all sixteen
+uv run python build_readme_html.py --check    # fail if any is out of date; CI runs this
+```
+
+Two further scripts serve the manuscript rather than the repository. `build_paper_tables.py` reads
+the recorded episodes and prints the paper's tables as markdown, so a number in the manuscript
+cannot drift from the study it came from. `build_paper_doc.py` converts a markdown manuscript to
+HTML and RTF, optionally one file per table, for submission systems and word processors that will
+not take markdown. The manuscript itself is not kept here.
+
+```bash
+uv run python build_paper_tables.py                       # tables, to stdout
+uv run python build_paper_doc.py --tables paper.md        # paper.html, paper.rtf, paper-tableN.rtf
+```
 
 ## Quick start
 
 ```bash
 uv sync                                    # no ANTHROPIC_API_KEY needed — see Authentication
-export CORPUS=benchmarks                   # the corpus ships in this repo
+export CORPUS=benchmarks-cross                   # the corpus ships in this repo
 
 uv run okn-benchmark reference --corpus "$CORPUS"          # build ground truth (no model)
 uv run okn-benchmark run --corpus "$CORPUS" --tier cross --tools all-tools --out runs-demo \
@@ -49,9 +92,10 @@ what lands on disk.
 ## The corpus
 
 A corpus is a directory of `.rq` files. Each pairs a prose `#+ summary:` — the **prompt**
-given to the agent — with a hand-written SPARQL query, the **answer key**. `benchmarks/` in
-this repo is the 12-question cross-graph corpus behind
-[`results/SUMMARY.md`](results/SUMMARY.md):
+given to the agent — with a SPARQL query, the **answer key**. Three ship here —
+[`benchmarks-single/`](benchmarks-single), [`benchmarks-cross/`](benchmarks-cross) and
+[`benchmarks-ontology/`](benchmarks-ontology), twelve records each — and every one of them has a
+README describing its records. This is one from `benchmarks-cross/`:
 
 ```
 #+ summary: Among places in New Mexico with a recorded total population of at least 5,000,
@@ -77,9 +121,9 @@ underscore in its name: `spoke-okn_hard.rq` → `hard`. Add a `spoke-okn_medium.
 `--corpus` accepts either a local directory or a git repository:
 
 ```bash
---corpus benchmarks                                               # a local directory
+--corpus benchmarks-cross                                               # a local directory
 --corpus 'git+https://github.com/user/repo'                       # default branch
---corpus 'git+https://github.com/user/repo@v2#benchmarks/set1'    # ref and subdirectory
+--corpus 'git+https://github.com/user/repo@v2#benchmarks-cross/set1'    # ref and subdirectory
 ```
 
 A git corpus is shallow-cloned into a local cache and reused. Its resolved commit is recorded
@@ -132,12 +176,23 @@ Use this knowledge graph: spoke-okn.        ← only when --kg-hint tags
 
 Save the results as a csv file, no prose!
 Call the submit_csv tool with the complete result table. Use a header row of
-column names. Write IRIs in full — the complete IRI, not a prefixed or
-abbreviated form.
+column names. If nothing satisfies the question, submit the header row on its
+own — an empty result is an answer, and is not the same as not answering. Write
+IRIs in full — the complete IRI, not a prefixed or abbreviated form.
 ```
 
 The assembled text is written to `prompt.txt` in every attempt directory, so what the agent
 received is auditable rather than reconstructed from the flags.
+
+The empty-result sentence is there because **"the answer is the empty set" is a finding and
+"I could not do this" is a failure**, and an agent needs a way to say the first. Without it,
+"the complete result table" reads as *do not call the tool when there is no table* — so an
+agent that correctly finds nothing submits nothing, and lands in the same bucket as one that
+timed out. The harness distinguishes them either way (a header-only submission records
+`submitted: true` with zero rows; a silent one records `submitted: false`), but only if the
+agent knows the move is available. It sits in the shared suffix rather than in the records that
+can actually return nothing: said to one question it would hint that empty is plausible there,
+said to every question it singles out none of them.
 
 ## The profile
 
@@ -204,9 +259,9 @@ result attributed to it is not reproducible later. The harness records `model_re
 the first episode's own report either way, and the generated report shows the exact id with
 the alias beside it — but naming the id up front removes the ambiguity entirely.
 
-`--effort` has no default: unset takes the CLI's own default and is recorded as unset. Set it
-explicitly whenever you intend to compare two runs, or the comparison silently spans two
-effort levels.
+`--effort` has no default of its own: omit it and the run takes the CLI's own default, which is
+what the reports and figures call **default**. Set it explicitly whenever you intend to compare two
+runs, or the comparison silently spans two effort levels.
 
 Both fields are part of a condition's identity, so changing either makes `run` refuse to
 overwrite an existing condition folder (see [Repeating and comparing](#repeating-and-comparing)).
@@ -237,7 +292,7 @@ A second axis — whether the prompt names the target KG (`--kg-hint none|tags`)
 | `mcp-proto-okn-all-tools__kg-named` | `all-tools` | `tags` | |
 
 The control is always given the graph. It has to be handed the list of valid shortnames simply
-to address the endpoint, and given that list it recognises the right graph rather than
+to address the endpoint, and given that list it recognizes the right graph rather than
 choosing one — so withholding the name there measures name recognition, not graph selection:
 across 72 recorded episodes the floor's *first* query hit the target graph 59 times, with no
 exploratory calls at all. `run` refuses that combination.
@@ -250,7 +305,7 @@ routers and crosswalk helpers are the expensive ones to build. `--without-tool N
 those tools were worth:
 
 ```bash
-okn-benchmark run --corpus benchmarks --tier cross --tools all-tools \
+okn-benchmark run --corpus benchmarks-cross --tier cross --tools all-tools \
   --profile profiles/mcp-proto-okn.local.toml --kg-hint tags \
   --without-tool get_schema --without-tool route_query --out runs-opus-cross
 ```
@@ -380,7 +435,7 @@ Another tier is the same invocations with `--tier X --out runs-X`. Each root the
 `README.md` and `summary.csv`, and cross-tier comparison is done by reading the two — deltas are
 only ever computed within a corpus and tier, never across.
 
-The study in [`results/SUMMARY.md`](results/SUMMARY.md) drops the floor and uses
+The study in [`results-cross/SUMMARY.md`](results-cross/SUMMARY.md) drops the floor and uses
 `--without-tool` for its third arm instead; see *Withholding individual tools* for why the floor
 cannot sit on both sides of the KG-hint axis.
 
@@ -466,6 +521,48 @@ so start with `--limit` or a small corpus.
 
 Two guards on a long run: `--agent-timeout` (default 900s per episode) and `--max-turns`.
 
+## When the server under test fails quietly
+
+A tool can report success and put the failure in the payload. The remote `get_descendants` does
+exactly this when Ubergraph rate-limits it — `isError=false`, `descendant_count: 0`, and an
+`HTTP Error 429` in the body — and to every counter that reads as a successful call returning an
+empty set. An episode derailed by one is then scored as an agent that chose not to expand.
+
+Two things guard against that:
+
+- **Every forwarded call carries a read timeout** — the proxy's `--timeout`, 120s by default.
+  Unbounded is the MCP client's default and it is the wrong one here: a server that accepts
+  `tools/call` and then loses the response leaves the session blocked with no way out, so the
+  episode spends the rest of its budget waiting and is filed as an agent timeout. Observed as a
+  900s episode whose call log stops mid-run after 35s of server time. Bounded, the same thing
+  becomes an ordinary failed tool call the agent can act on.
+- **A failure hidden in a successful reply is recorded.** Each call in `calls.json` carries a
+  `soft_error`, and `metrics` carries an `upstream_soft_errors` tally per tool. `ok` stays what
+  the protocol said, because "the tool failed" and "the tool said it succeeded and failed anyway"
+  are different facts about a server.
+- **A session that dies quietly is caught too.** The holder task below handles a connection that
+  raises on its way out, but a session can also just stop answering: the transport closes, every
+  call returns "Session terminated", and nothing raises. Three consecutive failed forwarded calls
+  declare the session dead, which needs no guess about which exception a dead transport throws.
+  Any success resets the count, so an intermittently-failing server is never cut off. Observed
+  before this existed: one query hit its read timeout and the next **73 calls** all failed the same
+  way while the agent polled `SELECT ?s WHERE { ?s ?p ?o } LIMIT 1` waiting for it to recover. With
+  the breaker the same episode ends itself in 190s instead of burning a 480s budget.
+- **The proxy outlives its upstream.** A session can die mid-episode — the same 429 has taken the
+  whole streamable-HTTP connection down with it. That used to end the proxy process, and with it
+  `submit_csv`, which is served locally and needs no upstream at all. The connection is now held
+  beside the stdio server: losing it marks the session, is recorded as `lost_upstream` in
+  `metrics` (distinct from `startup_error` — an episode that never had tools is not one that lost
+  them part-way), and every later call fails with a reply saying the connection will not come
+  back and that the answer channel is still open. Without that last part an agent reads the error
+  as transient and retries into a dead socket until its budget runs out.
+
+`--strict-upstream-errors` goes one step further and relabels such a reply as an error before the
+agent sees it. The payload is forwarded verbatim either way; only the error flag differs. It is
+**off by default**, and the default is the honest one — a server that fails softly is a finding
+about that server, and hiding it behind the proxy would flatter the thing under test. It is part
+of a condition's identity, so a strict arm and a plain one cannot blend into one folder.
+
 ## Re-scoring instead of re-running
 
 ```bash
@@ -479,7 +576,7 @@ every score that moved.
 
 Use it whenever scoring changes. Re-running instead spends model time to correct arithmetic
 *and* produces different episodes, so the thing being compared moves underneath you.
-Re-scoring holds the episodes fixed and changes only the judgement.
+Re-scoring holds the episodes fixed and changes only the judgment.
 
 It does **not** re-run answer keys. If the corpus itself changed, that calls for a new run.
 
@@ -572,6 +669,16 @@ any attempt's `answer.csv` — a correct answer differs only in the header row.
 server, tools, kg_hint, attempt, attempts_total, blocked, exact, ordered, f1, queries,
 tools_called, wall_s, server_s, notes. A question answered 2 of 3 times shows as three rows;
 averaging it into one is how flakiness hides. Filter on `blocked` before averaging anything.
+
+The `f1` column is partial credit for a near-miss, computed per attempt over the answer's
+**rows** as a multiset: `precision` = matching rows ÷ rows the answer returned, `recall` =
+matching rows ÷ rows the key returned, `F1 = 2PR/(P+R)`. A row matches only if it agrees cell
+for cell, after the same adjustments exactness uses — IRIs by local name where unambiguous,
+decimals at `--precision` significant digits within `numeric_rel_tol`. Column *names* are
+ignored unless both sides use the same set, in which case cells are matched column by column.
+Both sides empty is 1.0; no overlap is 0.0. The `f1` reported here is the IRI-normalized tier.
+Any *mean* F1 in the reports averages a question's attempts first and then the questions, so
+each question weighs the same.
 
 Inside an attempt directory:
 

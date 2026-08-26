@@ -1,0 +1,109 @@
+{
+  "calls": [
+    {
+      "name": "get_schema",
+      "args": "{\"graph_name\": \"oard-kg\"}",
+      "duration_s": 0.256,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"oard-kg\",\n  \"schema\": {\n    \"classes\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\"\n      ],\n      \"data\": [\n        [\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",\n          \"Concept Count Analysis Result\",\n          \"A result of a concept count analysis.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Dataset\",\n          \"Dataset\",\n          \"A collection of data items or records that can be used as evidence or supporting data in a study.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"Disease\",\n          \"A pathological condition or disorder that affects an organism and is associated with signs symptoms or abnormal biological processes.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\n          \"Disease To Phenotypic Feature Association\",\n          \"An association between a disease and a phenotypic feature that may be observed in or characteristic of the disease.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/EntityToDiseaseAssociation\",\n          \"Entity To Disease Association\",\n          \"An association between an entity and a disease.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/LogOddsAnalysisResult\",\n          \"Log Odds Analysis Result\",\n          \"A result of a log odds ratio analysis.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          \"Phenotypic Feature\",\n          \"A biological feature or observable characteristic of an organism that can be measured or described as part of a phenotype.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\",\n          \"Phenotypic Feature To Phenotypic Feature Association\",\n          \"An association between two phenotypic features.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Study\",\n          \"Study\",\n          \"A planned investigation or analysis that produces study results and may use datasets or other evidence.\",\n          \"Class\"\n        ]\n      ],\n      \"count\": 9\n    },\n    \"predicates\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"source_class\",\n        \"target_class\",\n        \"has_edge_properties\"\n      ],\n      \"data\": [\n        [\n          \"http://www.geneontology.org/formats/oboInOwl#inSubset\",\n          \"in subset\",\n          \"An annotation property indicating that an ontology term belongs to a named subset (slim) of an ontology.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2000/01/rdf-schema#label\",\n          \"label\",\n          \"A human-readable version of a resource name.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Dataset|https://w3id.org/biolink/vocab/Disease|https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/category\",\n          \"category\",\n          \"A Biolink category or class assigned to an entity, association, or result node.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult|https://w3id.org/biolink/vocab/Dataset|https://w3id.org/biolink/vocab/Disease|https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation|https://w3id.org/biolink/vocab/EntityToDiseaseAssociation|https://w3id.org/biolink/vocab/LogOddsAnalysisResult|https://w3id.org/biolink/vocab/PhenotypicFeature|https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation|https://w3id.org/biolink/vocab/Study\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/concept_count_object\",\n          \"concept count object\",\n          \"The number of instances in a dataset or cohort whose records contain the concept in the object slot of an association.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/concept_count_subject\",\n          \"concept count subject\",\n          \"The number of instances in a dataset or cohort whose records contain the concept in the subject slot of an association.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/concept_pair_count\",\n          \"concept pair count\",\n          \"The number of instances in a dataset or cohort whose records contain both the subject and object concept of an association.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/dataset_count\",\n          \"dataset count\",\n          \"The total number of instances in a dataset or cohort.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_study_results\",\n          \"has study results\",\n          \"Connects a study to instances of its study result.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Study\",\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult|https://w3id.org/biolink/vocab/LogOddsAnalysisResult\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n          \"has supporting studies\",\n          \"Connects an association to one or more studies that support or provide evidence for the association.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation|https://w3id.org/biolink/vocab/EntityToDiseaseAssociation|https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\",\n          \"https://w3id.org/biolink/vocab/Study\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/log_odds_ratio\",\n          \"log odds ratio\",\n          \"The natural logarithm of the odds ratio for an event or association in an exposed group versus a non-exposed group.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/LogOddsAnalysisResult\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/log_odds_ratio_95_ci\",\n          \"log odds ratio 95 ci\",\n          \"The 95 percent confidence interval within which the true log odds ratio for the sample population is expected to fall.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/LogOddsAnalysisResult\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/object\",\n          \"object\",\n          \"Connects an association to the object of the association, such as the phenotype in a disease-to-phenotype association.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation|https://w3id.org/biolink/vocab/EntityToDiseaseAssociation|https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\",\n          \"https://w3id.org/biolink/vocab/Disease|https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/predicate\",\n          \"predicate\",\n          \"The relationship type or edge label for an association, corresponding to rdf:predicate in RDF.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation|https://w3id.org/biolink/vocab/EntityToDiseaseAssociation|https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/subject\",\n          \"subject\",\n          \"Connects an association to the subject of the association, such as the disease in a disease-to-phenotype association.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation|https://w3id.org/biolink/vocab/EntityToDiseaseAssociation|https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\",\n          \"https://w3id.org/biolink/vocab/Disease|https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/supporting_data_set\",\n          \"supporting data set\",\n          \"Connects a study result or analysis result to the dataset that supports it.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",\n          \"https://w3id.org/biolink/vocab/Dataset\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/total_sample_size\",\n          \"total sample size\",\n          \"The total sample size represented by an analysis result.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/LogOddsAnalysisResult\",\n          \"\",\n          false\n        ]\n      ],\n      \"count\": 16\n    },\n    \"edge_properties\": {},\n    \"node_properties\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"class\"\n      ],\n      \"data\": [],\n      \"count\": 0\n    }\n  }\n}",
+      "result_chars": 9644,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"oard-kg\", \"query_string\": \"SELECT ?d ?label WHERE { ?d a <https://w3id.org/biolink/vocab/Disease> ; <http://www.w3.org/2000/01/rdf-schema#label> ?label . FILTER(CONTAINS(LCASE(?label), \\\"marfan\\\")) }\"}",
+      "duration_s": 0.263,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"graph_name\": \"oard-kg\",\n  \"columns\": [\n    \"d\",\n    \"label\"\n  ],\n  \"data\": [\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0007947\",\n      \"Marfan syndrome\"\n    ]\n  ],\n  \"count\": 1\n}",
+      "result_chars": 191,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"oard-kg\", \"query_string\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?phenotype ?phenotype_name ?log_odds_ratio ?total_sample_size WHERE {\\n  VALUES ?d { <http://purl.obolibrary.org/obo/MONDO_0007947> }\\n  { ?a bl:subject ?d ; bl:object ?phenotype . } UNION { ?a bl:object ?d ; bl:subject ?phenotype . }\\n  ?phenotype a bl:PhenotypicFeature ; rdfs:label ?phenotype_name .\\n  ?a bl:has_supporting_studies ?s .\\n  ?s bl:has_study_results ?r .\\n  ?r bl:log_odds_ratio ?log_odds_ratio .\\n  OPTIONAL { ?r bl:total_sample_size ?total_sample_size }\\n}\\nORDER BY DESC(?log_odds_ratio) ?phenotype_name ?phenotype\\nLIMIT 20\"}",
+      "duration_s": 1.806,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"graph_name\": \"oard-kg\",\n  \"columns\": [\n    \"phenotype\",\n    \"phenotype_name\",\n    \"log_odds_ratio\",\n    \"total_sample_size\"\n  ],\n  \"data\": [\n    [\n      \"http://purl.obolibrary.org/obo/HP_0012771\",\n      \"Increased arm span\",\n      \"7.35364\",\n      \"11\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0001166\",\n      \"Arachnodactyly\",\n      \"6.54267\",\n      \"38\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0001657\",\n      \"Prolonged QT interval\",\n      \"6.26843\",\n      \"423\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0001519\",\n      \"Disproportionate tall stature\",\n      \"6.16881\",\n      \"30\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0100775\",\n      \"Dural ectasia\",\n      \"5.98697\",\n      \"17\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0001238\",\n      \"Slender finger\",\n      \"5.85969\",\n      \"15\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0001083\",\n      \"Ectopia lentis\",\n      \"5.72587\",\n      \"44\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0000678\",\n      \"Dental crowding\",\n      \"5.55086\",\n      \"18\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0000098\",\n      \"Tall stature\",\n      \"5.11402\",\n      \"44\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0001644\",\n      \"Dilated cardiomyopathy\",\n      \"5.02672\",\n      \"421\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0025578\",\n      \"Aortic valve prolapse\",\n      \"4.86772\",\n      \"35\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0000767\",\n      \"Pectus excavatum\",\n      \"4.59803\",\n      \"87\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0000766\",\n      \"Abnormal sternum morphology\",\n      \"4.46636\",\n      \"22\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0001707\",\n      \"Abnormal right ventricle morphology\",\n      \"4.46095\",\n      \"12\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0012383\",\n      \"Bidirectional shunt\",\n      \"4.39151\",\n      \"13\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0000768\",\n      \"Pectus carinatum\",\n      \"4.39055\",\n      \"29\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0001382\",\n      \"Joint hypermobility\",\n      \"4.29836\",\n      \"55\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0001604\",\n      \"Vocal cord paresis\",\n      \"4.15883\",\n      \"56\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0002647\",\n      \"Aortic dissection\",\n      \"4.12633\",\n      \"56\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/HP_0004933\",\n      \"Ascending aortic dissection\",\n      \"4.10606\",\n      \"18\"\n    ]\n  ],\n  \"count\": 20\n}",
+      "result_chars": 2594,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"oard-kg\", \"query_string\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?phenotype ?phenotype_name (COUNT(*) AS ?n) (MAX(xsd:decimal(?lor)) AS ?maxlor) WHERE {\\n  VALUES ?d { <http://purl.obolibrary.org/obo/MONDO_0007947> }\\n  { ?a bl:subject ?d ; bl:object ?phenotype . } UNION { ?a bl:object ?d ; bl:subject ?phenotype . }\\n  ?phenotype a bl:PhenotypicFeature ; rdfs:label ?phenotype_name .\\n  ?a bl:has_supporting_studies ?s .\\n  ?s bl:has_study_results ?r .\\n  ?r bl:log_odds_ratio ?lor .\\n} GROUP BY ?phenotype ?phenotype_name ORDER BY DESC(?maxlor) LIMIT 15\"}",
+      "duration_s": 0.153,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"oard-kg\",\n  \"error\": \"Query execution failed: QueryBadFormed: A bad request has been sent to the endpoint: probably the SPARQL query is badly formed. \\n\\nResponse:\\nb'{\\\\n    \\\"exception\\\": \\\"Invalid SPARQL query: Prefix xsd was not registered using a PREFIX declaration\\\",\\\\n    \\\"metadata\\\": {\\\\n        \\\"line\\\": 3,\\\\n        \\\"positionInLine\\\": 56,\\\\n        \\\"startIndex\\\": 154,\\\\n        \\\"stopIndex\\\": 164\\\\n    },\\\\n    \\\"query\\\": \\\"PREFIX bl: <https://w3id.org/biolink/vocab/>\\\\\\\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\\\\\\\nSELECT ?phenotype ?phenotype_name (COUNT(*) AS ?n) (MAX(xsd:decimal(?lor)) AS ?maxlor) FROM <https://purl.org/okn/frink/kg/oard-kg>\\\\\\\\nWHERE {\\\\\\\\n  VALUES ?d { <http://purl.obolibrary.org/obo/MONDO_0007947> }\\\\\\\\n  { ?a bl:subject ?d ; bl:object ?phenotype . } UNION { ?a bl:object ?d ; bl:subject ?phenotype . }\\\\\\\\n  ?phenotype a bl:PhenotypicFeature ; rdfs:label ?phenotype_name .\\\\\\\\n  ?a bl:has_supporting_studies ?s .\\\\\\\\n  ?s bl:has_study_results ?r .\\\\\\\\n  ?r bl:log_odds_ratio ?lor .\\\\\\\\n} GROUP BY ?phenotype ?phenotype_name ORDER BY DESC(?maxlor) LIMIT 15\\\",\\\\n    \\\"resultsize\\\": 0,\\\\n    \\\"status\\\": \\\"ERROR\\\",\\\\n    \\\"time\\\": {\\\\n        \\\"computeResult\\\": 0,\\\\n        \\\"total\\\": 0\\\\n    }\\\\n}'\",\n  \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?phenotype ?phenotype_name (COUNT(*) AS ?n) (MAX(xsd:decimal(?lor)) AS ?maxlor) FROM <https://purl.org/okn/frink/kg/oard-kg>\\nWHERE {\\n  VALUES ?d { <http://purl.obolibrary.org/obo/MONDO_0007947> }\\n  { ?a bl:subject ?d ; bl:object ?phenotype . } UNION { ?a bl:object ?d ; bl:subject ?phenotype . }\\n  ?phenotype a bl:PhenotypicFeature ; rdfs:label ?phenotype_name .\\n  ?a bl:has_supporting_studies ?s .\\n  ?s bl:has_study_results ?r .\\n  ?r bl:log_odds_ratio ?lor .\\n} GROUP BY ?phenotype ?phenotype_name ORDER BY DESC(?maxlor) LIMIT 15\"\n}",
+      "result_chars": 1939,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"auto_expand_descendants\": false, \"graph_name\": \"oard-kg\", \"query_string\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\\nSELECT (COUNT(*) AS ?rows) (COUNT(DISTINCT ?phenotype) AS ?phenos) (MAX(xsd:double(?lor)) AS ?maxlor) WHERE {\\n  VALUES ?d { <http://purl.obolibrary.org/obo/MONDO_0007947> }\\n  { ?a bl:subject ?d ; bl:object ?phenotype . } UNION { ?a bl:object ?d ; bl:subject ?phenotype . }\\n  ?phenotype a bl:PhenotypicFeature .\\n  ?a bl:has_supporting_studies ?s .\\n  ?s bl:has_study_results ?r .\\n  ?r bl:log_odds_ratio ?lor .\\n}\"}",
+      "duration_s": 0.548,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"graph_name\": \"oard-kg\",\n  \"columns\": [\n    \"rows\",\n    \"phenos\",\n    \"maxlor\"\n  ],\n  \"data\": [\n    [\n      \"211\",\n      \"207\",\n      \"7.35364\"\n    ]\n  ],\n  \"count\": 1\n}",
+      "result_chars": 173,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "776 chars of CSV",
+      "duration_s": 0.002,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_schema",
+      "query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_schema": 1,
+      "query": 4,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_schema",
+      "query",
+      "query",
+      "query",
+      "query",
+      "submit_csv"
+    ],
+    "total_calls": 6,
+    "queries_run": 4,
+    "queries_ok": 4,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 3.028,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

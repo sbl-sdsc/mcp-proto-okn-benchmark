@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_autoimmune",
+  "wall_s": 259.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with the top 15 autoimmune conditions that have both catalogued research datasets (NDE) and EHR-derived disease-to-phenotypic-feature associations (OARD-KG), ranked by distinct dataset count with ties broken by IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

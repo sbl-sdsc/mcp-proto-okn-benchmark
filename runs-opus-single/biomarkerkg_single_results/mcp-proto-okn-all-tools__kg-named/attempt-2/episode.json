@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_single",
+  "wall_s": 87.78,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: 40 biomarker–specimen pairs diagnostic for cirrhosis of liver (MONDO_0005155) via `OBCI_1000002`, joined to anatomical sources via `OBCI_1000018`.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

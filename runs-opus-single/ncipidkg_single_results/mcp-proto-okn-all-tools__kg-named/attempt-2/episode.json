@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_single",
+  "wall_s": 45.61,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: 87 protein-to-protein pairs annotated with protein SUMOylation (GO:0016925), deduplicated across the 90 statement records, ordered by descending evidence count then source and target symbol.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 95.26,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted. Two islet genes annotated to \"hormone secretion\" (GO_0046879) meet the |log2FC| ≥ 6 and adjusted p < 1e-20 threshold in the Gene Expression Atlas: **FFAR4** (2 contrasts, max |log2FC| = 7.8) and **GLP1R** (1 contrast, max |log2FC| = 7.1).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

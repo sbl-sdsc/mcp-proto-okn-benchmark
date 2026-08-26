@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 591.89,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Based on exhaustive verification in the `rdkg` graph, I confirmed that the set of diseases exactly annotated with the phenotype \"neurological involvement\" (interpreted as `HP_0000707`, \"Abnormality of the nervous system,\" matched literally without expansion to any subtype/descendant terms) has **zero intersection** with diseases that have a recorded causal `SequenceVariant` (via `causes_condition` + `has_gene`). I checked this both via direct join and confirmed the underlying disease sets are disjoint (183 diseases with the exact phenotype vs. 211 diseases with causal variants, 0 overlap).\n\nSince there are no causal genes for rare diseases with this exact phenotype term on record in `rdkg`, there is nothing to look up in the `gene-expression-atlas-okn` graph. I submitted the header-only CSV as the valid empty-result answer.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 620.48,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've submitted the results as a CSV file containing the top 15 causal genes for neurological rare diseases with strong differential expression signatures (absolute log2 fold change ≥ 2, adjusted p-value < 1e-10). \n\nThe genes are ranked by the number of expression contrasts they appear in, with ties broken alphabetically by gene symbol. Each row includes:\n- Gene symbol\n- Number of distinct neurological features across all diseases it causes\n- Number of distinct rare diseases it causes\n- Number of expression contrasts meeting the threshold\n- Largest absolute log2 fold change\n- Full IRI for the gene",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,16 @@
+gene_iri,gene_symbol,neurological_features_count,disease_count,expression_contrast_count,largest_absolute_log2_fold_change
+https://www.ncbi.nlm.nih.gov/gene/9881,TRANK1,5,1,68,5.0
+https://www.ncbi.nlm.nih.gov/gene/8291,DYSF,3,1,53,7.5
+https://www.ncbi.nlm.nih.gov/gene/3949,LDLR,1,1,49,4.4
+https://www.ncbi.nlm.nih.gov/gene/94,ACVRL1,1,1,41,6.7
+https://www.ncbi.nlm.nih.gov/gene/2022,ENG,1,2,35,9.7
+https://www.ncbi.nlm.nih.gov/gene/675,BRCA2,7,1,34,6.0
+https://www.ncbi.nlm.nih.gov/gene/100,ADA,1,1,32,8.1
+https://www.ncbi.nlm.nih.gov/gene/672,BRCA1,4,1,32,5.3
+https://www.ncbi.nlm.nih.gov/gene/4647,MYO7A,7,2,32,8.3
+https://www.ncbi.nlm.nih.gov/gene/3784,KCNQ1,4,1,31,6.1
+https://www.ncbi.nlm.nih.gov/gene/203859,ANO5,1,1,30,9.4
+https://www.ncbi.nlm.nih.gov/gene/2200,FBN1,6,3,27,8.0
+https://www.ncbi.nlm.nih.gov/gene/861,RUNX1,1,2,27,8.2
+https://www.ncbi.nlm.nih.gov/gene/2628,GATM,3,1,26,9.3
+https://www.ncbi.nlm.nih.gov/gene/6792,CDKL5,1,1,23,4.9

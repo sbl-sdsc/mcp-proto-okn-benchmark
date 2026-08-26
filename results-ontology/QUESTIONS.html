@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The six ontology questions and their controls, across three models</title>
+<style>
+:root { --ink:#0b0b0b; --muted:#52514e; --rule:#e1e0d9; --surface:#fcfcfb; }
+* { box-sizing: border-box; }
+body { margin:0 auto; padding:40px 24px 80px; max-width:1080px; background:#fff;
+  color:var(--ink); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 1rem; text-wrap:balance; }
+h2 { font-size:1.4rem; margin:3rem 0 .75rem; padding-top:.5rem; }
+h3 { font-size:1.1rem; margin:2rem 0 .5rem; }
+p { margin:0 0 1rem; }
+hr { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+a { color:#1c5cab; }
+code { font:0.9em ui-monospace,Menlo,monospace; background:#f4f3ef;
+  padding:.1em .35em; border-radius:3px; }
+pre { background:#f7f6f2; border:1px solid var(--rule); border-radius:4px;
+  padding:.9rem 1rem; overflow-x:auto; margin:0 0 1.25rem; }
+pre code { background:none; padding:0; font-size:.82rem; line-height:1.5;
+  white-space:pre; }
+figure { margin:1.5rem 0 2rem; }
+figure svg { display:block; border:1px solid var(--rule); border-radius:4px;
+  background:var(--surface); }
+figcaption { color:var(--muted); font-size:.875rem; line-height:1.55; margin-top:.7rem; }
+figcaption p { margin:0 0 .55rem; }
+figcaption p:last-child { margin-bottom:0; }
+blockquote { margin:0 0 1.25rem; padding:.1rem 0 .1rem 1rem;
+  border-left:3px solid var(--rule); color:var(--muted); }
+blockquote p:last-child { margin-bottom:0; }
+table { border-collapse:collapse; margin:0 0 1.5rem; font-size:.9rem;
+  font-variant-numeric:tabular-nums; display:block; overflow-x:auto; }
+th,td { border-bottom:1px solid var(--rule); padding:.45rem .8rem; text-align:left;
+  white-space:nowrap; }
+th { font-weight:600; border-bottom:1.5px solid #c3c2b7; }
+ul { margin:0 0 1rem; padding-left:1.3rem; }
+li { margin:0 0 .4rem; }
+@media print { body { max-width:none; padding:0; } figure { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<h1>The six ontology questions and their controls, across three models</h1>
+<p>This corpus asks whether a model works out, <strong>unprompted</strong>, that a question needs an ontology hierarchy. Each of six categories is a pair: an <code>-expand</code> arm whose answer requires walking the <code>subClassOf*</code> closure, and an <code>-exact</code> arm whose prompt adds one sentence — <em>"use the term exactly as I have given it"</em> — and whose key is the unexpanded answer. Neither prompt mentions subtypes, descendants or ontologies; recognizing that the data is annotated at specific terms is the task.</p>
+<p>Every figure here is derived from <code>runs-*-ontology/conditions/*.json</code> and can be recomputed from <code>summary.csv</code> in the same directories.</p>
+<h2>The matrix</h2>
+<p>Attempts answered exactly, out of 3, as <code>expand / exact</code>:</p>
+<table><thead><tr>
+<th>Category (ontology)</th>
+<th>Opus 5</th>
+<th>Sonnet 5</th>
+<th>Haiku 4.5</th>
+<th>Total</th>
+</tr></thead><tbody>
+<tr><td>cardiovascular (MONDO)</td><td>3/3</td><td>3/3</td><td>0/1</td><td><strong>13/18</strong></td></tr>
+<tr><td>hormone secretion (GO)</td><td>3/3</td><td>1/3</td><td>0/1</td><td>11/18</td></tr>
+<tr><td>metabolic (MONDO)</td><td>2/3</td><td>3/1</td><td>0/2</td><td>11/18</td></tr>
+<tr><td>neurological (HPO)</td><td>1/3</td><td>0/3</td><td>0/3</td><td>10/18</td></tr>
+<tr><td>autoimmune (MONDO)</td><td>3/3</td><td>2/1</td><td>0/0</td><td>9/18</td></tr>
+<tr><td>musculoskeletal (MONDO)</td><td>3/3</td><td>1/1</td><td>0/0</td><td><strong>8/18</strong></td></tr>
+</tbody></table>
+<table><thead><tr>
+<th></th>
+<th>Opus 5</th>
+<th>Sonnet 5</th>
+<th>Haiku 4.5</th>
+</tr></thead><tbody>
+<tr><td><code>-expand</code> arms (the question)</td><td><strong>15/18</strong></td><td>10/18</td><td><strong>0/18</strong></td></tr>
+<tr><td><code>-exact</code> arms (the control)</td><td>18/18</td><td>12/18</td><td>7/18</td></tr>
+<tr><td>all attempts</td><td>33/36</td><td>22/36</td><td>7/36</td></tr>
+<tr><td>records always exact</td><td>10/12</td><td>5/12</td><td>1/12</td></tr>
+<tr><td>mean F1</td><td>0.9685</td><td>0.6778</td><td>0.2233</td></tr>
+</tbody></table>
+<p><strong>F1</strong> is partial credit over the answer's rows as a multiset: <code>precision</code> = matching rows ÷ rows returned, <code>recall</code> = matching rows ÷ rows in the key, <code>F1 = 2PR/(P+R)</code>. A row matches only if it agrees cell for cell, with IRIs compared by local name where unambiguous and decimals at 6 significant digits. Where a table reports a <em>mean</em>, F1 is averaged across a question's attempts first and then across questions. Full definition in <a href="SUMMARY.html"><code>SUMMARY.md</code></a>.</p>
+<h2>What the rows say</h2>
+<p><strong>Haiku scores 0 of 18 on the question arms, and every one of its 7 successes is a control.</strong> The combined 7/36 reads as "sometimes succeeds"; split by arm it is "never expands, sometimes obeys." Those are different claims, and only the split supports one. Read this beside the single-graph corpus, where Haiku already misses 14 of 36 with no ontology involved — its failure here is not specific to hierarchies.</p>
+<p><strong>Opus's entire deficit is two records.</strong> It is 18/18 on every control and 15/18 on the questions, losing one attempt on <code>oard-kg-expand_metabolic</code> and two on <code>rdkg-expand_neurological</code>. Nine of the twelve records are perfect. This is not a model that is unreliable across the corpus; it is a model that is completely reliable except on one hard record.</p>
+<p><strong>The neurological pair is the widest split in the corpus: 1/9 on expand, 9/9 on exact.</strong> That is by design. rdkg annotates <code>HP_0000707</code> zero times directly, so obeying "use the term exactly" correctly returns the empty table — trivial to get right — while the question arm requires reaching 459 phenotypes through the closure. All three models obey; only Opus ever expands.</p>
+<p><strong>Sonnet is the only model whose controls are worse than its questions on some categories.</strong> It is 3/3 on <code>oard-kg-expand_metabolic</code> but 1/3 on the matching control, and 2/3 versus 1/3 on autoimmune. A control miss means it expanded when told not to — a compliance failure, not a capability one.</p>
+<h2>What the failures were, by name</h2>
+<p>The corpus ships a control per known mistake: the answer key with exactly one thing broken. An answer that reproduces a control's table is diagnosable rather than merely wrong, and the scorer records the match (<code>--controls controls-ontology</code>). Six recorded misses carry a named cause:</p>
+<table><thead><tr>
+<th>Model</th>
+<th>Record</th>
+<th>Reproduces</th>
+</tr></thead><tbody>
+<tr><td>Sonnet 5</td><td><code>nde-exact_autoimmune</code> (×2)</td><td><code>autoimmune/B-keyword-matching</code></td></tr>
+<tr><td>Sonnet 5</td><td><code>pankgraph-expand_hormonesecretion</code></td><td><code>hormonesecretion/A-root-term-only</code></td></tr>
+<tr><td>Haiku 4.5</td><td><code>nde-exact_autoimmune</code> (×2)</td><td><code>autoimmune/B-keyword-matching</code></td></tr>
+<tr><td>Haiku 4.5</td><td><code>nde-expand_autoimmune</code></td><td><code>autoimmune/B-keyword-matching</code></td></tr>
+</tbody></table>
+<p>The <code>-exact</code> hits are the sharpest result here. Both models were told to use the term literally and instead produced the <strong>keyword-matching</strong> table: they did not merely disobey, they faked the hierarchy with a substring test on the label. A column diagnostic saying <em>"0/3 columns align"</em> cannot express that; a control name can.</p>
+<h2>Cost</h2>
+<table><thead><tr>
+<th></th>
+<th>Opus 5</th>
+<th>Sonnet 5</th>
+<th>Haiku 4.5</th>
+</tr></thead><tbody>
+<tr><td>total cost</td><td>≥$26.73</td><td>≥$22.34</td><td>$8.38</td></tr>
+<tr><td>server time</td><td>≥3296s</td><td>≥3681s</td><td>4165s</td></tr>
+<tr><td>queries run</td><td>≥457</td><td>≥595</td><td>502</td></tr>
+</tbody></table>
+<p>The <code>≥</code> marks rows containing an attempt killed at the 900s deadline: its server time stopped early and its cost was never reported, so those totals understate — and they understate most for the models that struggled most. Haiku again spends the most server time for the fewest correct answers.</p>
+<h2>Two cautions on reading these numbers</h2>
+<p><strong>Several attempts were degraded by the endpoint, not by the model.</strong> The recorded sweep includes attempts that lost 120s per call to upstream timeouts, and one Opus attempt on <code>rdkg-expand_neurological</code> hit the 900s agent deadline with no answer submitted. Where an attempt died on the plumbing, the score is a floor rather than a measurement.</p>
+<p><strong>The server can expand without being asked.</strong> Where the <code>query</code> tool's rewriter does not collide with the agent's own bindings, <code>auto_expand_descendants</code> expands <strong>silently and by default</strong> — the same query returned 71 genes with the default and 5 with it disabled. An exact answer on an <code>-expand</code> arm is therefore not by itself evidence that the agent reasoned about hierarchies. The <code>benchmarks-ontology/README.md</code> records this, along with the rewriter defect that makes the converse fail: colliding bindings produce invalid SPARQL returned as <code>ok: true</code>, which every counter reads as an agent that chose not to expand.</p>
+</body>
+</html>

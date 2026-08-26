@@ -162,6 +162,17 @@ class ToolCall:
     #: saw it. Sorted, so the log is stable. Empty in an unguarded run — and in
     #: a guarded one, this is the evidence that the ablation held.
     redacted: list[str] = field(default_factory=list)
+    #: The upstream failure a *successful* reply carried in its payload, if any.
+    #:
+    #: Some tools answer ``isError=False`` and put the failure in the body — the
+    #: remote ``get_descendants`` returns ``{"descendant_count": 0,
+    #: "descendants": [], "error": "... HTTP Error 429 ..."}`` when Ubergraph
+    #: rate-limits it. To every counter that call is a success returning an
+    #: empty set, so an episode derailed by one reads as an agent that chose not
+    #: to expand. Recorded separately from :attr:`ok`, which stays what the
+    #: protocol said, so the distinction between "the tool failed" and "the tool
+    #: said it succeeded and failed anyway" survives into the log.
+    soft_error: str | None = None
 
 
 @dataclass
@@ -182,6 +193,16 @@ class CallLog:
     #: the episode simply arrives with no tools and looks like a wrong answer.
     #: Recording it in the log is the only channel back to the parent.
     startup_error: str | None = None
+    #: Why the upstream session died mid-episode, when it did.
+    #:
+    #: Distinct from :attr:`startup_error`, and the distinction is the point: an
+    #: episode that never had tools measured nothing, while one that lost them
+    #: part-way had a real run cut short, and the calls above this line are
+    #: still evidence. Set when the connection drops under a live episode --
+    #: observed when a 429 on ``get_descendants`` took the streamable-HTTP
+    #: session with it -- after which the proxy keeps serving so the answer
+    #: channel stays open.
+    lost_upstream: str | None = None
     #: Where to flush to. ``None`` in tests, which do not need a file.
     log_path: Path | None = None
     csv_path: Path | None = None
@@ -189,6 +210,11 @@ class CallLog:
     def fail(self, error: str) -> None:
         """Record that the proxy could not start, and flush immediately."""
         self.startup_error = error
+        self.flush()
+
+    def lose(self, reason: str) -> None:
+        """Record that the upstream session died mid-episode, and flush."""
+        self.lost_upstream = reason
         self.flush()
 
     def record(self, call: ToolCall) -> None:
@@ -236,11 +262,14 @@ class CallLog:
 
         withheld: dict[str, int] = {}
         blocked: dict[str, int] = {}
+        soft: dict[str, int] = {}
         for c in self.calls:
             if c.error == WITHHELD:
                 withheld[c.name] = withheld.get(c.name, 0) + 1
             if c.redacted:
                 blocked[c.name] = blocked.get(c.name, 0) + 1
+            if c.soft_error:
+                soft[c.name] = soft.get(c.name, 0) + 1
 
         queries = [c for c in used if c.row_count is not None or _is_query(c.name)]
         introspection = sum(1 for c in queries if _is_introspection(c.args))
@@ -264,6 +293,11 @@ class CallLog:
             # capability the ablation removed, and the arm would otherwise have
             # measured nothing.
             "leaks_blocked": blocked,
+            # Replies that reported success and carried a failure anyway, per
+            # tool. Non-zero means at least one "the agent got an empty result"
+            # in this episode was really "the server broke and said so quietly",
+            # which is a fact about the server and not about the agent.
+            "upstream_soft_errors": soft,
             "server_time_s": self.server_time_s,
             "submitted": self.submitted_csv is not None,
             # An episode that made no call and submitted nothing did not answer
@@ -271,6 +305,11 @@ class CallLog:
             # the two the same attributes a plumbing failure to the server.
             "blocked": not self.calls and self.submitted_csv is None,
             "startup_error": self.startup_error,
+            # Set when the session died under a live episode rather than never
+            # opening. An episode carrying this did not necessarily fail at the
+            # question -- read the calls above it before scoring the silence
+            # that follows.
+            "lost_upstream": self.lost_upstream,
         }
 
     def dump(self, path: Path) -> None:
@@ -354,12 +393,51 @@ def _content_text(result: types.CallToolResult) -> str:
     return "\n".join(parts)
 
 
+#: Consecutive failed forwarded calls before the session is declared dead.
+#:
+#: The holder task in :mod:`okn_benchmark.proxy_main` catches the case where the
+#: connection raises on its way out, but a session can also die *quietly*: the
+#: transport closes, every ``tools/call`` comes back "Session terminated", and
+#: the context manager never raises, so nothing marks the upstream lost. Observed
+#: as an episode where one query hit its read timeout and the following 73 calls
+#: all failed the same way while the agent polled ``SELECT ?s WHERE { ?s ?p ?o }
+#: LIMIT 1`` waiting for it to come back.
+#:
+#: Counting consecutive failures catches that without having to enumerate the
+#: exception types a dead transport can raise — whatever the reason, a server
+#: that has failed three times in a row and is still failing is not answering
+#: this episode's questions. Reset by any success, so a slow server that errors
+#: intermittently is never cut off.
+CONSECUTIVE_FAILURES_FATAL = 3
+
+#: A failure a tool reported inside a reply it called successful. Matches the
+#: JSON ``"error": "..."`` key servers use for this; the message is captured so
+#: the log says what broke rather than only that something did.
+_SOFT_ERROR = re.compile(r'"error"\s*:\s*"((?:[^"\\]|\\.){1,600})"')
+
+
+def _soft_error(result: types.CallToolResult, text: str) -> str | None:
+    """The upstream failure this reply carried despite reporting success.
+
+    Only consulted when the protocol said the call was fine, so a genuine error
+    reply is never double-counted. A heuristic like :func:`_is_query` and
+    :func:`_row_count`, and deliberately the same trade: it reads one common
+    convention and gives up quietly on anything else, because a miss costs a
+    log field and never a score. Nothing the agent sees changes here — see
+    ``strict_upstream_errors`` in :func:`build_server` for the switch that does.
+    """
+    if result.isError:
+        return None
+    match = _SOFT_ERROR.search(text)
+    return match.group(1)[:600] if match else None
+
+
 #: Keys a server might return its result rows under.
 _ROW_KEYS = ("rows", "results", "bindings", "data", "records")
 
 
 def _row_count(text: str) -> int | None:
-    """How many rows a forwarded query returned, or ``None`` if unrecognisable.
+    """How many rows a forwarded query returned, or ``None`` if unrecognizable.
 
     The neutral tool knows its own row count; a forwarded one returns whatever
     shape its server likes, so this reads the common ones and gives up quietly
@@ -393,7 +471,9 @@ def _submit_tool() -> types.Tool:
         name=SUBMIT_TOOL,
         description=(
             "Save your final result table as CSV. Include a header row of column "
-            "names. Call this exactly once, when you are confident in the answer."
+            "names. If nothing satisfies the question, send the header row on its "
+            "own: an empty result is an answer, and is not the same as not "
+            "answering. Call this exactly once, when you are confident in the answer."
         ),
         inputSchema={
             "type": "object",
@@ -525,6 +605,7 @@ def build_server(
     disabled: frozenset[str] = frozenset(),
     guard: bool = False,
     exempt: frozenset[str] = frozenset(),
+    strict_upstream_errors: bool = False,
 ) -> Server:
     """Build the MCP server the agent under test connects to.
 
@@ -532,6 +613,15 @@ def build_server(
     ``exempt`` names tools still allowed to introduce graph shortnames — for
     withholding ``list_graphs`` while keeping a router whose whole purpose is to
     name graphs.
+
+    ``strict_upstream_errors`` marks a reply that reported success while
+    carrying a failure in its payload as an error, so the agent treats it as one
+    instead of accepting the empty result it came with. Off by default, and the
+    default is the honest one: a server that fails softly is a fact about that
+    server, and hiding it behind the proxy would flatter the very thing under
+    test. Turn it on to keep an episode moving through a flaky upstream, and say
+    so when reporting the numbers. Either way the payload is forwarded
+    unchanged; only the error flag differs.
     """
     server: Server = Server(
         "okn-benchmark", instructions=instructions_for(level, upstream)
@@ -541,6 +631,10 @@ def build_server(
     # from each call's arguments before that call's reply is examined, so a name
     # it asked about always comes back intact.
     seen: set[str] = set()
+
+    # Forwarded calls that have failed back-to-back. A list because the call
+    # handler is a closure and this is the one thing it mutates.
+    failures = [0]
 
     @server.list_tools()  # type: ignore[no-untyped-call, untyped-decorator]
     async def _list_tools() -> list[types.Tool]:
@@ -644,13 +738,44 @@ def build_server(
                     error=message,
                 )
             )
+            failures[0] += 1
+            if upstream.lost is None and failures[0] >= CONSECUTIVE_FAILURES_FATAL:
+                upstream.lost = (
+                    f"{failures[0]} consecutive upstream failures, last: {message}"
+                )
+                log.lose(upstream.lost)
+            if upstream.lost is not None:
+                # Say that it is over. An ordinary "ERROR: ..." reads as a
+                # transient failure worth retrying, and against a dead session
+                # every retry fails instantly, so the agent loops: one observed
+                # episode spent its whole remaining budget on 86 such calls and
+                # submitted nothing. The answer channel is served locally and is
+                # still open, so the useful thing to say is that retrying is
+                # pointless and submitting is not.
+                #
+                # This is guidance, which every other message here avoids -- but
+                # it is guidance about the harness having broken, reachable only
+                # once the episode is already unmeasurable, and it says nothing
+                # about the question or which graphs answer it.
+                return _say(
+                    f"ERROR: {message}\n\n"
+                    "The connection to the server under test is gone and will "
+                    "not come back. Every one of its tools will now fail the "
+                    "same way, so retrying is pointless. If what you already "
+                    f"have is enough to answer, call {SUBMIT_TOOL} now. If it "
+                    "is not, stop and say you could not reach the server.",
+                    is_error=True,
+                )
             return _say(f"ERROR: {message}", is_error=True)
+
+        failures[0] = 0
 
         removed: set[str] = set()
         if guard and name not in exempt:
             result, removed = _scrub_result(result, seen)
 
         text = _content_text(result)
+        soft = _soft_error(result, text)
         log.record(
             ToolCall(
                 name=name,
@@ -662,8 +787,14 @@ def build_server(
                 result=_clip(text, name),
                 result_chars=len(text),
                 redacted=sorted(removed),
+                soft_error=soft,
             )
         )
+        if soft and strict_upstream_errors:
+            # The flag's whole effect, and all of it: the content the server
+            # sent still goes back verbatim, only relabelled as the failure it
+            # already said it was.
+            result = result.model_copy(update={"isError": True})
         # Forwarded verbatim, structuredContent included. Rewriting a
         # server's output here would hide a real difference between servers
         # -- and dropping structuredContent trips the SDK's outputSchema

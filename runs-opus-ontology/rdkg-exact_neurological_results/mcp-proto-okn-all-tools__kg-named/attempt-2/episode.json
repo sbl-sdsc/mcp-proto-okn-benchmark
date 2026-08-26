@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 224.46,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: header row only.\n\n| Column | Meaning |\n|---|---|\n| `gene_symbol` | causal gene symbol |\n| `neurological_feature_count` | distinct phenotypic features across its causal diseases |\n| `disease_count` | number of those diseases |\n| `contrast_count` | distinct human expression contrasts |\n| `max_abs_log2fc` | largest absolute log2 fold change |\n\nOne flag worth raising: if your underlying intent was \"diseases with *any* nervous-system phenotype\" rather than \"diseases tagged with the grouping term itself,\" then descendant expansion of HP:0000707 is what you actually want, and that version returns a populated table. Say the word and I'll rerun it that way — but as literally specified, the honest answer is that nothing qualifies.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

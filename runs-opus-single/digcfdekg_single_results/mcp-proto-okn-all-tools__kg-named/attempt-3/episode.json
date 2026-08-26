@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_single",
+  "wall_s": 30.05,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — top 10 genes for type 2 diabetes mellitus (MONDO_0005148) by descending Gene_to_Trait weight.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,6 @@
+Return the top 10 phenotypic features associated with Marfan syndrome, where "associated" means the disease and the phenotype are the two ends of a recorded association whose supporting study reports a log odds ratio. Return phenotype IRI, phenotype name, log odds ratio, and the sample size behind that log odds ratio, ranked by descending log odds ratio, then alphabetically by phenotype name, then by phenotype IRI to break ties.
+
+Use this knowledge graph: oard-kg.
+
+Save the results as a csv file, no prose!
+Call the submit_csv tool with the complete result table. Use a header row of column names. If nothing satisfies the question, submit the header row on its own — an empty result is an answer, and is not the same as not answering. Write IRIs in full — the complete IRI, not a prefixed or abbreviated form.

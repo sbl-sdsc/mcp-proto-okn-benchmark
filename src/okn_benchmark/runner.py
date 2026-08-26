@@ -118,11 +118,28 @@ DISALLOWED = (
 )
 
 #: Appended to every prompt, byte-identical in every arm.
+#: The answer-format instruction appended to every prompt.
+#:
+#: The empty-result sentence earns its place. "The answer is the empty set" is a
+#: finding; "I could not do this" is a failure, and without the sentence an agent
+#: that correctly finds nothing has no way to say the first. It may reasonably
+#: read "the complete result table" as *do not call the tool when there is no
+#: table*, submit nothing, and land in the same bucket as an episode that timed
+#: out. The harness already tells those apart -- a header-only submission records
+#: `submitted: True` with zero rows, a silent one records `submitted: False` --
+#: but only if the agent knows the move exists.
+#:
+#: It lives here, in the shared suffix, rather than in the records that can
+#: actually return nothing. Per-record it would leak: telling one question "if
+#: nothing qualifies, send the header row" hints that empty is a plausible
+#: answer, which for the compliance arm gives away the whole test. Said to every
+#: question, it says nothing about any of them.
 CSV_SUFFIX = (
     "Save the results as a csv file, no prose!\n"
     f"Call the {SUBMIT_TOOL} tool with the complete result table. Use a header row "
-    "of column names. Write IRIs in full — the complete IRI, not a prefixed or "
-    "abbreviated form."
+    "of column names. If nothing satisfies the question, submit the header row on "
+    "its own — an empty result is an answer, and is not the same as not answering. "
+    "Write IRIs in full — the complete IRI, not a prefixed or abbreviated form."
 )
 
 #: The system prompt. Deliberately minimal: what the agent knows about the data
@@ -215,6 +232,7 @@ def mcp_config(
     csv_path: Path,
     disabled_tools: tuple[str, ...] = (),
     leak_exempt: tuple[str, ...] = (),
+    strict_upstream_errors: bool = False,
 ) -> str:
     """The ``--mcp-config`` payload: spawn our proxy, and only our proxy.
 
@@ -244,6 +262,11 @@ def mcp_config(
         args += ["--without-tool", name]
     for name in sorted(leak_exempt):
         args += ["--leak-exempt", name]
+    if strict_upstream_errors:
+        # Rides here for the same reason disabled_tools does: it changes what
+        # the agent experiences, so it has to land in command.txt where
+        # `recorded` will refuse to hand a strict attempt back to a plain run.
+        args += ["--strict-upstream-errors"]
     if profile_path is not None:
         args += ["--profile", str(profile_path.resolve())]
     return json.dumps(
@@ -271,6 +294,7 @@ def command(
     max_turns: int | None = None,
     disabled_tools: tuple[str, ...] = (),
     leak_exempt: tuple[str, ...] = (),
+    strict_upstream_errors: bool = False,
 ) -> list[str]:
     """The full ``claude`` invocation for one episode."""
     cmd = [
@@ -290,6 +314,7 @@ def command(
             csv_path=csv_path,
             disabled_tools=disabled_tools,
             leak_exempt=leak_exempt,
+            strict_upstream_errors=strict_upstream_errors,
         ),
         "--strict-mcp-config",
         # Isolation — see the module docstring. Note there is deliberately
@@ -330,6 +355,7 @@ async def run_once(
     resume: bool = False,
     disabled_tools: tuple[str, ...] = (),
     leak_exempt: tuple[str, ...] = (),
+    strict_upstream_errors: bool = False,
 ) -> AgentRun:
     """Run one question in one condition, writing its artefacts to ``out_dir``.
 
@@ -353,6 +379,7 @@ async def run_once(
         max_turns=max_turns,
         disabled_tools=disabled_tools,
         leak_exempt=leak_exempt,
+        strict_upstream_errors=strict_upstream_errors,
     )
 
     if resume:

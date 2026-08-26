@@ -1,0 +1,70 @@
+{
+  "calls": [
+    {
+      "name": "get_schema",
+      "args": "{\"graph_name\": \"digcfdekg\"}",
+      "duration_s": 0.116,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"graph_name\": \"digcfdekg\",\n  \"schema\": {\n    \"classes\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\"\n      ],\n      \"data\": [\n        [\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"Statement\",\n          \"A reified RDF statement (subject-predicate-object) representing one association edge and carrying its probability weight, score type, edge type, and provenance (source and generating method).\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Factor\",\n          \"Factor\",\n          \"A latent factor (about 4,000) learned by the EAGGL method that models a disease mechanism shared across genes, gene sets, and traits.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Gene\",\n          \"Gene\",\n          \"A human gene, identified by its NCBI (Entrez) Gene identifier. About 20,000 genes are represented.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneFactorAssociation\",\n          \"GeneFactorAssociation\",\n          \"A reified association linking a gene to a latent factor (disease mechanism).\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneInGeneSetAssociation\",\n          \"GeneInGeneSetAssociation\",\n          \"A reified association recording membership of a gene in a gene set.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet\",\n          \"GeneSet\",\n          \"A set of genes derived from a CFDE data-generation program dataset, used as a unit of evidence that links genes to traits.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSetFactorAssociation\",\n          \"GeneSetFactorAssociation\",\n          \"A reified association linking a gene set to a latent factor.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSetTraitAssociation\",\n          \"GeneSetTraitAssociation\",\n          \"A reified association linking a gene set to a trait it predicts.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneTraitAssociation\",\n          \"GeneTraitAssociation\",\n          \"A reified association linking a gene to a trait, annotated with a probability weight, score type, and generating method.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GenerationMethod\",\n          \"GenerationMethod\",\n          \"A computational method used to infer associations in the graph, namely PIGEAN or EAGGL.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/ScoreType\",\n          \"ScoreType\",\n          \"The type of statistical score reported for an association, such as the PIGEAN combined score.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Trait\",\n          \"Trait\",\n          \"A human trait, disease, or phenotype endpoint (about 7,000), identified using ontologies such as Orphanet, EFO, MONDO, and HPO.\",\n          \"Class\"\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/TraitFactorAssociation\",\n          \"TraitFactorAssociation\",\n          \"A reified association linking a trait to a latent factor that models its mechanism.\",\n          \"Class\"\n        ]\n      ],\n      \"count\": 13\n    },\n    \"predicates\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"source_class\",\n        \"target_class\",\n        \"has_edge_properties\"\n      ],\n      \"data\": [\n        [\n          \"http://purl.org/dc/terms/source\",\n          \"source\",\n          \"The data source or method from which the association was derived (e.g. PIGEAN, EAGGL).\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n          \"object\",\n          \"The entity in the object position of a reified association.\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Trait|https://purl.org/okn/frink/kg/digcfdekg/schema/Factor|https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet\",\n          false\n        ],\n        [\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate\",\n          \"predicate\",\n          \"The relationship type (object property) asserted by a reified association.\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",\n          \"subject\",\n          \"The entity in the subject position of a reified association.\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Gene|https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet|https://purl.org/okn/frink/kg/digcfdekg/schema/Trait\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2000/01/rdf-schema#label\",\n          \"label\",\n          \"A human-readable label for an entity.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Gene|https://purl.org/okn/frink/kg/digcfdekg/schema/Trait|https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet|https://purl.org/okn/frink/kg/digcfdekg/schema/Factor|https://purl.org/okn/frink/kg/digcfdekg/schema/GenerationMethod|https://purl.org/okn/frink/kg/digcfdekg/schema/ScoreType\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/ns/prov#wasGeneratedBy\",\n          \"was generated by\",\n          \"The generation method (PIGEAN or EAGGL) that produced the association.\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GenerationMethod\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/edgeType\",\n          \"edgeType\",\n          \"A string describing the type of edge represented by the association (e.g. Gene_to_Trait).\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\n          \"Gene_in_GeneSet\",\n          \"Links a gene to a gene set it belongs to.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Gene\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneSetToFactor\",\n          \"GeneSet_to_Factor\",\n          \"Links a gene set to a latent factor.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Factor\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneSetToTrait\",\n          \"GeneSet_to_Trait\",\n          \"Links a gene set to a human trait it predicts.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Trait\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneToFactor\",\n          \"Gene_to_Factor\",\n          \"Links a gene to a latent factor (disease mechanism) it contributes to.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Gene\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Factor\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneToTrait\",\n          \"Gene_to_Trait\",\n          \"Links a gene to a human trait it is inferred to be relevant to.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Gene\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Trait\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/originalLabel\",\n          \"originalLabel\",\n          \"The original source label for a trait, before normalization to an ontology identifier.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Trait\",\n          \"\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/scoreType\",\n          \"scoreType\",\n          \"The type of statistical score reported for the association.\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/ScoreType\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/traitToFactor\",\n          \"Trait_to_Factor\",\n          \"Links a trait to a latent factor that models its mechanism.\",\n          \"Predicate\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Trait\",\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/Factor\",\n          false\n        ],\n        [\n          \"https://purl.org/okn/frink/kg/digcfdekg/schema/weight\",\n          \"weight\",\n          \"The probability or score of the association (a numeric value).\",\n          \"Predicate\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n          \"\",\n          false\n        ]\n      ],\n      \"count\": 16\n    },\n    \"edge_properties\": {},\n    \"node_properties\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"class\"\n      ],\n      \"data\": [],\n      \"count\": 0\n    }\n  }\n}",
+      "result_chars": 10000,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "query",
+      "args": "{\"graph_name\": \"digcfdekg\", \"query_string\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX schema: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?gene ?geneLabel ?weight WHERE {\\n  ?trait a schema:Trait .\\n  ?trait rdfs:label ?tlabel .\\n  FILTER(LCASE(STR(?tlabel)) = \\\"type 2 diabetes mellitus\\\")\\n  ?stmt a rdf:Statement ;\\n        rdf:subject ?gene ;\\n        rdf:predicate schema:geneToTrait ;\\n        rdf:object ?trait ;\\n        schema:weight ?weight .\\n  ?gene rdfs:label ?geneLabel .\\n}\\nORDER BY DESC(?weight) ?geneLabel ?gene\\nLIMIT 10\\n\"}",
+      "duration_s": 0.547,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"graph_name\": \"digcfdekg\",\n  \"columns\": [\n    \"gene\",\n    \"geneLabel\",\n    \"weight\"\n  ],\n  \"data\": [\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/3630\",\n      \"INS\",\n      \"10.3\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/3952\",\n      \"LEP\",\n      \"9.77\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/2645\",\n      \"GCK\",\n      \"9.73\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/2646\",\n      \"GCKR\",\n      \"8.97\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/7466\",\n      \"WFS1\",\n      \"8.62\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/6927\",\n      \"HNF1A\",\n      \"8.6\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/2696\",\n      \"GIPR\",\n      \"8.34\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/3667\",\n      \"IRS1\",\n      \"8.29\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/6514\",\n      \"SLC2A2\",\n      \"8.18\"\n    ],\n    [\n      \"http://www.ncbi.nlm.nih.gov/gene/3767\",\n      \"KCNJ11\",\n      \"8.13\"\n    ]\n  ],\n  \"count\": 10\n}",
+      "result_chars": 995,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "509 chars of CSV",
+      "duration_s": 0.002,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_schema",
+      "query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_schema": 1,
+      "query": 1,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_schema",
+      "query",
+      "submit_csv"
+    ],
+    "total_calls": 3,
+    "queries_run": 1,
+    "queries_ok": 1,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 0.665,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

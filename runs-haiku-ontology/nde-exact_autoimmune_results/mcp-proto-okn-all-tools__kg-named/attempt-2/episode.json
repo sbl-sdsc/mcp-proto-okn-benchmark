@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_autoimmune",
+  "wall_s": 65.6,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done. I've submitted the CSV with 10 autoimmune conditions that have both catalogued research datasets (from NDE) and EHR-derived associations to phenotypic features (from OARD-KG). The results are sorted by dataset count (descending), with ties broken by condition IRI, and include full IRIs as requested.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

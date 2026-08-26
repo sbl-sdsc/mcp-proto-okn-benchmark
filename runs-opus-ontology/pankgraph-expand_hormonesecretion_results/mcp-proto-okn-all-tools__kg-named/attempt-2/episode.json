@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 126.38,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — 15 rows (gene_symbol, process_iri, n_contrasts, max_abs_log2fc), from pankgraph genes annotated to GO:0046879 (hormone secretion, including its subtree) joined by symbol to human Gene Expression Atlas contrasts with |log2FC| ≥ 6 and adjusted p < 1e-20.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

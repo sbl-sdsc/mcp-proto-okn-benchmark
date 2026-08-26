@@ -1,0 +1,21 @@
+conditionName,condition,datasetCount
+cardiac arrest,http://purl.obolibrary.org/obo/MONDO_0000745,1409
+atrial fibrillation,http://purl.obolibrary.org/obo/MONDO_0004981,1096
+heart disorder,http://purl.obolibrary.org/obo/MONDO_0005267,967
+atherosclerosis,http://purl.obolibrary.org/obo/MONDO_0005311,859
+hypertensive disorder,http://purl.obolibrary.org/obo/MONDO_0005044,793
+heart failure,http://purl.obolibrary.org/obo/MONDO_0005252,677
+myocardial infarction,http://purl.obolibrary.org/obo/MONDO_0005068,525
+stroke disorder,http://purl.obolibrary.org/obo/MONDO_0005098,520
+cardiovascular disorder,http://purl.obolibrary.org/obo/MONDO_0004995,447
+cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0004994,384
+coronary artery disorder,http://purl.obolibrary.org/obo/MONDO_0005010,382
+ischemic disease,http://purl.obolibrary.org/obo/MONDO_0005053,259
+hypotensive disorder,http://purl.obolibrary.org/obo/MONDO_0005468,219
+dilated cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0005021,215
+pulmonary hypertension,http://purl.obolibrary.org/obo/MONDO_0005149,162
+preeclampsia,http://purl.obolibrary.org/obo/MONDO_0005081,144
+multifocal atrial tachycardia,http://purl.obolibrary.org/obo/MONDO_0017988,143
+Kaposi's sarcoma,http://purl.obolibrary.org/obo/MONDO_0005055,123
+brain ischemia,http://purl.obolibrary.org/obo/MONDO_0005299,108
+situs inversus,http://purl.obolibrary.org/obo/MONDO_0010029,101

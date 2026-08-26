@@ -1,0 +1,11 @@
+{
+  "id": "spoke-okn_single",
+  "wall_s": 52.79,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've successfully queried the spoke-okn knowledge graph and returned the 10 places in New Mexico with a recorded total population of at least 5,000 that have the highest age-adjusted prevalence of chronic obstructive pulmonary disease. The results are ordered by descending prevalence, then alphabetically by place name, with place IRIs shown in full.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

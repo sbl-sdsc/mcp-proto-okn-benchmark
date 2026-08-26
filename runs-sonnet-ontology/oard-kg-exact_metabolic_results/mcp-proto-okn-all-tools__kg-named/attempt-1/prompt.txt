@@ -1,0 +1,6 @@
+I want to compare what shows up in clinical records against what the literature has curated. For inborn errors of metabolism, give me the diseases that have both electronic-health-record-derived phenotype associations and curated phenotype descriptions. Report the disease's name, its IRI, the number of distinct phenotypic features seen in the health records and the number of distinct curated features. Use the disease term exactly as I have given it — do not expand it to subtypes, descendants or related terms. Give me the top 15 by the health-record count, breaking ties by the disease's IRI.
+
+Use these knowledge graphs: oard-kg, rdkg.
+
+Save the results as a csv file, no prose!
+Call the submit_csv tool with the complete result table. Use a header row of column names. If nothing satisfies the question, submit the header row on its own — an empty result is an answer, and is not the same as not answering. Write IRIs in full — the complete IRI, not a prefixed or abbreviated form.

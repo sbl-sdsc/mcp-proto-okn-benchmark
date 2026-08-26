@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_autoimmune",
+  "wall_s": 73.28,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with 10 autoimmune conditions found in both graphs (nde catalogued research datasets + oard-kg EHR-derived disease-to-phenotypic-feature associations), ranked by distinct dataset count, ties broken by IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

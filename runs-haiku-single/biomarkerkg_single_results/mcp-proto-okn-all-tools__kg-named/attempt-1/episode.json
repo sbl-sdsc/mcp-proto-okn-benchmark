@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_single",
+  "wall_s": 390.81,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "I apologize, but I'm unable to complete your request at this time. The biomarkerkg knowledge graph server is not responding and has become unavailable. I've attempted multiple queries to find biomarkers that are:\n\n1. Recorded as diagnostic (not prognostic, monitoring, or risk-indicating) for cirrhosis of the liver\n2. Have an anatomical specimen source recorded\n\nHowever, the server connection has failed and is not recoverable in this session. Without access to the knowledge graph, I cannot retrieve the data needed to compile your CSV file.\n\nYou may want to:\n- Try again later when the server is available\n- Check with your system administrator about the biomarkerkg server status",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

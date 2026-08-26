@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 147.68,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've successfully identified and submitted the results. \n\nThe analysis found that among the 5 islet genes annotated to the \"hormone secretion\" biological process (CREB1, FFAR4, GHRHR, GLP1R, LTBP4), only **2 genes** show strong differential expression in published human experiments meeting your stringent criteria (|log2fc| ≥ 6 with adjusted p-value < 1e-20):\n\n1. **FFAR4** - appearing in 2 contrasts with maximum absolute log2 fold change of 7.8\n2. **GLP1R** - appearing in 1 contrast with maximum absolute log2 fold change of 7.1\n\nBoth are annotated to the exact process term you specified: http://purl.obolibrary.org/obo/GO_0046879",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

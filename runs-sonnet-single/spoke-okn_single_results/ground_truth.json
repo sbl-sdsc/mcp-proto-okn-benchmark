@@ -1,0 +1,93 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\nPREFIX so:      <https://purl.org/okn/frink/kg/spoke-okn/schema/>\n\nSELECT DISTINCT ?placeName ?stateDesc ?prevalence ?population ?place\nWHERE {\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\n    ?disease a biolink:Disease ;\n             rdfs:label \"chronic obstructive pulmonary disease\" .\n\n    ?stmt rdf:subject         ?disease ;\n          rdf:predicate       so:PREVALENCE_DpL ;\n          rdf:object          ?place ;\n          so:data_value_type  \"Age-adjusted prevalence\" ;\n          so:data_value       ?prevalence ;\n          so:location_name    ?placeName ;\n          so:state_desc       ?stateDesc ;\n          so:total_population ?population .\n\n    FILTER(?stateDesc = \"New Mexico\")\n    FILTER(?population >= 5000)\n  }\n}\nORDER BY DESC(?prevalence) ASC(?placeName) ASC(?place)\nLIMIT 10",
+  "answer_key_digest": "d7bbf4b511592c6a",
+  "tags": [
+    "spoke-okn"
+  ],
+  "id": "spoke-okn_single",
+  "ok": true,
+  "row_count": 10,
+  "elapsed_s": 3.16,
+  "error": null,
+  "vars": [
+    "placeName",
+    "stateDesc",
+    "prevalence",
+    "population",
+    "place"
+  ],
+  "rows": [
+    {
+      "placeName": "Zuni Pueblo",
+      "stateDesc": "New Mexico",
+      "prevalence": 11.8,
+      "population": 6302,
+      "place": "https://purl.org/okn/frink/kg/spoke-okn/location/3586595"
+    },
+    {
+      "placeName": "Shiprock",
+      "stateDesc": "New Mexico",
+      "prevalence": 10.2,
+      "population": 8295,
+      "place": "https://purl.org/okn/frink/kg/spoke-okn/location/3572770"
+    },
+    {
+      "placeName": "Chaparral",
+      "stateDesc": "New Mexico",
+      "prevalence": 9.1,
+      "population": 14631,
+      "place": "https://purl.org/okn/frink/kg/spoke-okn/location/3514250"
+    },
+    {
+      "placeName": "Truth or Consequences",
+      "stateDesc": "New Mexico",
+      "prevalence": 8.9,
+      "population": 6472,
+      "place": "https://purl.org/okn/frink/kg/spoke-okn/location/3579840"
+    },
+    {
+      "placeName": "Anthony",
+      "stateDesc": "New Mexico",
+      "prevalence": 8.2,
+      "population": 9485,
+      "place": "https://purl.org/okn/frink/kg/spoke-okn/location/3503820"
+    },
+    {
+      "placeName": "Aztec",
+      "stateDesc": "New Mexico",
+      "prevalence": 7.6,
+      "population": 6770,
+      "place": "https://purl.org/okn/frink/kg/spoke-okn/location/3505780"
+    },
+    {
+      "placeName": "Deming",
+      "stateDesc": "New Mexico",
+      "prevalence": 7.6,
+      "population": 14908,
+      "place": "https://purl.org/okn/frink/kg/spoke-okn/location/3520270"
+    },
+    {
+      "placeName": "Lee Acres",
+      "stateDesc": "New Mexico",
+      "prevalence": 7.6,
+      "population": 5858,
+      "place": "https://purl.org/okn/frink/kg/spoke-okn/location/3540525"
+    },
+    {
+      "placeName": "Clovis",
+      "stateDesc": "New Mexico",
+      "prevalence": 7.5,
+      "population": 37792,
+      "place": "https://purl.org/okn/frink/kg/spoke-okn/location/3516420"
+    },
+    {
+      "placeName": "Portales",
+      "stateDesc": "New Mexico",
+      "prevalence": 7.5,
+      "population": 12341,
+      "place": "https://purl.org/okn/frink/kg/spoke-okn/location/3559260"
+    }
+  ]
+}

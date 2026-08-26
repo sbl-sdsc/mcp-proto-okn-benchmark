@@ -201,3 +201,55 @@ def test_cache_is_not_relative_to_the_working_directory():
     # A relative cache root silently produced a different cache depending on
     # where the command was run from.
     assert reference.CACHE_ROOT.is_absolute()
+
+
+# --- declared-empty answer keys ---------------------------------------------
+
+
+def test_a_declared_empty_key_is_usable_and_an_undeclared_one_is_not():
+    """The guard has to cut one way and not the other.
+
+    An empty key is normally broken, and must stay rejected: an agent returning
+    nothing would match it perfectly for the wrong reason. A record that
+    declares `#+ expect-empty: true` is asking something with a genuinely empty
+    answer, and has to be usable -- `rows_for` returning `[]` (empty ground
+    truth) rather than `None` (no ground truth) is the whole distinction.
+    """
+    usable = ReferenceSet(
+        endpoint="e",
+        engine="q",
+        answer_keys={},
+        results={"q": ReferenceResult(id="q", ok=True, row_count=0, rows=[])},
+    )
+    assert usable.rows_for("q") == []
+    assert usable.rows_for("q") is not None
+
+    rejected = ReferenceSet(
+        endpoint="e",
+        engine="q",
+        answer_keys={},
+        results={
+            "q": ReferenceResult(
+                id="q",
+                ok=False,
+                row_count=0,
+                rows=[],
+                error="answer key returned 0 rows",
+            )
+        },
+    )
+    assert rejected.rows_for("q") is None
+
+
+def test_the_expect_empty_flag_survives_loading_a_record(tmp_path):
+    from okn_benchmark.rqfile import read_rq
+
+    f = tmp_path / "probe_tier.rq"
+    f.write_text(
+        "#+ summary: s\n#+ tags:\n#+   - nde\n#+ expect-empty: true\n\nASK {}\n"
+    )
+    assert read_rq(f).expect_empty is True
+
+    g = tmp_path / "other_tier.rq"
+    g.write_text("#+ summary: s\n#+ tags:\n#+   - nde\n\nASK {}\n")
+    assert read_rq(g).expect_empty is False

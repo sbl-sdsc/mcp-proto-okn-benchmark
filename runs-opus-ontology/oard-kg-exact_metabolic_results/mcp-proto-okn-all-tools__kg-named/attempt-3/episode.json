@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-exact_metabolic",
+  "wall_s": 138.15,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: header row only (empty result).\n\n- **oard-kg** (EHR-derived): `http://purl.obolibrary.org/obo/MONDO_0019052` → 259 distinct phenotypic features\n- **rdkg** (curated): same IRI present as a `biolink:Disease`, but has no `has_phenotype` (or any HP-targeting) edges → 0 curated features\n- Intersection under the exact-term constraint: **none**",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

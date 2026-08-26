@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 213.81,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the result as an empty table (header row only). Using the exact disease term \"cardiovascular disease\" (resolved to its precise ontology identifier, MONDO_0004995, without expanding to any subtypes/descendants), I confirmed:\n\n- **nde**: MONDO_0004995 (\"cardiovascular disorder\" / exact synonym \"cardiovascular disease\") is used as a `healthCondition` on catalogued datasets.\n- **oard-kg**: MONDO_0004995 does not exist as a `Disease` node at all, and has zero `DiseaseToPhenotypicFeatureAssociation` records.\n\nSince the exact term has no EHR-derived phenotypic-feature associations in oard-kg, no condition satisfies both criteria — the empty result (header row only) is the correct answer.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

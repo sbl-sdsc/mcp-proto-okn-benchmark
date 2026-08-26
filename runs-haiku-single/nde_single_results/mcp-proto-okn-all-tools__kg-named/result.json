@@ -1,0 +1,394 @@
+{
+  "id": "nde_single",
+  "tier": "single",
+  "tags": [
+    "nde",
+    "ubergraph"
+  ],
+  "skipped": false,
+  "error": null,
+  "diagnosis": "0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0",
+  "runs": 3,
+  "attempted": 3,
+  "blocked": 0,
+  "blocked_reason": null,
+  "exact_count": 0,
+  "exact_rate": 0.0,
+  "flaky": false,
+  "f1": 0.2667,
+  "ordered_exact": false,
+  "mean_queries": 14.7,
+  "mean_tool_calls": {
+    "get_descendants": 2.3,
+    "get_schema": 3.0,
+    "query": 14.7,
+    "submit_csv": 0.7
+  },
+  "comparison": {
+    "strict": {
+      "exact": false,
+      "ordered_exact": false,
+      "jaccard": 0.25,
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1": 0.4
+    },
+    "normalized": {
+      "exact": false,
+      "ordered_exact": false,
+      "jaccard": 0.25,
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1": 0.4
+    },
+    "iri_normalized": true,
+    "reference_rows": 20,
+    "candidate_rows": 20,
+    "precision_digits": 6,
+    "numeric_rel_tol": 0.0005,
+    "numeric_snapped": true,
+    "cells_snapped": 0,
+    "columns": {
+      "reference_columns": 3,
+      "candidate_columns": 3,
+      "aligned": 0,
+      "unaligned": [
+        "conditionName",
+        "condition",
+        "datasetCount"
+      ],
+      "named_in_candidate": [],
+      "exact_on_aligned": false,
+      "summary": "0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0"
+    }
+  },
+  "metrics": {
+    "tools_used": [
+      "get_descendants",
+      "get_schema",
+      "query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_schema": 2,
+      "get_descendants": 4,
+      "query": 9,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_schema",
+      "get_schema",
+      "get_descendants",
+      "query",
+      "get_descendants",
+      "query",
+      "query",
+      "get_descendants",
+      "query",
+      "query",
+      "query",
+      "get_descendants",
+      "query",
+      "query",
+      "query",
+      "submit_csv"
+    ],
+    "total_calls": 16,
+    "queries_run": 9,
+    "queries_ok": 6,
+    "queries_errored": 3,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {
+      "get_schema": 1
+    },
+    "server_time_s": 403.838,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": "3 consecutive upstream failures, last: Timed out while waiting for response to ClientRequest. Waited 120.0 seconds."
+  },
+  "timing": {
+    "wall_s": 434.87,
+    "server_s": 305.54,
+    "agent_s": 129.34,
+    "reference_s": 0.48
+  },
+  "attempts": [
+    {
+      "index": 1,
+      "exact": false,
+      "ordered_exact": false,
+      "f1": 0.4,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": null,
+      "diagnosis": "0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0",
+      "comparison": {
+        "strict": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.25,
+          "precision": 0.4,
+          "recall": 0.4,
+          "f1": 0.4
+        },
+        "normalized": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.25,
+          "precision": 0.4,
+          "recall": 0.4,
+          "f1": 0.4
+        },
+        "iri_normalized": true,
+        "reference_rows": 20,
+        "candidate_rows": 20,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": {
+          "reference_columns": 3,
+          "candidate_columns": 3,
+          "aligned": 0,
+          "unaligned": [
+            "conditionName",
+            "condition",
+            "datasetCount"
+          ],
+          "named_in_candidate": [],
+          "exact_on_aligned": false,
+          "summary": "0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0"
+        }
+      },
+      "metrics": {
+        "tools_used": [
+          "get_descendants",
+          "get_schema",
+          "query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_schema": 2,
+          "get_descendants": 4,
+          "query": 9,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_schema",
+          "get_descendants",
+          "query",
+          "get_descendants",
+          "query",
+          "query",
+          "get_descendants",
+          "query",
+          "query",
+          "query",
+          "get_descendants",
+          "query",
+          "query",
+          "query",
+          "submit_csv"
+        ],
+        "total_calls": 16,
+        "queries_run": 9,
+        "queries_ok": 6,
+        "queries_errored": 3,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {
+          "get_schema": 1
+        },
+        "server_time_s": 403.838,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": "3 consecutive upstream failures, last: Timed out while waiting for response to ClientRequest. Waited 120.0 seconds."
+      },
+      "timing": {
+        "wall_s": 510.9,
+        "server_s": 403.838,
+        "agent_s": 107.06
+      }
+    },
+    {
+      "index": 2,
+      "exact": false,
+      "ordered_exact": false,
+      "f1": 0.4,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": null,
+      "diagnosis": "0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0",
+      "comparison": {
+        "strict": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.25,
+          "precision": 0.4,
+          "recall": 0.4,
+          "f1": 0.4
+        },
+        "normalized": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.25,
+          "precision": 0.4,
+          "recall": 0.4,
+          "f1": 0.4
+        },
+        "iri_normalized": true,
+        "reference_rows": 20,
+        "candidate_rows": 20,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": {
+          "reference_columns": 3,
+          "candidate_columns": 3,
+          "aligned": 0,
+          "unaligned": [
+            "conditionName",
+            "condition",
+            "datasetCount"
+          ],
+          "named_in_candidate": [],
+          "exact_on_aligned": false,
+          "summary": "0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0"
+        }
+      },
+      "metrics": {
+        "tools_used": [
+          "get_schema",
+          "query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_schema": 5,
+          "query": 24,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_schema",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "get_schema",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "get_schema",
+          "query",
+          "query",
+          "query",
+          "get_schema",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "query",
+          "submit_csv"
+        ],
+        "total_calls": 30,
+        "queries_run": 24,
+        "queries_ok": 24,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {
+          "get_schema": 1,
+          "query": 3
+        },
+        "server_time_s": 128.022,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 287.72,
+        "server_s": 128.022,
+        "agent_s": 159.7
+      }
+    },
+    {
+      "index": 3,
+      "exact": false,
+      "ordered_exact": false,
+      "f1": 0.0,
+      "blocked": false,
+      "blocked_reason": null,
+      "error": "no CSV submitted",
+      "diagnosis": null,
+      "comparison": null,
+      "metrics": {
+        "tools_used": [
+          "get_descendants",
+          "get_schema",
+          "query"
+        ],
+        "tool_calls": {
+          "get_schema": 2,
+          "query": 11,
+          "get_descendants": 3
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_schema",
+          "query",
+          "get_descendants",
+          "query",
+          "query",
+          "query",
+          "get_descendants",
+          "query",
+          "query",
+          "query",
+          "query",
+          "get_descendants",
+          "query",
+          "query",
+          "query"
+        ],
+        "total_calls": 16,
+        "queries_run": 11,
+        "queries_ok": 8,
+        "queries_errored": 3,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {
+          "get_schema": 1
+        },
+        "server_time_s": 384.754,
+        "submitted": false,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": "3 consecutive upstream failures, last: Timed out while waiting for response to ClientRequest. Waited 120.0 seconds."
+      },
+      "timing": {
+        "wall_s": 506.0,
+        "server_s": 384.754,
+        "agent_s": 121.25
+      }
+    }
+  ]
+}

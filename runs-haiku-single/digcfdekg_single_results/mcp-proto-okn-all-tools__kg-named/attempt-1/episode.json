@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_single",
+  "wall_s": 99.5,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've successfully queried the digcfdekg knowledge graph for human genes linked to type 2 diabetes mellitus and submitted the top 10 results by descending association weight as a CSV file. The results include gene symbol, full gene IRI, and association weight, with ties broken alphabetically by gene symbol and gene IRI as requested.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

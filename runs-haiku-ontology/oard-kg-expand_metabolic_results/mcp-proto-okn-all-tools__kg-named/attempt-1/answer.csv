@@ -1,0 +1,16 @@
+Disease Name,IRI,EHR-Derived Phenotype Count,Curated Phenotype Count
+mitochondrial complex I deficiency,http://purl.obolibrary.org/obo/MONDO_0100133,127,254
+"mitochondrial DNA depletion syndrome, encephalomyopathic form with methylmalonic aciduria",http://purl.obolibrary.org/obo/MONDO_0012791,105,59
+glycogen storage disease II,http://purl.obolibrary.org/obo/MONDO_0009290,97,98
+mitochondrial DNA depletion syndrome 4a,http://purl.obolibrary.org/obo/MONDO_0008758,79,65
+glycogen storage disease I,http://purl.obolibrary.org/obo/MONDO_0002413,68,58
+glycogen storage disease due to glycogen branching enzyme deficiency,http://purl.obolibrary.org/obo/MONDO_0009292,64,62
+mitochondrial myopathy-cerebellar ataxia-pigmentary retinopathy syndrome,http://purl.obolibrary.org/obo/MONDO_0044714,56,62
+glycogen storage disease due to phosphoglycerate mutase deficiency,http://purl.obolibrary.org/obo/MONDO_0009865,43,9
+lysosomal acid lipase deficiency,http://purl.obolibrary.org/obo/MONDO_0010204,36,77
+glycogen storage disease III,http://purl.obolibrary.org/obo/MONDO_0009291,35,25
+glycogen storage disease due to GLUT2 deficiency,http://purl.obolibrary.org/obo/MONDO_0009216,29,54
+glycogen storage disease V,http://purl.obolibrary.org/obo/MONDO_0009293,26,34
+mitochondrial neurogastrointestinal encephalomyopathy,http://purl.obolibrary.org/obo/MONDO_0017575,26,122
+glycogen storage disease VI,http://purl.obolibrary.org/obo/MONDO_0009294,23,34
+glycogen storage disease IXa,http://purl.obolibrary.org/obo/MONDO_0010598,18,18

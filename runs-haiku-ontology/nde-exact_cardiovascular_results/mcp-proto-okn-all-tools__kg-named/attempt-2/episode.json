@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 203.71,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "The analysis is complete. The empty result indicates that there are no cardiovascular conditions that meet both criteria simultaneously when using exact disease term matching:\n\n- **NDE** contains cardiovascular conditions with catalogued research datasets, but these conditions do not appear in OARD-KG\n- **OARD-KG** contains cardiovascular-related diseases with EHR-derived phenotypic associations, but these are different entities than those in NDE and do not have exact term matches\n\nThis means there is no overlap between the cardiovascular conditions in these two knowledge graphs that would allow for pairing research datasets with EHR-derived clinical evidence using exact terminology.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

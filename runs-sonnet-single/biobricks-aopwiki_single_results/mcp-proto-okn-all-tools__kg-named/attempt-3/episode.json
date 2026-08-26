@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_single",
+  "wall_s": 111.33,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with 7 pathway–adverse outcome pairs for AOPs that record TCDD (2,3,7,8-tetrachlorodibenzo-p-dioxin) as a stressor and have at least one recorded adverse outcome.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

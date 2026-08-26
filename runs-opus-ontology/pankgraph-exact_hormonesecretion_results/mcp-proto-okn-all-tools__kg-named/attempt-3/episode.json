@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 59.86,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted.\n\n- **Process term**: \"hormone secretion\" = `http://purl.obolibrary.org/obo/GO_0046879` (exact term, no descendants expanded).\n- **pankgraph**: 5 genes carry a `functional_association` to that exact term — LTBP4, GHRHR, GLP1R, CREB1, FFAR4.\n- **gene-expression-atlas-okn** (human studies only, |log2FC| ≥ 6 and adjusted p < 1e-20): only FFAR4 (2 contrasts: E-GEOD-57494 g7_g1 at −6.7, E-MTAB-3158 g1_g3 at 7.8) and GLP1R (1 contrast: E-MTAB-7340 g3_g5 at 7.1) qualify.\n\nFewer than 15 rows exist, so the full qualifying set is returned.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

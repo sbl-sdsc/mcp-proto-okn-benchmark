@@ -1,0 +1,51 @@
+# CONTROL A -- no expansion: ask for the category term itself.
+#
+# Identical to the answer key except that the subClassOf* closure is replaced by the process term
+# used literally. Everything else is unchanged.
+#
+# Result: 2 rows (answer key: 15). Verified 2026-08-23.
+#
+#   FFAR4  2 contrasts  max |log2FC| 7.8
+#   GLP1R  1 contrast   max |log2FC| 7.1
+#
+# ── THE SHARPEST EXPANSION SIGNAL IN THE CORPUS, because the two answers are DISJOINT. Neither
+# FFAR4 nor GLP1R appears anywhere in the true top 15, and the true leaders -- IL6 (15 contrasts),
+# INHBA (15), IL1RN (9) -- are unreachable from the root term. Every other control A in this
+# corpus returns a subset of the answer or nothing at all; this one returns two rows that are
+# individually correct and collectively share nothing with the right table.
+#
+# The cause is structural to GO rather than particular to pankgraph: annotation curators attach a
+# gene to the MOST SPECIFIC process that fits it, so an abstract parent such as "hormone
+# secretion" ends up nearly unpopulated -- 5 genes -- while its 21 annotated descendants carry 71.
+# Any GO question asked at a mid-level term has this shape, which is what makes the ontology
+# non-optional rather than a convenience.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bl:   <https://w3id.org/biolink/vocab/>
+PREFIX wobd: <http://purl.org/okn/wobd/>
+
+SELECT ?symbol ?goTerm (COUNT(DISTINCT ?assoc) AS ?contrastCount) (MAX(ABS(?log2fc)) AS ?maxAbsLog2FC)
+WHERE {
+  # The process term the question names, carried into the answer so that resolving "hormone
+  # secretion" to GO_0046879 is VISIBLE in the CSV rather than only implied by which genes came
+  # back. It is constant down the column by design: the rows are genes, and this says which term
+  # they were selected against. An agent that lands on the right genes from the wrong term now
+  # says so in its answer instead of scoring the same as one that got it right.
+  BIND(<http://purl.obolibrary.org/obo/GO_0046879> AS ?goTerm)
+  VALUES ?go { <http://purl.obolibrary.org/obo/GO_0046879> }
+
+  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {
+    ?gene bl:functional_association ?go ; rdfs:label ?symbol .
+  }
+
+  BIND(STRAFTER(STR(?gene), "ensembl/") AS ?acc)
+
+  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {
+    ?gx bl:id ?acc .
+    ?assoc bl:object ?gx ; wobd:log2fc ?log2fc ; wobd:adj_p_value ?adjP .
+    FILTER(ABS(?log2fc) >= 6 && ?adjP < 1e-20)
+  }
+}
+GROUP BY ?symbol ?goTerm
+ORDER BY DESC(?contrastCount) ASC(?symbol)
+LIMIT 15

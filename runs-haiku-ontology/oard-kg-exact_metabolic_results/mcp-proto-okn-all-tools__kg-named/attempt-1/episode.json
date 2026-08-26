@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-exact_metabolic",
+  "wall_s": 167.16,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've submitted a CSV file with 12 inborn errors of metabolism diseases that have both electronic-health-record-derived phenotype associations (from oard-kg) and curated phenotype descriptions (from rdkg).\n\nThe results are sorted by EHR phenotype count (descending), with ties broken by disease IRI. The top disease is mitochondrial complex I deficiency with 127 distinct phenotypic features observed in health records and 254 curated phenotypic features. The data spans a range from 3 EHR-derived features (for mucopolysaccharidosis type 4 and Zellweger spectrum disorders) up to 127 features for the complex I deficiency, demonstrating varying levels of clinical representation across these metabolic disorders.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

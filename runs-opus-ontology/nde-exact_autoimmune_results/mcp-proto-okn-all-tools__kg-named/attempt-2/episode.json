@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_autoimmune",
+  "wall_s": 38.64,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: header row only (empty result).\n\n- **nde**: `http://purl.obolibrary.org/obo/MONDO_0007179` (\"autoimmune disease\") has 1,055 catalogued datasets.\n- **oard-kg**: that exact term is absent — no node, and no disease→phenotypic-feature association referencing it (subject or object).\n\nSince the term was held exactly (no subtypes/descendants such as autoimmune hepatitis or autoimmune thrombocytopenic purpura), the intersection is empty.",
+  "timed_out": false,
+  "agent_timeout_s": 480.0,
+  "source": "measured"
+}

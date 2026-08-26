@@ -1,0 +1,14 @@
+condition_name,condition_iri,dataset_count
+cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0004994,384
+dilated cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0005021,215
+pulmonary arterial hypertension,http://purl.obolibrary.org/obo/MONDO_0015924,100
+hypertrophic cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0005045,97
+arrhythmogenic right ventricular cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0016587,43
+Tako-tsubo cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0019018,18
+progressive familial heart block, type 1A,http://purl.obolibrary.org/obo/MONDO_0007240,7
+familial dilated cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0016333,7
+myocardial rupture,http://purl.obolibrary.org/obo/MONDO_0020983,6
+restrictive cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0005201,5
+histiocytoid cardiomyopathy,http://purl.obolibrary.org/obo/MONDO_0010771,2
+chronic thromboembolic pulmonary hypertension,http://purl.obolibrary.org/obo/MONDO_0013024,2
+congenital heart block,http://purl.obolibrary.org/obo/MONDO_0009326,1

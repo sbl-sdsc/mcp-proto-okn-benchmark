@@ -1,0 +1,456 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX okn:  <http://example.org/okn/>\n\nSELECT DISTINCT ?sourceProteinSymbol ?targetProteinSymbol ?evidenceCount\nWHERE {\n  GRAPH <https://purl.org/okn/frink/kg/ncipidkg> {\n    ?statement okn:processType    obo:GO_0016925 ;\n               rdf:subject        ?sourceProtein ;\n               rdf:object         ?targetProtein ;\n               okn:evidenceCount  ?evidenceCount .\n\n    ?sourceProtein rdfs:label ?sourceProteinSymbol .\n    ?targetProtein rdfs:label ?targetProteinSymbol .\n  }\n}\nORDER BY DESC(?evidenceCount) ASC(?sourceProteinSymbol) ASC(?targetProteinSymbol)",
+  "answer_key_digest": "77bb30aab52e2bd4",
+  "tags": [
+    "ncipidkg"
+  ],
+  "id": "ncipidkg_single",
+  "ok": true,
+  "row_count": 87,
+  "elapsed_s": 0.34,
+  "error": null,
+  "vars": [
+    "sourceProteinSymbol",
+    "targetProteinSymbol",
+    "evidenceCount"
+  ],
+  "rows": [
+    {
+      "sourceProteinSymbol": "PIAS1",
+      "targetProteinSymbol": "MYC",
+      "evidenceCount": 21
+    },
+    {
+      "sourceProteinSymbol": "SUMO1",
+      "targetProteinSymbol": "NR3C1",
+      "evidenceCount": 18
+    },
+    {
+      "sourceProteinSymbol": "MDM2",
+      "targetProteinSymbol": "TP53",
+      "evidenceCount": 12
+    },
+    {
+      "sourceProteinSymbol": "PIAS1",
+      "targetProteinSymbol": "BRCA1",
+      "evidenceCount": 12
+    },
+    {
+      "sourceProteinSymbol": "UBE2I",
+      "targetProteinSymbol": "SMAD4",
+      "evidenceCount": 12
+    },
+    {
+      "sourceProteinSymbol": "PIAS1",
+      "targetProteinSymbol": "STAT1",
+      "evidenceCount": 11
+    },
+    {
+      "sourceProteinSymbol": "PIAS4",
+      "targetProteinSymbol": "SMAD3",
+      "evidenceCount": 11
+    },
+    {
+      "sourceProteinSymbol": "AGT",
+      "targetProteinSymbol": "ATF3",
+      "evidenceCount": 10
+    },
+    {
+      "sourceProteinSymbol": "CBX4",
+      "targetProteinSymbol": "CTBP1",
+      "evidenceCount": 10
+    },
+    {
+      "sourceProteinSymbol": "PIAS4",
+      "targetProteinSymbol": "BRCA1",
+      "evidenceCount": 10
+    },
+    {
+      "sourceProteinSymbol": "MAPKAPK2",
+      "targetProteinSymbol": "TP53",
+      "evidenceCount": 9
+    },
+    {
+      "sourceProteinSymbol": "SUMO1",
+      "targetProteinSymbol": "NFKBIA",
+      "evidenceCount": 9
+    },
+    {
+      "sourceProteinSymbol": "SUMO1",
+      "targetProteinSymbol": "PPARG",
+      "evidenceCount": 9
+    },
+    {
+      "sourceProteinSymbol": "AKT1",
+      "targetProteinSymbol": "RUNX3",
+      "evidenceCount": 8
+    },
+    {
+      "sourceProteinSymbol": "PIAS1",
+      "targetProteinSymbol": "HDAC1",
+      "evidenceCount": 8
+    },
+    {
+      "sourceProteinSymbol": "PML",
+      "targetProteinSymbol": "SP1",
+      "evidenceCount": 8
+    },
+    {
+      "sourceProteinSymbol": "RANBP2",
+      "targetProteinSymbol": "RANGAP1",
+      "evidenceCount": 8
+    },
+    {
+      "sourceProteinSymbol": "TNF",
+      "targetProteinSymbol": "RELA",
+      "evidenceCount": 8
+    },
+    {
+      "sourceProteinSymbol": "PIAS1",
+      "targetProteinSymbol": "AR",
+      "evidenceCount": 7
+    },
+    {
+      "sourceProteinSymbol": "PIAS1",
+      "targetProteinSymbol": "JUN",
+      "evidenceCount": 7
+    },
+    {
+      "sourceProteinSymbol": "PIAS4",
+      "targetProteinSymbol": "SMAD4",
+      "evidenceCount": 7
+    },
+    {
+      "sourceProteinSymbol": "PIAS4",
+      "targetProteinSymbol": "TCF4",
+      "evidenceCount": 7
+    },
+    {
+      "sourceProteinSymbol": "CBX4",
+      "targetProteinSymbol": "HIPK2",
+      "evidenceCount": 6
+    },
+    {
+      "sourceProteinSymbol": "CDKN2A",
+      "targetProteinSymbol": "ZBTB17",
+      "evidenceCount": 6
+    },
+    {
+      "sourceProteinSymbol": "SIRT1",
+      "targetProteinSymbol": "PML",
+      "evidenceCount": 6
+    },
+    {
+      "sourceProteinSymbol": "SUMO1",
+      "targetProteinSymbol": "RELA",
+      "evidenceCount": 6
+    },
+    {
+      "sourceProteinSymbol": "ATM",
+      "targetProteinSymbol": "IKBKG",
+      "evidenceCount": 5
+    },
+    {
+      "sourceProteinSymbol": "PIAS3",
+      "targetProteinSymbol": "ESR1",
+      "evidenceCount": 5
+    },
+    {
+      "sourceProteinSymbol": "ATM",
+      "targetProteinSymbol": "HIC1",
+      "evidenceCount": 4
+    },
+    {
+      "sourceProteinSymbol": "CBX4",
+      "targetProteinSymbol": "E2F1",
+      "evidenceCount": 4
+    },
+    {
+      "sourceProteinSymbol": "CLOCK",
+      "targetProteinSymbol": "ARNTL",
+      "evidenceCount": 4
+    },
+    {
+      "sourceProteinSymbol": "PIAS1",
+      "targetProteinSymbol": "FOXA2",
+      "evidenceCount": 4
+    },
+    {
+      "sourceProteinSymbol": "PIAS4",
+      "targetProteinSymbol": "VDR",
+      "evidenceCount": 4
+    },
+    {
+      "sourceProteinSymbol": "PPARG",
+      "targetProteinSymbol": "HDAC3",
+      "evidenceCount": 4
+    },
+    {
+      "sourceProteinSymbol": "RANBP2",
+      "targetProteinSymbol": "HDAC4",
+      "evidenceCount": 4
+    },
+    {
+      "sourceProteinSymbol": "RANBP2",
+      "targetProteinSymbol": "MDM2",
+      "evidenceCount": 4
+    },
+    {
+      "sourceProteinSymbol": "SHH",
+      "targetProteinSymbol": "SMO",
+      "evidenceCount": 4
+    },
+    {
+      "sourceProteinSymbol": "UBE2I",
+      "targetProteinSymbol": "CDK6",
+      "evidenceCount": 4
+    },
+    {
+      "sourceProteinSymbol": "ZMIZ1",
+      "targetProteinSymbol": "AR",
+      "evidenceCount": 4
+    },
+    {
+      "sourceProteinSymbol": "AXIN1",
+      "targetProteinSymbol": "PML",
+      "evidenceCount": 3
+    },
+    {
+      "sourceProteinSymbol": "CDK1",
+      "targetProteinSymbol": "CDK6",
+      "evidenceCount": 3
+    },
+    {
+      "sourceProteinSymbol": "CDKN2A",
+      "targetProteinSymbol": "TP53",
+      "evidenceCount": 3
+    },
+    {
+      "sourceProteinSymbol": "INS",
+      "targetProteinSymbol": "PTPN1",
+      "evidenceCount": 3
+    },
+    {
+      "sourceProteinSymbol": "PIAS1",
+      "targetProteinSymbol": "CREBBP",
+      "evidenceCount": 3
+    },
+    {
+      "sourceProteinSymbol": "PML",
+      "targetProteinSymbol": "MDM2",
+      "evidenceCount": 3
+    },
+    {
+      "sourceProteinSymbol": "PML",
+      "targetProteinSymbol": "TP53",
+      "evidenceCount": 3
+    },
+    {
+      "sourceProteinSymbol": "SUMO1",
+      "targetProteinSymbol": "RANGAP1",
+      "evidenceCount": 3
+    },
+    {
+      "sourceProteinSymbol": "UBE2I",
+      "targetProteinSymbol": "NFKBIA",
+      "evidenceCount": 3
+    },
+    {
+      "sourceProteinSymbol": "UBE2I",
+      "targetProteinSymbol": "RANGAP1",
+      "evidenceCount": 3
+    },
+    {
+      "sourceProteinSymbol": "ADAM17",
+      "targetProteinSymbol": "RELA",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "ATM",
+      "targetProteinSymbol": "TRIM28",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "CDKN2A",
+      "targetProteinSymbol": "EGR1",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "CDKN2A",
+      "targetProteinSymbol": "MDM2",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "CDKN2A",
+      "targetProteinSymbol": "PIAS1",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "CDKN2A",
+      "targetProteinSymbol": "TP63",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "EGF",
+      "targetProteinSymbol": "EGR1",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "IFNG",
+      "targetProteinSymbol": "STAT1",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "PIAS1",
+      "targetProteinSymbol": "MDM2",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "PIAS1",
+      "targetProteinSymbol": "NRIP1",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "PIAS3",
+      "targetProteinSymbol": "AR",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "PIAS3",
+      "targetProteinSymbol": "HES1",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "PIAS3",
+      "targetProteinSymbol": "MITF",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "PIAS3",
+      "targetProteinSymbol": "MYB",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "PIAS3",
+      "targetProteinSymbol": "NRIP1",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "PIAS3",
+      "targetProteinSymbol": "STAT3",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "RANBP2",
+      "targetProteinSymbol": "RAN",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "RIPK1",
+      "targetProteinSymbol": "IKBKG",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "SIRT1",
+      "targetProteinSymbol": "EP300",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "SUMO1",
+      "targetProteinSymbol": "ESR1",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "SUMO1",
+      "targetProteinSymbol": "HDAC1",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "SUMO1",
+      "targetProteinSymbol": "HDAC2",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "SUMO2",
+      "targetProteinSymbol": "NR3C1",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "SUMO2",
+      "targetProteinSymbol": "TP53",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "TBL1X",
+      "targetProteinSymbol": "TBL1XR1",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "TBL1XR1",
+      "targetProteinSymbol": "TBL1X",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "TGFB1",
+      "targetProteinSymbol": "PML",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "TGFB1",
+      "targetProteinSymbol": "SMAD4",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "UBE2I",
+      "targetProteinSymbol": "BRCA1",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "UBE2I",
+      "targetProteinSymbol": "CREBBP",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "UBE2I",
+      "targetProteinSymbol": "MDM2",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "UBE2I",
+      "targetProteinSymbol": "PPARG",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "XPO1",
+      "targetProteinSymbol": "CDKN1B",
+      "evidenceCount": 2
+    },
+    {
+      "sourceProteinSymbol": "PIAS1",
+      "targetProteinSymbol": "AKT1",
+      "evidenceCount": 1
+    },
+    {
+      "sourceProteinSymbol": "PIAS2",
+      "targetProteinSymbol": "MDM2",
+      "evidenceCount": 1
+    },
+    {
+      "sourceProteinSymbol": "UBE2I",
+      "targetProteinSymbol": "CEBPA",
+      "evidenceCount": 1
+    },
+    {
+      "sourceProteinSymbol": "UBE2I",
+      "targetProteinSymbol": "HDAC1",
+      "evidenceCount": 1
+    },
+    {
+      "sourceProteinSymbol": "UBE2I",
+      "targetProteinSymbol": "MYB",
+      "evidenceCount": 1
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_single",
+  "wall_s": 93.99,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Results submitted successfully! I found 7 adverse outcome pathways that record TCDD (2,3,7,8-tetrachlorodibenzo-p-dioxin) as a stressor and include at least one adverse outcome:\n\n- **AOP 439**: metastatic breast cancer\n- **AOP 455**: Two outcomes - Facial cartilage structures reduced/distorted, and Increased Early Life Stage Mortality  \n- **AOP 456**: Increased Early Life Stage Mortality\n- **AOP 458**: Cognitive function, decreased\n- **AOP 459**: Cognitive function, decreased\n- **AOP 494**: N/A, Liver fibrosis\n\nThe results are ordered alphabetically by pathway title, adverse outcome title, and pathway IRI as requested.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

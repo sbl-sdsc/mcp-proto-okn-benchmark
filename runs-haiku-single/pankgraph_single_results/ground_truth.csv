@@ -1,0 +1,11 @@
+symbol,gene,log2fc,adj_p
+NEFL,http://identifiers.org/ensembl/ENSG00000277586,4.1264,0.0107
+GHRL,http://identifiers.org/ensembl/ENSG00000157017,3.936,0.0107
+ASCL1,http://identifiers.org/ensembl/ENSG00000139352,3.4027,0.006
+TYMP,http://identifiers.org/ensembl/ENSG00000025708,3.3778,0.0023
+PLAAT4,http://identifiers.org/ensembl/ENSG00000133321,3.3691,0.0007
+BTBD17,http://identifiers.org/ensembl/ENSG00000204347,3.3193,0.0037
+PAPPA2,http://identifiers.org/ensembl/ENSG00000116183,3.1771,0.0121
+TXNIP,http://identifiers.org/ensembl/ENSG00000265972,3.0891,0.0004
+IL15,http://identifiers.org/ensembl/ENSG00000164136,3.0438,0.0018
+SLC44A3,http://identifiers.org/ensembl/ENSG00000143036,2.989,0.0091

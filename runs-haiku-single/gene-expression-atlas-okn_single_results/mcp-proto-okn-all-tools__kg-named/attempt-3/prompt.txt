@@ -1,0 +1,6 @@
+For the study with accession E-GEOD-54456, take the differential expression results of that study's assays and keep the genes recorded as up-regulated with an adjusted p-value at or below 0.05. Return gene symbol, gene IRI, log2 fold change, and adjusted p-value for the top 10 by descending log2 fold change, then alphabetically by gene symbol, then by gene IRI, then by ascending adjusted p-value.
+
+Use this knowledge graph: gene-expression-atlas-okn.
+
+Save the results as a csv file, no prose!
+Call the submit_csv tool with the complete result table. Use a header row of column names. If nothing satisfies the question, submit the header row on its own — an empty result is an answer, and is not the same as not answering. Write IRIs in full — the complete IRI, not a prefixed or abbreviated form.

@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_musculoskeletal",
+  "wall_s": 182.52,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've identified and submitted the top 15 musculoskeletal diseases that have both:\n- Recorded phenotypic features in the rdkg knowledge graph\n- At least one curated biomarker in the biomarkerkg knowledge graph\n\nThe results are sorted by phenotype count in descending order, with systemic lupus erythematosus topping the list with 69 distinct phenotypic features, down to subacute cutaneous lupus erythematosus with 19 features.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

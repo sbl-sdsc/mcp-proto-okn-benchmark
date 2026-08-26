@@ -1,0 +1,71 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX bl:   <https://w3id.org/biolink/vocab/>\n\nSELECT ?diseaseName (COUNT(DISTINCT ?phenotype) AS ?phenotypeCount) ?disease\nWHERE {\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\n    ?disease a bl:Disease ;\n             rdfs:label ?diseaseName ;\n             bl:has_mode_of_inheritance obo:HP_0001427 ;\n             bl:has_phenotype obo:HP_0000407 ;\n             bl:has_phenotype ?phenotype .\n  }\n}\nGROUP BY ?disease ?diseaseName\nORDER BY DESC(?phenotypeCount) ASC(?diseaseName) ASC(?disease)\nLIMIT 10",
+  "answer_key_digest": "dff8b8904871fe22",
+  "tags": [
+    "rdkg"
+  ],
+  "id": "rdkg_single",
+  "ok": true,
+  "row_count": 10,
+  "elapsed_s": 0.43,
+  "error": null,
+  "vars": [
+    "diseaseName",
+    "phenotypeCount",
+    "disease"
+  ],
+  "rows": [
+    {
+      "diseaseName": "mitochondrial complex I deficiency",
+      "phenotypeCount": 254,
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0100133"
+    },
+    {
+      "diseaseName": "mitochondrial complex III deficiency",
+      "phenotypeCount": 203,
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0015448"
+    },
+    {
+      "diseaseName": "cytochrome-c oxidase deficiency disease",
+      "phenotypeCount": 201,
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0009068"
+    },
+    {
+      "diseaseName": "retinitis pigmentosa",
+      "phenotypeCount": 176,
+      "disease": "https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c0f02cd08e75ece4"
+    },
+    {
+      "diseaseName": "familial isolated dilated cardiomyopathy",
+      "phenotypeCount": 123,
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0015470"
+    },
+    {
+      "diseaseName": "Leigh syndrome",
+      "phenotypeCount": 117,
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0009723"
+    },
+    {
+      "diseaseName": "MELAS syndrome",
+      "phenotypeCount": 103,
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0010789"
+    },
+    {
+      "diseaseName": "mitochondrial DNA depletion syndrome, encephalomyopathic form with methylmalonic aciduria",
+      "phenotypeCount": 59,
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0012791"
+    },
+    {
+      "diseaseName": "maternally-inherited Leigh syndrome",
+      "phenotypeCount": 57,
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0016814"
+    },
+    {
+      "diseaseName": "mitochondrial myopathy with diabetes",
+      "phenotypeCount": 51,
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0010773"
+    }
+  ]
+}

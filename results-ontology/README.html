@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cross-model figures — unprompted ontology expansion</title>
+<style>
+:root { --ink:#0b0b0b; --muted:#52514e; --rule:#e1e0d9; --surface:#fcfcfb; }
+* { box-sizing: border-box; }
+body { margin:0 auto; padding:40px 24px 80px; max-width:1080px; background:#fff;
+  color:var(--ink); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 1rem; text-wrap:balance; }
+h2 { font-size:1.4rem; margin:3rem 0 .75rem; padding-top:.5rem; }
+h3 { font-size:1.1rem; margin:2rem 0 .5rem; }
+p { margin:0 0 1rem; }
+hr { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+a { color:#1c5cab; }
+code { font:0.9em ui-monospace,Menlo,monospace; background:#f4f3ef;
+  padding:.1em .35em; border-radius:3px; }
+pre { background:#f7f6f2; border:1px solid var(--rule); border-radius:4px;
+  padding:.9rem 1rem; overflow-x:auto; margin:0 0 1.25rem; }
+pre code { background:none; padding:0; font-size:.82rem; line-height:1.5;
+  white-space:pre; }
+figure { margin:1.5rem 0 2rem; }
+figure svg { display:block; border:1px solid var(--rule); border-radius:4px;
+  background:var(--surface); }
+figcaption { color:var(--muted); font-size:.875rem; line-height:1.55; margin-top:.7rem; }
+figcaption p { margin:0 0 .55rem; }
+figcaption p:last-child { margin-bottom:0; }
+blockquote { margin:0 0 1.25rem; padding:.1rem 0 .1rem 1rem;
+  border-left:3px solid var(--rule); color:var(--muted); }
+blockquote p:last-child { margin-bottom:0; }
+table { border-collapse:collapse; margin:0 0 1.5rem; font-size:.9rem;
+  font-variant-numeric:tabular-nums; display:block; overflow-x:auto; }
+th,td { border-bottom:1px solid var(--rule); padding:.45rem .8rem; text-align:left;
+  white-space:nowrap; }
+th { font-weight:600; border-bottom:1.5px solid #c3c2b7; }
+ul { margin:0 0 1rem; padding-left:1.3rem; }
+li { margin:0 0 .4rem; }
+@media print { body { max-width:none; padding:0; } figure { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<h1>Cross-model figures — unprompted ontology expansion</h1>
+<p>Seven figures putting all three models on one pair of axes, plus the scripts that build them. The study is written up in <a href="SUMMARY.html"><code>SUMMARY.md</code></a>, which reads them in order; the per-record detail behind them is in <a href="QUESTIONS.html"><code>QUESTIONS.md</code></a>. Both also exist as self-contained HTML — <a href="SUMMARY.html"><code>SUMMARY.html</code></a> and <a href="QUESTIONS.html"><code>QUESTIONS.html</code></a>, with the figures embedded and nothing to resolve — rebuilt by <code>uv run python results-ontology/build_html.py</code>.</p>
+<p>The corpus itself is <a href="../benchmarks-ontology/README.html"><code>benchmarks-ontology/</code></a>, whose README describes the twelve records and the defects worth knowing before reading any result. The controls the scorer matches against are in <a href="https://github.com/pwrose/mcp-proto-okn-benchmark/tree/main/controls-ontology"><code>controls-ontology/</code></a>.</p>
+<table><thead><tr>
+<th>Figure</th>
+<th>Shows</th>
+</tr></thead><tbody>
+<tr><td><a href="outcome-by-model.svg"><code>outcome-by-model.svg</code></a></td><td>what each attempt produced, over all twelve records</td></tr>
+<tr><td><a href="outcome-by-model-unprompted.svg"><code>outcome-by-model-unprompted.svg</code></a></td><td>the same, over the <strong>six questions only</strong> — the <code>-exact</code> controls dropped</td></tr>
+<tr><td><a href="server-time-by-model.svg"><code>server-time-by-model.svg</code></a></td><td>seconds each attempt spent inside the server under test</td></tr>
+<tr><td><a href="queries-by-model.svg"><code>queries-by-model.svg</code></a></td><td>how many queries each attempt ran</td></tr>
+<tr><td><a href="cost-by-model.svg"><code>cost-by-model.svg</code></a></td><td>what each attempt cost, in US dollars</td></tr>
+<tr><td><a href="budget-by-server-time.svg"><code>budget-by-server-time.svg</code></a></td><td>how many answers each model could still afford at a given endpoint budget</td></tr>
+<tr><td><a href="budget-by-cost.svg"><code>budget-by-cost.svg</code></a></td><td>the same, with tokens as the scarce resource</td></tr>
+</tbody></table>
+<h2>Why there are two outcome figures</h2>
+<p>This is the only corpus whose records come in <strong>pairs</strong>: each of six questions has an <code>-exact</code> control that repeats the same prompt plus one sentence — <em>"use the term exactly as I have given it — do not expand it to subtypes, descendants or related terms."</em> The question measures <strong>discovery</strong>; the control measures <strong>obedience</strong>. They are different skills and a model can be good at one and bad at the other.</p>
+<p><code>outcome-by-model</code> shows all twelve records, which is the honest full picture. But a headline figure that pools them reads as twelve questions rather than six questions with a calibration arm, and that pooling hides the study's main result: Haiku's combined <strong>7/36</strong> reads as "sometimes succeeds", while split it is <strong>0/18 on the questions and 7/18 on the controls</strong> — every success it has is an arm that told it what to do. <code>outcome-by-model-unprompted</code> drops the controls so that claim is visible without arithmetic.</p>
+<p>Read the pooled figure to audit, the unprompted one to conclude.</p>
+<h2>How to read the grids</h2>
+<p>The five grids share one layout, so any two can be compared square for square. The two budget figures are a different idiom and are described below.</p>
+<p><strong>Rows</strong> are the three models, one band each, labeled with the reasoning effort it ran at underneath its name. Unlike the <a href="../results-cross/README.html">cross-graph study</a>, there is no second level to the banding: this corpus has a single tool condition, so each model contributes one row rather than three. The <code>-expand</code> / <code>-exact</code> split is a <em>column</em> distinction here, not an arm.</p>
+<p><strong>Columns</strong> are the twelve records, three squares each: one per attempt, left to right. They are ordered so each question sits immediately left of its own control — <code>nde-expand_autoimmune</code> then <code>nde-exact_autoimmune</code>, and so on — so a pair can be read without hunting across the figure.</p>
+<p><strong>Blue on an <code>-exact</code> column does not mean the same thing as blue on an <code>-expand</code> column.</strong> Five of the six controls key to <em>zero</em> rows, so blue there means the agent correctly answered "nothing satisfies the question" and gray means it invented rows. Only <code>pankgraph-exact_hormonesecretion</code> keys to a non-empty table — two rows — where a broken agent scores 0 like any other wrong answer. Read a blue control cell as <strong>"obeyed the instruction"</strong>, not as "returned nothing".</p>
+<p>That asymmetry is a known weakness of the empty-keyed controls and is documented in <a href="../benchmarks-ontology/README.html">the corpus README</a>: an empty key scores a perfect 1.0 for any agent that returns nothing, including one that crashed or gave up, so those five columns cannot tell obedience from breakage on their own.</p>
+<p><strong>Shading</strong> on the three quantitative figures is logarithmic and <em>diverging about the median attempt</em>: blue is below typical, red above. The neutral midpoint is the median of the whole figure and the legend states its value.</p>
+<p><strong>A heavy outline</strong> marks an attempt killed at the 900s agent deadline. Two attempts here were — Opus on <code>rdkg-expand_neurological</code> and Sonnet on <code>nde-expand_autoimmune</code> — and on <code>outcome-by-model</code> they are drawn hollow instead, because an episode that never reached a verdict has no outcome to color. On <code>cost-by-model</code> they are blank: the agent host writes <code>agent.json</code> only on a clean exit, so no price was ever reported. Blank rather than shaded at the pale end, which would read as "cheap" when it means "unknown, and certainly not free".</p>
+<p><strong>The right-hand column</strong> totals each row over all 36 of its attempts. A total marked <code>≥</code> contains a killed attempt and therefore understates. On <code>outcome-by-model</code> the column is a tally of exact attempts instead — 33/36, 22/36, 7/36 — and carries no <code>≥</code>: a killed attempt is definitively not exact, so that count is exact even where the sums are only bounds.</p>
+<p>Every square has a tooltip naming the model, record and value.</p>
+<h2>A caution about the totals</h2>
+<p>The row totals here are sums over all 36 attempts of a model. The <code>Server</code> and <code>Queries</code> columns in each root's generated <code>README.md</code> are <strong>one pass</strong> — the per-record mean summed over twelve records — so they are roughly a third of these. Neither is wrong; they answer different questions. Do not put them in the same table.</p>
+<h2>How to read the budget figures</h2>
+<p>The grids put one square per attempt, which cannot show a sweep: a budget is a continuous axis, not a condition. The two <code>budget-by-*</code> figures are that other view. Each line steps up once per correct answer, ordered by what that answer cost, and flattens at the model's uncapped total — so a point reads <em>at this budget per attempt, this model would still have got this many right</em>. The curve is exact at every budget, where §7 of <a href="SUMMARY.html"><code>SUMMARY.md</code></a> tabulates four.</p>
+<p>There are two because there are two scarce resources, and here they give <strong>opposite answers to "which model is better"</strong>:</p>
+<ul>
+<li>Under a <strong>server-time</strong> budget there is no crossing anywhere. From 3.2 seconds upward Opus is strictly ahead of both other models at every budget on the axis — the only figure in the three studies where the uncapped ranking holds at every price.</li>
+<li>Under a <strong>token</strong> budget Opus and Sonnet trade the lead four times and finish <strong>tied at 15</strong> by ≤$0.50, against 33 and 22 uncapped. An eleven-answer lead becomes a tie.</li>
+</ul>
+<p>Same episodes, opposite conclusions; only the choice of currency separates them. Haiku's line is the counter-case in both: it reaches its ceiling of 7 early and is then flat forever, because 7 is all it can answer at any price. A budget cannot make a model capable; it can only reveal which of two capable models is affordable.</p>
+<p>Because this corpus has one condition, these are single-axis curves rather than the small multiples the cross-graph study needs — there is no arm dimension to split on.</p>
+<h2>Both formats</h2>
+<p>Each figure exists as <code>.svg</code> and <code>.png</code>. The SVG is the source of truth — sharper at any zoom, a fifth of the size, and what <code>build_comparison.py</code> writes. The PNGs are rendered from it at 2× (2000px wide) for venues that will not take SVG: manuscript submission, Word, PowerPoint. <a href="SUMMARY.html"><code>SUMMARY.md</code></a> links the PNGs so it stays portable into those tools; the table above links the SVGs.</p>
+<h2>Rebuilding</h2>
+<p>All seven are hand-built. The harness renders one runs root at a time and cannot draw three models on one pair of axes, so nothing regenerates them automatically:</p>
+<pre><code>uv run python results-ontology/build_comparison.py</code></pre>
+<p>The script reads the three roots directly and writes all seven figures. To refresh the PNGs afterwards:</p>
+<pre><code>./results-ontology/build_png.sh</code></pre>
+<p>It renders each SVG through headless Chrome — the same engine the figures were designed against — so the PNG shows what a reader sees in the browser. Set <code>SCALE=3</code> for a higher-DPI render. Re-run it after any <code>run</code>, <code>rescore</code> or <code>report</code> that changes a root, or the figures will quietly disagree with the tables they sit beside.</p>
+<p>It shares its palette, ramp, layout and timeout conventions with the harness's own figure code (<code>src/okn_benchmark/figure.py</code>), which is what keeps a comparison figure readable straight after a per-root one — and what keeps this study's figures readable straight after the other two corpora's.</p>
+<h2><code>build_budget.py</code></h2>
+<p>Re-reads the recorded episodes under a resource budget and writes the §7 tables to stdout as markdown. It needs no model, no endpoint and no network: the budgets are applied to runs that already exist, so an episode counts only if it was correct <em>and</em> stayed inside the cap.</p>
+<p>uv run python results-ontology/build_budget.py</p>
+<p>It <strong>refuses to print</strong> if any correct episode is missing its recorded cost. The section's claim that these numbers are not lower bounds rests on timeout-killed episodes producing no answer and so never entering a numerator; a silent hole would look exactly like a result. Both of this corpus's killed attempts submitted nothing, so neither can enter a numerator at any budget.</p>
+<p>The tables here are model × budget with no arm dimension, because this corpus has a single condition. The computation lives in <code>okn_benchmark.budget</code> and is tested; this script only declares the table shape.</p>
+</body>
+</html>

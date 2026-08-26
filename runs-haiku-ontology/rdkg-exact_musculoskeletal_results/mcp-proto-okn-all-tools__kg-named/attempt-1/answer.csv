@@ -1,0 +1,15 @@
+Disease Name,IRI,Phenotypic Features Count
+systemic sclerosis,http://purl.obolibrary.org/obo/MONDO_0005100,92
+systemic lupus erythematosus,http://purl.obolibrary.org/obo/MONDO_0007915,69
+congenital myopathy 7A, myosin storage, autosomal dominant,http://purl.obolibrary.org/obo/MONDO_0008409,67
+polymyositis,http://purl.obolibrary.org/obo/MONDO_0019127,61
+juvenile dermatomyositis,http://purl.obolibrary.org/obo/MONDO_0008054,45
+Duchenne muscular dystrophy,http://purl.obolibrary.org/obo/MONDO_0010679,42
+rheumatoid arthritis,http://purl.obolibrary.org/obo/MONDO_0008383,16
+rhabdomyosarcoma,http://purl.obolibrary.org/obo/MONDO_0005212,13
+chondrosarcoma,http://purl.obolibrary.org/obo/MONDO_0008977,5
+synovial sarcoma,http://purl.obolibrary.org/obo/MONDO_0010434,4
+Ewing sarcoma,http://purl.obolibrary.org/obo/MONDO_0012817,3
+osteoporosis,http://purl.obolibrary.org/obo/MONDO_0005298,2
+osteosarcoma,http://purl.obolibrary.org/obo/MONDO_0009807,2
+bone giant cell tumor,http://purl.obolibrary.org/obo/MONDO_0005674,1

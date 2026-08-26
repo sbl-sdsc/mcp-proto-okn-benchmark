@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_single",
+  "wall_s": 38.91,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — top 10 up-regulated genes in T1D beta cells (adj. p ≤ 0.05), ranked by descending log2 fold change.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

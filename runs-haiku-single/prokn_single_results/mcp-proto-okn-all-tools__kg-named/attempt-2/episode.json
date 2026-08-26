@@ -1,0 +1,11 @@
+{
+  "id": "prokn_single",
+  "wall_s": 87.58,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've submitted the results showing the 8 proteins with the most distinct annotated natural sequence variants recorded as causing Alzheimer's disease in the prokn knowledge graph. The results are ordered by descending variant count (from 8 variants down to 1), with protein IRIs listed in full as requested.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

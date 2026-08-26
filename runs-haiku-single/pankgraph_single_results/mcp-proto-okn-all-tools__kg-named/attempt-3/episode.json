@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_single",
+  "wall_s": 87.63,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've successfully retrieved and submitted the top 10 genes that are up-regulated in type 1 diabetes in pancreatic beta cells with adjusted p-value ≤ 0.05 from pankgraph. \n\nThe results are sorted by descending log2 fold change as requested, with ties broken by gene symbol and then gene IRI. All 10 genes shown meet the statistical significance threshold (adjusted p-value ≤ 0.05).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

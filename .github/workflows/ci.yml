@@ -28,6 +28,12 @@ jobs:
       - name: mypy
         run: uv run mypy
 
+      # The published pages are generated files kept in the tree, so they can
+      # drift from the markdown they are built from without anything failing.
+      # This re-derives every one and fails if the committed copy disagrees.
+      - name: Published HTML is up to date
+        run: uv run python build_readme_html.py --check
+
   test:
     runs-on: ubuntu-latest
     strategy:

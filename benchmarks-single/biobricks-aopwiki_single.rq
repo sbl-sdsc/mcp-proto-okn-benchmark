@@ -1,0 +1,27 @@
+#+ summary: List all adverse outcome pathways that record 2,3,7,8-tetrachlorodibenzo-p-dioxin
+#+          (TCDD) as a stressor and that also record at least one adverse outcome, with one row
+#+          per pathway-and-outcome pair. Return pathway title, adverse outcome title, and pathway
+#+          IRI, ordered alphabetically by pathway title, then by adverse outcome title, then by
+#+          pathway IRI to break ties.
+#+ tags:
+#+   - biobricks-aopwiki
+
+PREFIX aop: <http://aopkb.org/aop_ontology#>
+PREFIX dc:  <http://purl.org/dc/elements/1.1/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT DISTINCT ?aopTitle ?adverseOutcomeTitle ?aop
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/biobricks-aopwiki> {
+    ?stressor a obo:NCIT_C54571 ;
+              dc:title "2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD)" .
+
+    ?aop a aop:AdverseOutcomePathway ;
+         obo:NCIT_C54571 ?stressor ;
+         dc:title ?aopTitle ;
+         aop:has_adverse_outcome ?ao .
+
+    ?ao dc:title ?adverseOutcomeTitle .
+  }
+}
+ORDER BY ASC(?aopTitle) ASC(?adverseOutcomeTitle) ASC(?aop)

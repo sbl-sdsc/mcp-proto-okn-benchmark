@@ -1,0 +1,3 @@
+gene_symbol,process_iri,contrast_count,max_abs_log2fc
+INHBA,http://purl.obolibrary.org/obo/GO_0046883,16,12.5
+GCG,http://purl.obolibrary.org/obo/GO_0046883,1,10.9

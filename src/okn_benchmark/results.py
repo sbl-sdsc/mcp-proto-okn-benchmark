@@ -151,9 +151,22 @@ class Attempt:
 
     @property
     def diagnosis(self) -> str | None:
-        """One line explaining a miss, or ``None`` if it matched."""
-        cols = self.comparison.columns if self.comparison else None
-        return cols.summary() if cols else None
+        """One line explaining a miss, or ``None`` if it matched.
+
+        A matched control leads, because it is the stronger statement. The column
+        diagnostic says how the table differs from the key; a control name says
+        which known mistake produced it — "reproduces hormonesecretion/
+        C-symbol-join" is a cause, "0/3 columns align" is a symptom. Both are
+        kept: the control names the failure, the columns still say where it shows.
+        """
+        if not self.comparison:
+            return None
+        cols = self.comparison.columns
+        detail = cols.summary() if cols else None
+        if self.comparison.control:
+            head = f"reproduces {self.comparison.control}"
+            return f"{head}; {detail}" if detail else head
+        return detail
 
     def as_dict(self) -> dict[str, Any]:
         """Render for JSON output."""

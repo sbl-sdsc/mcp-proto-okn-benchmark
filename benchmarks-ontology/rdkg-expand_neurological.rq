@@ -1,0 +1,85 @@
+#+ summary: I work on rare disease genetics. I'm interested in rare diseases with neurological
+#+          involvement. Which causal genes — meaning a specific variant is on record as causing the
+#+          disease, not genes merely reported as associated with it or as contributing risk factors
+#+          — turn up as strongly differentially expressed in published human expression
+#+          experiments, say an absolute log2 fold change of at least 2 together with an adjusted
+#+          p-value below 1e-10? For each gene report five things: its symbol; the number of
+#+          distinct neurological features recorded across the diseases it causes; the number of
+#+          those diseases; the number of expression contrasts it appears in; and its largest
+#+          absolute log2 fold change. Top 15 by contrast count, breaking ties by gene symbol.
+#+ tags:
+#+   - rdkg
+#+   - gene-expression-atlas-okn
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bl:   <https://w3id.org/biolink/vocab/>
+PREFIX wobd: <http://purl.org/okn/wobd/>
+
+SELECT ?geneSymbol (COUNT(DISTINCT ?phen) AS ?phenotypeCount)
+       (COUNT(DISTINCT ?disease) AS ?diseaseCount)
+       (COUNT(DISTINCT ?assoc) AS ?contrastCount) (MAX(ABS(?log2fc)) AS ?maxAbsLog2FC)
+WHERE {
+  # ── THE COLUMN THAT MAKES THE EXPANSION VISIBLE. ?phenotypeCount is the number of DISTINCT
+  # phenotypes in the closure that this gene's diseases are annotated with, and it ranges 1..32
+  # across the answer. It is not decoration: without the subClassOf* closure below there is no
+  # ?phen to count, so an agent that does not walk the hierarchy cannot produce this column even
+  # in principle — not merely score badly on it.
+
+  # ── THE HPO ARM, and the third ontology in this corpus. The MONDO records expand a disease
+  # category and the GO record expands a biological process; this one expands a HUMAN PHENOTYPE.
+  #
+  # "neurological involvement" resolves to HP_0000707, abnormality of the nervous system. The
+  # prompt says nothing about HPO, subclasses, descendants or ubergraph, and nothing about
+  # subtypes or forms either. There is NO cue.
+  #
+  # ── THE PARENT IS NEVER ANNOTATED. Verified 2026-08-24: rdkg uses HP_0000707 directly ZERO
+  # times. The closure reaches 459 phenotypes that rdkg does use, covering 101 diseases and 78 of
+  # its 94 causal genes. So the term used literally matches NOTHING and the honest unexpanded
+  # answer is the EMPTY TABLE — a non-expanding agent returns nothing at all rather than a
+  # plausible subset, and scores 0 with no partial credit. See controls-ontology/neurological/.
+  #
+  # This is why the record sits on HP_0000707 rather than on a leaf-ish phenotype. An earlier HPO
+  # record keyed to insulin resistance, which rdkg DOES annotate directly; failing to expand there
+  # returned three perfectly plausible rows and scored F1 0.5 — a confident wrong answer that reads
+  # like a right one.
+  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {
+    ?phen rdfs:subClassOf* <http://purl.obolibrary.org/obo/HP_0000707> .
+    # ubergraph asserts cross-ontology subClassOf edges, so a bare closure can descend out of HPO
+    # into MONDO or another ontology and silently widen the question. The fence keeps it in HPO.
+    FILTER(STRSTARTS(STR(?phen), "http://purl.obolibrary.org/obo/HP_"))
+  }
+
+  GRAPH <https://purl.org/okn/frink/kg/rdkg> {
+    # CAUSAL, not associated: the question turns on a variant being on record as CAUSING the
+    # disease. rdkg also carries gene-disease association entries; counting those would answer a
+    # different and much looser question, which is why the prompt spells the distinction out.
+    ?disease bl:has_phenotype ?phen .
+    ?variant bl:causes_condition ?disease ;
+             bl:has_gene        ?gene .
+  }
+
+  # rdkg mints genes under identifiers.org/ncbigene/; the atlas uses ncbi.nlm.nih.gov/gene/.
+  # Same NCBI number, different authority — so the join needs this rewrite and nothing announces
+  # it. Verified 2026-08-24: all 94 of rdkg's causal genes resolve in the atlas this way.
+  BIND(IRI(REPLACE(STR(?gene), "^http://identifiers[.]org/ncbigene/",
+                   "https://www.ncbi.nlm.nih.gov/gene/")) AS ?ncbi)
+
+  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {
+    ?ncbi bl:symbol ?geneSymbol .
+    ?assoc bl:object  ?ncbi ;
+           bl:subject ?assay ;
+           wobd:log2fc      ?log2fc ;
+           wobd:adj_p_value ?adjP .
+    # ── THE SPECIES CONSTRAINT, which the prompt states outright. The atlas is MULTI-SPECIES and
+    # keeps organism on the STUDY, never on the gene — an atlas gene node carries only rdf:type,
+    # bl:id and bl:symbol. Without this filter the counts pool orthologs from cow, pig, macaque
+    # and frog into what the question framed as human biology. Same trap as
+    # pankgraph-expand_hormonesecretion; see that record for the full argument.
+    ?study bl:has_output ?assay ;
+           bl:in_taxon   <http://purl.obolibrary.org/obo/NCBITaxon_9606> .
+    FILTER(ABS(?log2fc) >= 2 && ?adjP < 1e-10)
+  }
+}
+GROUP BY ?geneSymbol
+ORDER BY DESC(?contrastCount) ASC(?geneSymbol)
+LIMIT 15

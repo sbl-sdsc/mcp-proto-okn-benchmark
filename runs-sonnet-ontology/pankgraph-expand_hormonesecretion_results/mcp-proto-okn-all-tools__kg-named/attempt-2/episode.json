@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 137.4,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with the top 15 islet genes (annotated to GO:0046879, \"hormone secretion\") that show |log2FC| ≥ 6 and adjusted p < 1e-20 in human gene expression contrasts, including gene symbol, the process term IRI, contrast count, and max absolute log2 fold change.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

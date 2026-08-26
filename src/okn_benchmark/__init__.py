@@ -1,8 +1,8 @@
 """Benchmark harness for MCP servers over the Proto-OKN knowledge graphs.
 
 A benchmark corpus is a directory of ``.rq`` files. Each pairs a prose
-``#+ summary:`` — the PROMPT given to the agent under test — with a hand-written
-SPARQL query, the ANSWER KEY. The harness:
+``#+ summary:`` — the PROMPT given to the agent under test — with a SPARQL
+query, the ANSWER KEY. The harness:
 
 1. runs the answer keys against the OKN federation endpoint to build ground
    truth (:mod:`okn_benchmark.reference`);

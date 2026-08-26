@@ -1,0 +1,6 @@
+Return the 10 proteins that carry the most distinct annotated natural sequence variants recorded as causing Alzheimer's disease. Return the protein IRI and that variant count, ordered by descending variant count, then by protein IRI to break ties.
+
+Use this knowledge graph: prokn.
+
+Save the results as a csv file, no prose!
+Call the submit_csv tool with the complete result table. Use a header row of column names. If nothing satisfies the question, submit the header row on its own — an empty result is an answer, and is not the same as not answering. Write IRIs in full — the complete IRI, not a prefixed or abbreviated form.

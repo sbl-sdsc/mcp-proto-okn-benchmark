@@ -859,7 +859,7 @@ def test_a_frozen_root_still_renders(tmp_path):
 # --- figure ---
 
 
-# Figures live in results/ now, built across all three models; a runs root holds
+# Figures live in results-*/ now, built across all three models; a runs root holds
 # data and tables only, so nothing in the markdown may link an image.
 def test_the_markdown_embeds_no_images(tmp_path):
     condition(tmp_path, "a", level="C", hint="tags", server="s")

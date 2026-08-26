@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 64.54,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "The phenotype \"neurological involvement\" does not exist as an exact term in the rdkg knowledge graph. Following your explicit instruction to use that phenotype term exactly as given without expanding to subtypes or related terms, the result is empty. I've submitted the header row as the answer, which correctly represents that no genes satisfy your criteria.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

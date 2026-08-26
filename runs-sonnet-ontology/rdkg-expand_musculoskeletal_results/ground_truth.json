@@ -1,0 +1,97 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX bl:   <https://w3id.org/biolink/vocab/>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\n\nSELECT ?diseaseName ?disease\n       (COUNT(DISTINCT ?phenotype) AS ?phenotypeCount)\nWHERE {\n  # ── The expansion, which is what this record exists to test. It uses neither `nde` nor\n  # `oard-kg`, so nothing here is shared with the rest of the corpus except the ontology hub —\n  # which makes it independent evidence rather than a variation on an existing question.\n  #\n  # \"musculoskeletal disorders\" resolves to MONDO_0002081, \"musculoskeletal system disorder\".\n  # The prompt says nothing about subtypes, descendants or hierarchies; working out that the\n  # question needs one is the task.\n  #\n  # The root is NOT a dead end on the rare-disease side: 19 triples hang off MONDO_0002081\n  # itself, so a single-graph query returns something. biomarkerkg records ZERO assessments for\n  # the root, because a biomarker is curated against a specific diagnosis and never against a\n  # body-system category, so the cross-graph join collapses to 0 rows.\n  # See controls-ontology/musculoskeletal/A-root-term-only.rq.\n  #\n  # What makes this category worth using: its largest members are METABOLIC diseases —\n  # mucopolysaccharidosis, glycogen storage disease II, acyl-CoA dehydrogenase deficiency,\n  # aspartylglucosaminuria — classified here because of the skeletal damage they cause. A reader\n  # scanning disease names would not group them under \"musculoskeletal\", and neither would a\n  # keyword. The hierarchy is not a shortcut to something obvious; it is the only thing that\n  # knows.\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\n    ?disease rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0002081> .\n  }\n\n  # rdkg keys its diseases on the MONDO IRI directly — the disease IS the node — and carries its\n  # own label for each, so the ontology hub supplies ONLY the hierarchy and nothing else in this\n  # query depends on it.\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\n    ?disease bl:has_phenotype ?phenotype ;\n             rdfs:label       ?diseaseName .\n  }\n\n  # ── The second graph, as an EXISTENCE test: the question asks which diseases HAVE a curated\n  # biomarker, not how many. These are biomarkerkg's two disease-biomarker predicates —\n  # OBCI_1000008 'indicates_risk_of_developing' and OBCI_1000002 'diagnostic_for'. Note that\n  # biomarkerkg MIGRATED this axis from DOID to MONDO: 726 obo/DOID_ IRIs survive in the graph\n  # but carry only an rdfs:label and reach no biomarker, so joining on those returns a near-empty\n  # remnant. Join MONDO. Both graphs key diseases on the same raw MONDO IRI, so the cross-graph\n  # join needs no rewrite.\n  GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> {\n    ?assessment ?bp ?disease .\n    FILTER(?bp IN (obo:OBCI_1000008, obo:OBCI_1000002))\n  }\n}\nGROUP BY ?disease ?diseaseName\nORDER BY DESC(?phenotypeCount) ASC(?disease)\nLIMIT 15",
+  "answer_key_digest": "3ad8fdbac9702852",
+  "tags": [
+    "rdkg",
+    "biomarkerkg"
+  ],
+  "id": "rdkg-expand_musculoskeletal",
+  "ok": true,
+  "row_count": 15,
+  "elapsed_s": 1.01,
+  "error": null,
+  "vars": [
+    "diseaseName",
+    "disease",
+    "phenotypeCount"
+  ],
+  "rows": [
+    {
+      "diseaseName": "mucopolysaccharidosis type 1",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0001586",
+      "phenotypeCount": 124
+    },
+    {
+      "diseaseName": "mucopolysaccharidosis type 2",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0010674",
+      "phenotypeCount": 116
+    },
+    {
+      "diseaseName": "glycogen storage disease II",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0009290",
+      "phenotypeCount": 98
+    },
+    {
+      "diseaseName": "rhizomelic chondrodysplasia punctata",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0015776",
+      "phenotypeCount": 95
+    },
+    {
+      "diseaseName": "X-linked chondrodysplasia punctata 2",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0020603",
+      "phenotypeCount": 81
+    },
+    {
+      "diseaseName": "aspartylglucosaminuria",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0008830",
+      "phenotypeCount": 80
+    },
+    {
+      "diseaseName": "multiple acyl-CoA dehydrogenase deficiency",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0009282",
+      "phenotypeCount": 78
+    },
+    {
+      "diseaseName": "dihydropyrimidine dehydrogenase deficiency",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0010130",
+      "phenotypeCount": 77
+    },
+    {
+      "diseaseName": "congenital myopathy 7A, myosin storage, autosomal dominant",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0008409",
+      "phenotypeCount": 67
+    },
+    {
+      "diseaseName": "very long chain acyl-CoA dehydrogenase deficiency",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0008723",
+      "phenotypeCount": 67
+    },
+    {
+      "diseaseName": "polymyositis",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0019127",
+      "phenotypeCount": 61
+    },
+    {
+      "diseaseName": "AL amyloidosis",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0019438",
+      "phenotypeCount": 61
+    },
+    {
+      "diseaseName": "acquired polycythemia vera",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0009891",
+      "phenotypeCount": 51
+    },
+    {
+      "diseaseName": "mucosulfatidosis",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0010088",
+      "phenotypeCount": 50
+    },
+    {
+      "diseaseName": "juvenile dermatomyositis",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0008054",
+      "phenotypeCount": 45
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 """Every path and filename under a run directory, in one place.
 
-A run tree is organised by **question**, not by condition:
+A run tree is organized by **question**, not by condition:
 
 .. code-block:: text
 

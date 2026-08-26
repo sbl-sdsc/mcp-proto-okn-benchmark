@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_autoimmune",
+  "wall_s": 37.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: header row only.\n\n`autoimmune disease` (http://purl.obolibrary.org/obo/MONDO_0007179) has 1,055 distinct datasets in **nde**, but the term does not appear anywhere in **oard-kg** (no EHR-derived disease→phenotypic-feature associations, as subject or object). Since the term was used exactly as given without expansion to subtypes or descendants, no condition satisfies both criteria.",
+  "timed_out": false,
+  "agent_timeout_s": 480.0,
+  "source": "measured"
+}

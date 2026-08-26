@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-exact_metabolic",
+  "wall_s": 78.16,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted an empty result (header row only).\n\n**Columns:** `disease_name, disease_iri, ehr_phenotype_count, curated_phenotype_count`\n\n**Why it's empty:** Restricted to the exact term you gave — `http://purl.obolibrary.org/obo/MONDO_0019052` (\"inborn errors of metabolism\") — the two sources don't overlap. oard-kg carries 257 distinct EHR-derived phenotypic features for it via `DiseaseToPhenotypicFeatureAssociation`, but rdkg has no curated phenotype edges on that node at all; its only outgoing links are `subclass_of` and `related_to` to other diseases. The curated phenotype content in rdkg lives on the more specific disease terms beneath it, which would only appear if the term were expanded to descendants — which you asked me not to do.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

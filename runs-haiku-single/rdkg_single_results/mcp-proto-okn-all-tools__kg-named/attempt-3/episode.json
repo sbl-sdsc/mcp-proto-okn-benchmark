@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_single",
+  "wall_s": 40.91,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've submitted the results as a CSV file containing the 10 rare diseases with mitochondrial inheritance and sensorineural hearing impairment phenotypes, ordered by descending phenotype count (254 down to 51), then alphabetically by disease name, then by disease IRI. The top result is \"mitochondrial complex I deficiency\" with 254 distinct phenotype terms associated with it.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

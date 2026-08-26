@@ -49,7 +49,7 @@ import bisect
 import math
 import re
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from itertools import pairwise
 from typing import Any
@@ -495,13 +495,16 @@ def diagnose(
     ref_vals = {c: _values(reference, c, precision=precision) for c in ref_cols}
     cand_vals = {c: _values(candidate, c, precision=precision) for c in cand_cols}
 
+    # A candidate CSV with a ragged header gives csv.DictReader a None key, and
+    # sorting None against str raises. Coerce for the ORDER only — the pairing
+    # still carries the original key, so a None column can still be reported.
     scored = sorted(
         (
             (_overlap(ref_vals[r], cand_vals[c]), r, c)
             for r in ref_cols
             for c in cand_cols
         ),
-        key=lambda t: (-t[0], t[1], t[2]),
+        key=lambda t: (-t[0], str(t[1]), str(t[2])),
     )
 
     pairs: dict[str, str] = {}
@@ -559,6 +562,10 @@ class Comparison:
     cells_snapped: int = 0
     #: Only computed for a miss — an exact match needs no explanation.
     columns: ColumnDiagnostic | None = None
+    #: Name of the control this answer reproduces, when it reproduces one. Only
+    #: computed for a miss, and only when controls were supplied. This is the
+    #: difference between "wrong" and "wrong in this specific, known way".
+    control: str | None = None
 
     def as_dict(self) -> dict[str, Any]:
         """Render for JSON output."""
@@ -573,6 +580,7 @@ class Comparison:
             "numeric_snapped": self.numeric_snapped,
             "cells_snapped": self.cells_snapped,
             "columns": self.columns.as_dict() if self.columns else None,
+            "control": self.control,
         }
 
 
@@ -621,14 +629,74 @@ def _score(
     )
 
 
+def classify(
+    candidate: list[Row],
+    controls: Mapping[str, list[Row]],
+    *,
+    precision: int = DEFAULT_PRECISION,
+) -> str | None:
+    """Name the control whose table this answer reproduces, if any.
+
+    A score says an answer is wrong. It does not say WHICH wrong answer it is,
+    and those are different facts. The ontology corpus ships a control per known
+    failure — the answer key with exactly one thing broken — so a candidate that
+    matches one is not merely "wrong", it is diagnosably "took the symbol
+    shortcut" or "never expanded the hierarchy".
+
+    Matching uses the same denotation the score uses: column names are ignored
+    (an agent may name its columns anything), IRIs are compared by local name
+    where that is safe, and decimals are compared at ``precision``. So a control
+    matches when the answer MEANS the same table, not when it is spelled the
+    same — which is the only test that survives an agent picking its own headers.
+
+    The bar is deliberately an EXACT match rather than "closest control". A
+    near-miss against a control is not evidence of that failure mode: the whole
+    value here is that a hit is unambiguous. Returning the nearest of several
+    poor matches would manufacture a diagnosis the data does not support.
+
+    ``controls`` is name -> rows; the first exact match in iteration order wins,
+    so pass a dict whose order encodes which label you would rather see when a
+    degenerate case (two controls with identical tables) makes both true.
+
+    Returns the control's name, or ``None`` when the answer matches no control —
+    which is the common case and means only that this failure is not one of the
+    ones anticipated.
+    """
+    for name, rows in controls.items():
+        if _same_table(rows, candidate, precision=precision):
+            return name
+    return None
+
+
+def _same_table(reference: list[Row], candidate: list[Row], *, precision: int) -> bool:
+    """Do these two denote the same rows, by the scoring tiers' own rules?
+
+    This is :func:`compare`'s exactness test without :func:`diagnose`. Running a
+    full comparison per control would compute a column diagnostic for every
+    control that does NOT match — work nobody reads, on every scored attempt.
+    """
+    decimals = _decimals(reference)
+    if _snappable(decimals, rel_tol=NUMERIC_REL_TOL):
+        candidate, _ = _snap(candidate, decimals, rel_tol=NUMERIC_REL_TOL)
+    safe = _is_injective(reference, precision=precision)
+    return _score(reference, candidate, normalize_iris=safe, precision=precision).exact
+
+
 def compare(
     reference: list[Row],
     candidate: list[Row],
     *,
     precision: int = DEFAULT_PRECISION,
     numeric_rel_tol: float = NUMERIC_REL_TOL,
+    controls: Mapping[str, list[Row]] | None = None,
 ) -> Comparison:
-    """Score ``candidate`` against ``reference`` at both tiers."""
+    """Score ``candidate`` against ``reference`` at both tiers.
+
+    ``controls`` is an optional name -> rows mapping of known wrong answers. When
+    the candidate misses, it is checked against them and any match is recorded on
+    :attr:`Comparison.control`. Scoring is unaffected either way — a control hit
+    changes what the miss is CALLED, never what it scores.
+    """
     # Snap first, so both tiers and the column diagnostic see the same numbers.
     # This is orthogonal to IRI normalization, which only the second tier gets.
     decimals = _decimals(reference)
@@ -661,5 +729,11 @@ def compare(
             None
             if normalized.exact
             else diagnose(reference, candidate, precision=precision)
+        ),
+        # only a miss can BE a known failure; an exact answer is not one
+        control=(
+            None
+            if normalized.exact or not controls
+            else classify(candidate, controls, precision=precision)
         ),
     )

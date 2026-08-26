@@ -1,0 +1,65 @@
+# CONTROL A -- no expansion: ask for the category term itself.
+#
+# Identical to the answer key except that the subClassOf* closure is replaced by the category
+# term used literally.
+#
+# Result: 0 rows (answer key: 15).
+#
+# MONDO_0019052 is NOT a dead end on the EHR side: 259 disease-to-phenotype associations hang off
+# the root, so the single-graph version answers with a plausible number and gives no hint that
+# anything is missing. rdkg records ZERO curated phenotypes for it -- curation attaches to a
+# specific diagnosis, never to a category -- so the cross-graph join has nothing to meet on and
+# the whole table vanishes.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bl:   <https://w3id.org/biolink/vocab/>
+
+SELECT ?diseaseName ?disease
+       (COUNT(DISTINCT ?ehrPhenotype)     AS ?ehrPhenotypeCount)
+       (COUNT(DISTINCT ?curatedPhenotype) AS ?curatedPhenotypeCount)
+WHERE {
+  # ── The expansion, which is what this record exists to test. "inborn errors of metabolism"
+  # resolves to MONDO_0019052. The prompt says nothing about subtypes, descendants or
+  # hierarchies; working out that the question needs one is the task. 156 diseases qualify; the
+  # record reports the top 15.
+  #
+  # This category earns its place on the third criterion — that a category's members must NOT be
+  # named after it, or a substring test reproduces the answer and the ontology is decorative.
+  # NOT ONE of the true top 15 contains "metabolism", "metabolic" or "inborn". Better, several
+  # are named for how they present rather than for their biochemistry: histiocytoid
+  # cardiomyopathy, Leber hereditary optic neuropathy, Waldenstrom macroglobulinemia,
+  # maturity-onset diabetes of the young. No reader scanning disease names would file those under
+  # metabolism. The hierarchy is the only thing that knows.
+  VALUES ?disease { <http://purl.obolibrary.org/obo/MONDO_0019052> }
+
+  # The EHR side. oard-kg reifies its disease-to-phenotype associations — disease as subject,
+  # feature as object — and carries its own label for each disease, so the ontology hub supplies
+  # ONLY the hierarchy and nothing else here depends on it. 259 associations hang off
+  # MONDO_0019052 itself, so the root is NOT a dead end and a single-graph query returns a
+  # plausible number with nothing to signal what is missing.
+  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {
+    ?assoc a          bl:DiseaseToPhenotypicFeatureAssociation ;
+           bl:subject ?disease ;
+           bl:object  ?ehrPhenotype .
+    ?disease rdfs:label ?diseaseName .
+  }
+
+  # ── The second graph, and the one that collapses. rdkg records ZERO curated phenotypes for
+  # MONDO_0019052 — curation attaches to a specific diagnosis, never to a category — so the
+  # cross-graph join has nothing to meet on and the unexpanded form returns 0 rows.
+  # See controls-ontology/metabolic/A-root-term-only.rq.
+  #
+  # CRITERION 7, checked BEFORE this record was written rather than after it failed: both graphs
+  # reach a disease exactly ONE way. rdkg diseases ARE the MONDO IRI (the node itself) and
+  # oard-kg names them as the subject of its association; neither carries an alternative route
+  # through a separate node and a skos:exactMatch. A partner graph that models the same
+  # relationship two ways cannot be scored, because agents pick one route, answer consistently
+  # within it, and disagree with any key that picked the other — which is what retired this
+  # record's predecessor. See "The seventh criterion" in the corpus README.
+  GRAPH <https://purl.org/okn/frink/kg/rdkg> {
+    ?disease bl:has_phenotype ?curatedPhenotype .
+  }
+}
+GROUP BY ?disease ?diseaseName
+ORDER BY DESC(?ehrPhenotypeCount) ASC(?disease)
+LIMIT 15

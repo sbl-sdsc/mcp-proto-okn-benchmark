@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_single",
+  "wall_s": 54.88,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I queried the ncipidkg knowledge graph for all protein-to-protein relationships with the biological process \"protein SUMOylation\" (GO term GO_0016925). Found 87 unique source/target protein pairs, with evidence counts ranging from 21 down to 1. The results are sorted by descending evidence count, then alphabetically by source protein symbol, then by target protein symbol.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_autoimmune",
+  "wall_s": 130.0,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted.\n\n**Method:** Both graphs key diseases on MONDO IRIs (nde's `schema:healthCondition` is predominantly MONDO; oard-kg `biolink:Disease` nodes are MONDO), so a direct IRI join works despite `get_join_strategy` reporting no overlap.\n\n- **nde** — counted `COUNT(DISTINCT ?dataset)` per condition via `schema:healthCondition`, restricted to the 259 MONDO terms under `MONDO_0007179` (autoimmune disease) plus the root.\n- **oard-kg** — collected diseases appearing as `biolink:subject` of a `DiseaseToPhenotypicFeatureAssociation` (the EHR-derived signal), same autoimmune expansion: 83 conditions.\n- Intersected the two sets, then ordered by dataset count descending, ties by condition IRI ascending.\n\n**Worth flagging:** oard-kg's disease coverage is narrower than you might expect. Several high-volume autoimmune conditions in nde have *no* disease-to-phenotype associations there and so are correctly excluded — notably rheumatoid arthritis (2,006 datasets), multiple sclerosis (797), type 1 diabetes (274), psoriatic arthritis (110), celiac disease (83), and ankylosing spondylitis (76). I verified rheumatoid arthritis directly: `MONDO_0008383` appears as the subject of zero associations in oard-kg. So the ranking reflects the EHR side as the limiting factor, not the research-data side.\n\nAlso note the results mix granularity levels — \"systemic sclerosis\" and \"scleroderma\" are separate rows, as are \"localized scleroderma\" and \"cutaneous/discoid lupus erythematosus\" alongside \"systemic lupus erythematosus\". Counts are per-term as annotated, not rolled up to descendants, so a dataset tagged with a child term is not counted under its parent. If you'd rather have counts aggregated up the hierarchy, that's a different query and would reshape the ranking considerably.",
+  "timed_out": false,
+  "agent_timeout_s": 480.0,
+  "source": "measured"
+}

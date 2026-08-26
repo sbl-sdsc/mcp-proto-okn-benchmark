@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 56.88,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done. I've identified 5 cardiovascular conditions that have both catalogued research datasets (from nde) and electronic-health-record-derived associations to phenotypic features (from oard-kg). The results are sorted by dataset count in descending order, with the top condition being pulmonary arterial hypertension with 100 distinct datasets.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

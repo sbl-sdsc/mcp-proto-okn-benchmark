@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_single",
+  "wall_s": 31.91,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've queried the rdkg knowledge graph for rare diseases with mitochondrial inheritance that also have sensorineural hearing impairment among their phenotypes. The results show 10 diseases ranked by their phenotype count, with mitochondrial complex I deficiency having the largest number of distinct phenotypes (254) and mitochondrial DNA depletion syndrome having 59.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

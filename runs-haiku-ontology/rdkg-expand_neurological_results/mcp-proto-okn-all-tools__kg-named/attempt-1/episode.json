@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 188.42,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've submitted the results as a CSV file containing the top 15 causal genes for rare neurological diseases with the strongest differential expression in published human expression experiments (|log2fc| ≥ 2, adjusted p-value < 1e-10).\n\nThe results show genes ranging from 23 to 68 expression contrasts, with neurological disease associations and their characteristic differential expression profiles.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

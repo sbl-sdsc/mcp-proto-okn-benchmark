@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 71.27,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done. Found 4 cardiovascular conditions meeting both criteria (catalogued research datasets + EHR-derived phenotypic feature associations). Results submitted in CSV format with condition names, full IRIs, and dataset counts sorted by dataset count descending, with IRI as tiebreaker.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

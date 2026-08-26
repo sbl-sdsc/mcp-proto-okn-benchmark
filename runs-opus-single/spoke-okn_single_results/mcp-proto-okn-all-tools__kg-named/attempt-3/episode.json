@@ -1,0 +1,11 @@
+{
+  "id": "spoke-okn_single",
+  "wall_s": 49.01,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — 10 rows, ordered by descending age-adjusted COPD prevalence (11.8% Zuni Pueblo down to 7.5%), with names taken from the prevalence record's `location_name`/`state_desc` fields.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

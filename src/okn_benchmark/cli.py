@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any
 
 from . import (
+    controls,
     graphs,
     leaks,
     paths,
@@ -34,6 +35,7 @@ from . import (
     reference,
     report,
     rescore,
+    rqfile,
     runner,
 )
 from .corpus import Corpus, CorpusError, dropped_by
@@ -358,6 +360,26 @@ def cmd_selfcheck(args: argparse.Namespace) -> int:
     """
     c = _corpus(args)
     records = c.select(tier=args.tier, limit=args.limit, exclude=args.exclude)
+
+    # Header shape first, before a single endpoint call. A malformed `#+` line
+    # truncates the prompt without erroring, so the record still parses, still
+    # runs and still scores -- against a question that stops mid-sentence. That
+    # is worth refusing the corpus over, and it costs nothing to check.
+    header_failures = 0
+    for r in records:
+        for problem in rqfile.header_problems(r.path.read_text(encoding="utf-8")):
+            print(f"  FAIL {r.id:<34} {problem}")
+            header_failures += 1
+    if header_failures:
+        print(
+            f"\n  FAIL: {header_failures} malformed header line(s). "
+            "Fix these before running -- the prompts are truncated."
+        )
+        return 1
+    print(
+        f"  ok   headers            {len(records)} record(s) parse to a complete prompt"
+    )
+
     refs = _refs(c, args, records)
 
     failures = 0
@@ -396,6 +418,7 @@ _IDENTITY = (
     "excluded",
     "disabled_tools",
     "leak_guard",
+    "strict_upstream_errors",
 )
 
 
@@ -435,10 +458,17 @@ def _identity_value(meta: dict[str, Any], key: str) -> Any:
     ``excluded`` carries a reason string written for the reader. Two runs that
     withheld the same questions measured the same thing however that reason is
     worded, so only the ids take part.
+
+    ``strict_upstream_errors`` is read through ``bool`` so a condition recorded
+    before the flag existed — which has no such key, and so reads ``None`` —
+    still compares equal to an ordinary run today. Without that, adding the
+    field would make every existing run root demand ``--force``.
     """
     value = meta.get(key)
     if key == "excluded":
         return sorted(str(e.get("id")) for e in value or [])
+    if key == "strict_upstream_errors":
+        return bool(value)
     return value
 
 
@@ -487,12 +517,12 @@ def cmd_run(args: argparse.Namespace) -> int:
     if level == "A" and args.kg_hint == "none":
         # Not part of the design. The sparql-only preamble must list the valid
         # shortnames for any legal query to be formed, and given that list the
-        # agent recognises the target rather than selecting it: across 72
+        # agent recognizes the target rather than selecting it: across 72
         # recorded episodes its first query hit the target 59 times with no
         # exploration at all. The cell measured name recognition.
         raise SystemExit(
             "sparql-only always names the KG: given the shortname list it needs "
-            "to address the endpoint at all, the agent recognises the target "
+            "to address the endpoint at all, the agent recognizes the target "
             "graph rather than choosing one.\n"
             "  Measured: the first graph queried was the target in 59/72 "
             "episodes, after 0.0 exploratory calls.\n\n"
@@ -524,6 +554,31 @@ def cmd_run(args: argparse.Namespace) -> int:
     c = _corpus(args)
     records = c.select(tier=args.tier, limit=args.limit, exclude=args.exclude)
     refs = _refs(c, args, records)
+    # Controls are diagnostic, not scoring: they name a miss, never change it.
+    # Built once per run and cached on the query text, so the endpoint is touched
+    # only for a control whose SPARQL actually changed.
+    ctrls = None
+    if getattr(args, "controls", None):
+        c_root = Path(args.controls)
+        if not c_root.is_dir():
+            print(f"  no such controls directory: {c_root}")
+            return 2
+        c_cache = controls.cache_path(c_root)
+        ctrls = asyncio.run(
+            controls.build(
+                c_root,
+                # `run` has no --timeout of its own; controls are ordinary
+                # SPARQL and share the reference builder's default bound.
+                timeout=getattr(args, "timeout", 120.0),
+                cached=controls.load(c_cache),
+            )
+        )
+        controls.save(ctrls, c_cache)
+        usable = sum(1 for r in ctrls.results.values() if r.ok and r.rows)
+        broken = [r for r in ctrls.results.values() if not r.ok]
+        print(f"  controls: {usable} usable of {len(ctrls.results)} in {c_root}")
+        for r in broken:
+            print(f"    unusable {r.name:<44} {(r.error or '')[:60]}")
 
     profile = profiles.load(args.profile) if args.profile else None
     if withheld and profile is not None:
@@ -563,6 +618,11 @@ def cmd_run(args: argparse.Namespace) -> int:
         # it was told to let through. Part of a condition's identity: a guarded
         # arm and an unguarded one measured different things.
         "leak_guard": {"active": bool(withheld), "exempt": list(exempt)},
+        # Whether a soft upstream failure was relabelled as a hard one before
+        # the agent saw it. Part of a condition's identity: an arm that was
+        # told the server broke and an arm that was handed an empty result
+        # were asked different questions.
+        "strict_upstream_errors": bool(args.strict_upstream_errors),
         "kg_hint": args.kg_hint,
         "server": profile.name if profile else "-",
         "profile": profile.as_dict() if profile else None,
@@ -640,6 +700,7 @@ def cmd_run(args: argparse.Namespace) -> int:
                     resume=args.resume,
                     disabled_tools=withheld,
                     leak_exempt=exempt,
+                    strict_upstream_errors=args.strict_upstream_errors,
                 )
             )
             if meta["model_resolved"] is None and run.model_resolved:
@@ -650,7 +711,12 @@ def cmd_run(args: argparse.Namespace) -> int:
             comparison = None
             if csv_path.exists():
                 rows = parse_csv(csv_path.read_text(encoding="utf-8"))
-                comparison = compare(ref_rows, rows, precision=args.precision)
+                comparison = compare(
+                    ref_rows,
+                    rows,
+                    precision=args.precision,
+                    controls=ctrls.for_record(record.id) if ctrls else None,
+                )
 
             server_s = float(metrics.get("server_time_s", 0.0))
             attempt = Attempt(
@@ -800,7 +866,15 @@ def cmd_rescore(args: argparse.Namespace) -> int:
         print(f"no conditions found under {root}")
         return 1
 
-    result = rescore.rescore(root, precision=args.precision)
+    r_ctrls = None
+    if getattr(args, "controls", None):
+        c_root = Path(args.controls)
+        c_cache = controls.cache_path(c_root)
+        r_ctrls = controls.load(c_cache)
+        if r_ctrls is None:
+            r_ctrls = asyncio.run(controls.build(c_root))
+            controls.save(r_ctrls, c_cache)
+    result = rescore.rescore(root, precision=args.precision, controls=r_ctrls)
     report.write_summaries(root)
 
     print(
@@ -967,6 +1041,18 @@ def build_parser() -> argparse.ArgumentParser:
         "fired on, so an over-firing guard is visible rather than silent.",
     )
     run_p.add_argument(
+        "--strict-upstream-errors",
+        action="store_true",
+        help="treat a reply that reports success while carrying an error in its "
+        "payload as a failed call, so the agent sees the failure instead of the "
+        "empty result that came with it. The remote get_descendants does this "
+        "when Ubergraph rate-limits it — it answers OK with zero descendants and "
+        "the 429 in the body — and to every counter that reads as an agent that "
+        "chose not to expand. Off by default: a server that fails softly is a "
+        "finding about that server, so say so when reporting a strict run. The "
+        "payload is forwarded unchanged either way; only the error flag differs.",
+    )
+    run_p.add_argument(
         "--profile", help="server profile; required for --tools all-tools"
     )
     run_p.add_argument("--model", default="opus")
@@ -1011,6 +1097,15 @@ def build_parser() -> argparse.ArgumentParser:
         "and the report shows how often each question flipped.",
     )
     run_p.add_argument("--precision", type=int, default=DEFAULT_PRECISION)
+    run_p.add_argument(
+        "--controls",
+        metavar="DIR",
+        help="directory of control queries (e.g. controls-ontology). Each "
+        "<tier>/<Name>.rq is the answer key with one thing broken; an answer "
+        "that reproduces one is labelled with its name instead of only being "
+        "called wrong. Run once and cached on the query text, so an unedited "
+        "control never touches the endpoint twice. Scoring is unaffected.",
+    )
     run_p.add_argument("--agent-timeout", type=float, default=900.0)
     run_p.add_argument("--max-turns", type=int)
     run_p.set_defaults(func=cmd_run)
@@ -1034,6 +1129,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     rs.add_argument("root", help="the runs root written by `run --out`")
     rs.add_argument("--precision", type=int, default=DEFAULT_PRECISION)
+    rs.add_argument(
+        "--controls",
+        metavar="DIR",
+        help="directory of control queries; a re-scored miss that reproduces "
+        "one is labelled with its name. Uses the cache built by `run`.",
+    )
     rs.set_defaults(func=cmd_rescore)
 
     fz = sub.add_parser(

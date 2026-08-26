@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Answers Affordable at a Given Token Budget, by Condition — Cross Graph Corpus">
+<desc>Correct answers within a token budget of x per attempt, three models by three conditions.</desc>
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="22" y="26" font-size="15" font-weight="600" fill="#0b0b0b">Answers Affordable at a Given Token Budget, by Condition — Cross Graph Corpus</text>
+<rect x="66.0" y="46" width="11" height="11" rx="2.5" fill="#2a78d6"/>
+<text x="83.0" y="56" font-size="12" fill="#0b0b0b">all tools · KG named</text>
+<rect x="241.0" y="46" width="11" height="11" rx="2.5" fill="#eb6834"/>
+<text x="258.0" y="56" font-size="12" fill="#0b0b0b">all tools · KG not named</text>
+<rect x="442.4" y="46" width="11" height="11" rx="2.5" fill="#1baf7a"/>
+<text x="459.4" y="56" font-size="12" fill="#0b0b0b">−6 tools · KG named</text>
+<text x="207.3" y="68.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0b0b0b">Opus 5</text>
+<line x1="66.0" x2="348.7" y1="294.0" y2="294.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="58.0" y="298.0" text-anchor="end" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">0</text>
+<line x1="66.0" x2="348.7" y1="249.5" y2="249.5" stroke="#e1e0d9" stroke-width="1"/>
+<text x="58.0" y="253.5" text-anchor="end" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">7</text>
+<line x1="66.0" x2="348.7" y1="205.1" y2="205.1" stroke="#e1e0d9" stroke-width="1"/>
+<text x="58.0" y="209.1" text-anchor="end" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">14</text>
+<line x1="66.0" x2="348.7" y1="160.6" y2="160.6" stroke="#e1e0d9" stroke-width="1"/>
+<text x="58.0" y="164.6" text-anchor="end" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">21</text>
+<line x1="66.0" x2="348.7" y1="116.1" y2="116.1" stroke="#e1e0d9" stroke-width="1"/>
+<text x="58.0" y="120.1" text-anchor="end" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">28</text>
+<line x1="66.0" x2="348.7" y1="78.0" y2="78.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="58.0" y="82.0" text-anchor="end" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">34</text>
+<line x1="113.6" x2="113.6" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="113.6" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$0.2</text>
+<line x1="179.3" x2="179.3" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="179.3" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$0.5</text>
+<line x1="229.1" x2="229.1" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="229.1" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$1</text>
+<line x1="278.8" x2="278.8" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="278.8" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$2</text>
+<line x1="344.5" x2="344.5" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="344.5" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$5</text>
+<polyline points="66.0,294.0 143.5,294.0 143.5,287.6 144.0,287.6 144.0,281.3 146.5,281.3 146.5,274.9 146.5,274.9 146.5,268.6 149.7,268.6 149.7,262.2 149.8,262.2 149.8,255.9 151.6,255.9 151.6,249.5 152.0,249.5 152.0,243.2 152.5,243.2 152.5,236.8 158.4,236.8 158.4,230.5 163.3,230.5 163.3,224.1 163.8,224.1 163.8,217.8 166.7,217.8 166.7,211.4 171.2,211.4 171.2,205.1 171.6,205.1 171.6,198.7 172.4,198.7 172.4,192.4 177.8,192.4 177.8,186.0 178.2,186.0 178.2,179.6 196.1,179.6 196.1,173.3 200.4,173.3 200.4,166.9 207.8,166.9 207.8,160.6 208.1,160.6 208.1,154.2 208.5,154.2 208.5,147.9 216.7,147.9 216.7,141.5 220.1,141.5 220.1,135.2 228.0,135.2 228.0,128.8 233.8,128.8 233.8,122.5 248.7,122.5 248.7,116.1 250.9,116.1 250.9,109.8 251.5,109.8 251.5,103.4 258.9,103.4 258.9,97.1 265.7,97.1 265.7,90.7 277.9,90.7 277.9,84.4 286.1,84.4 286.1,78.0 348.7,78.0" fill="none" stroke="#2a78d6" stroke-width="1.9" stroke-linejoin="round"><title>Opus 5 · all tools · KG named: 34 correct, cheapest $0.30321</title></polyline>
+<polyline points="66.0,294.0 172.5,294.0 172.5,287.6 176.9,287.6 176.9,281.3 178.7,281.3 178.7,274.9 179.9,274.9 179.9,268.6 180.7,268.6 180.7,262.2 190.5,262.2 190.5,255.9 194.8,255.9 194.8,249.5 198.0,249.5 198.0,243.2 199.7,243.2 199.7,236.8 200.7,236.8 200.7,230.5 204.3,230.5 204.3,224.1 209.6,224.1 209.6,217.8 209.8,217.8 209.8,211.4 211.3,211.4 211.3,205.1 212.8,205.1 212.8,198.7 217.3,198.7 217.3,192.4 221.4,192.4 221.4,186.0 226.2,186.0 226.2,179.6 227.6,179.6 227.6,173.3 229.8,173.3 229.8,166.9 235.1,166.9 235.1,160.6 236.0,160.6 236.0,154.2 241.4,154.2 241.4,147.9 244.5,147.9 244.5,141.5 253.3,141.5 253.3,135.2 258.0,135.2 258.0,128.8 261.5,128.8 261.5,122.5 274.5,122.5 274.5,116.1 280.6,116.1 280.6,109.8 280.8,109.8 280.8,103.4 284.5,103.4 284.5,97.1 287.9,97.1 287.9,90.7 319.3,90.7 319.3,84.4 348.7,84.4" fill="none" stroke="#eb6834" stroke-width="1.9" stroke-linejoin="round"><title>Opus 5 · all tools · KG not named: 33 correct, cheapest $0.454412</title></polyline>
+<polyline points="66.0,294.0 141.8,294.0 141.8,287.6 155.1,287.6 155.1,281.3 161.2,281.3 161.2,274.9 168.3,274.9 168.3,268.6 170.4,268.6 170.4,262.2 170.6,262.2 170.6,255.9 171.1,255.9 171.1,249.5 177.7,249.5 177.7,243.2 182.1,243.2 182.1,236.8 183.2,236.8 183.2,230.5 187.4,230.5 187.4,224.1 188.2,224.1 188.2,217.8 190.8,217.8 190.8,211.4 190.9,211.4 190.9,205.1 206.8,205.1 206.8,198.7 209.4,198.7 209.4,192.4 211.3,192.4 211.3,186.0 214.2,186.0 214.2,179.6 215.6,179.6 215.6,173.3 217.1,173.3 217.1,166.9 219.8,166.9 219.8,160.6 229.7,160.6 229.7,154.2 233.5,154.2 233.5,147.9 234.6,147.9 234.6,141.5 237.8,141.5 237.8,135.2 238.2,135.2 238.2,128.8 240.0,128.8 240.0,122.5 248.5,122.5 248.5,116.1 274.1,116.1 274.1,109.8 283.5,109.8 283.5,103.4 288.2,103.4 288.2,97.1 294.7,97.1 294.7,90.7 348.7,90.7" fill="none" stroke="#1baf7a" stroke-width="1.9" stroke-linejoin="round"><title>Opus 5 · −6 tools · KG named: 32 correct, cheapest $0.296241</title></polyline>
+<text x="524.0" y="68.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0b0b0b">Sonnet 5</text>
+<line x1="382.7" x2="665.3" y1="294.0" y2="294.0" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="382.7" x2="665.3" y1="249.5" y2="249.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="382.7" x2="665.3" y1="205.1" y2="205.1" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="382.7" x2="665.3" y1="160.6" y2="160.6" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="382.7" x2="665.3" y1="116.1" y2="116.1" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="382.7" x2="665.3" y1="78.0" y2="78.0" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="430.3" x2="430.3" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="430.3" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$0.2</text>
+<line x1="496.0" x2="496.0" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="496.0" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$0.5</text>
+<line x1="545.7" x2="545.7" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="545.7" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$1</text>
+<line x1="595.5" x2="595.5" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="595.5" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$2</text>
+<line x1="661.2" x2="661.2" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="661.2" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$5</text>
+<polyline points="382.7,294.0 424.5,294.0 424.5,287.6 449.5,287.6 449.5,281.3 465.0,281.3 465.0,274.9 469.2,274.9 469.2,268.6 469.5,268.6 469.5,262.2 470.5,262.2 470.5,255.9 471.9,255.9 471.9,249.5 472.2,249.5 472.2,243.2 473.6,243.2 473.6,236.8 474.3,236.8 474.3,230.5 475.8,230.5 475.8,224.1 484.4,224.1 484.4,217.8 486.7,217.8 486.7,211.4 487.2,211.4 487.2,205.1 495.2,205.1 495.2,198.7 500.3,198.7 500.3,192.4 507.2,192.4 507.2,186.0 508.9,186.0 508.9,179.6 520.1,179.6 520.1,173.3 530.2,173.3 530.2,166.9 538.4,166.9 538.4,160.6 581.3,160.6 581.3,154.2 581.8,154.2 581.8,147.9 590.9,147.9 590.9,141.5 594.0,141.5 594.0,135.2 594.3,135.2 594.3,128.8 595.4,128.8 595.4,122.5 613.6,122.5 613.6,116.1 616.5,116.1 616.5,109.8 665.3,109.8" fill="none" stroke="#2a78d6" stroke-width="1.9" stroke-linejoin="round"><title>Sonnet 5 · all tools · KG named: 29 correct, cheapest $0.184565</title></polyline>
+<polyline points="382.7,294.0 461.4,294.0 461.4,287.6 464.5,287.6 464.5,281.3 495.3,281.3 495.3,274.9 499.7,274.9 499.7,268.6 502.0,268.6 502.0,262.2 509.0,262.2 509.0,255.9 524.4,255.9 524.4,249.5 524.8,249.5 524.8,243.2 536.8,243.2 536.8,236.8 541.6,236.8 541.6,230.5 542.3,230.5 542.3,224.1 548.6,224.1 548.6,217.8 557.3,217.8 557.3,211.4 581.6,211.4 581.6,205.1 589.9,205.1 589.9,198.7 597.7,198.7 597.7,192.4 599.4,192.4 599.4,186.0 603.6,186.0 603.6,179.6 618.6,179.6 618.6,173.3 620.0,173.3 620.0,166.9 649.3,166.9 649.3,160.6 665.3,160.6" fill="none" stroke="#eb6834" stroke-width="1.9" stroke-linejoin="round"><title>Sonnet 5 · all tools · KG not named: 21 correct, cheapest $0.308613</title></polyline>
+<polyline points="382.7,294.0 447.9,294.0 447.9,287.6 455.1,287.6 455.1,281.3 456.3,281.3 456.3,274.9 463.3,274.9 463.3,268.6 464.0,268.6 464.0,262.2 477.3,262.2 477.3,255.9 484.6,255.9 484.6,249.5 485.1,249.5 485.1,243.2 488.1,243.2 488.1,236.8 489.3,236.8 489.3,230.5 491.5,230.5 491.5,224.1 492.5,224.1 492.5,217.8 494.2,217.8 494.2,211.4 500.8,211.4 500.8,205.1 504.8,205.1 504.8,198.7 513.3,198.7 513.3,192.4 518.5,192.4 518.5,186.0 551.9,186.0 551.9,179.6 562.8,179.6 562.8,173.3 566.3,173.3 566.3,166.9 575.9,166.9 575.9,160.6 579.5,160.6 579.5,154.2 584.6,154.2 584.6,147.9 587.8,147.9 587.8,141.5 612.8,141.5 612.8,135.2 665.3,135.2" fill="none" stroke="#1baf7a" stroke-width="1.9" stroke-linejoin="round"><title>Sonnet 5 · −6 tools · KG named: 25 correct, cheapest $0.25582</title></polyline>
+<text x="840.7" y="68.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0b0b0b">Haiku 4.5</text>
+<line x1="699.3" x2="982.0" y1="294.0" y2="294.0" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="699.3" x2="982.0" y1="249.5" y2="249.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="699.3" x2="982.0" y1="205.1" y2="205.1" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="699.3" x2="982.0" y1="160.6" y2="160.6" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="699.3" x2="982.0" y1="116.1" y2="116.1" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="699.3" x2="982.0" y1="78.0" y2="78.0" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="746.9" x2="746.9" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="746.9" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$0.2</text>
+<line x1="812.7" x2="812.7" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="812.7" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$0.5</text>
+<line x1="862.4" x2="862.4" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="862.4" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$1</text>
+<line x1="912.1" x2="912.1" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="912.1" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$2</text>
+<line x1="977.8" x2="977.8" y1="78.0" y2="294.0" stroke="#c3c2b7" stroke-width="0.9"/>
+<text x="977.8" y="310.0" text-anchor="middle" font-size="10" fill="#52514e" font-family="ui-monospace, Menlo, monospace">$5</text>
+<polyline points="699.3,294.0 715.3,294.0 715.3,287.6 715.5,287.6 715.5,281.3 716.4,281.3 716.4,274.9 721.4,274.9 721.4,268.6 727.9,268.6 727.9,262.2 732.5,262.2 732.5,255.9 739.4,255.9 739.4,249.5 743.5,249.5 743.5,243.2 751.8,243.2 751.8,236.8 753.6,236.8 753.6,230.5 757.9,230.5 757.9,224.1 778.3,224.1 778.3,217.8 787.7,217.8 787.7,211.4 982.0,211.4" fill="none" stroke="#2a78d6" stroke-width="1.9" stroke-linejoin="round"><title>Haiku 4.5 · all tools · KG named: 13 correct, cheapest $0.128727</title></polyline>
+<polyline points="699.3,294.0 716.0,294.0 716.0,287.6 743.4,287.6 743.4,281.3 745.0,281.3 745.0,274.9 751.7,274.9 751.7,268.6 755.4,268.6 755.4,262.2 756.1,262.2 756.1,255.9 768.1,255.9 768.1,249.5 786.1,249.5 786.1,243.2 982.0,243.2" fill="none" stroke="#eb6834" stroke-width="1.9" stroke-linejoin="round"><title>Haiku 4.5 · all tools · KG not named: 8 correct, cheapest $0.129922</title></polyline>
+<polyline points="699.3,294.0 753.5,294.0 753.5,287.6 763.1,287.6 763.1,281.3 763.6,281.3 763.6,274.9 772.0,274.9 772.0,268.6 781.2,268.6 781.2,262.2 781.4,262.2 781.4,255.9 827.0,255.9 827.0,249.5 982.0,249.5" fill="none" stroke="#1baf7a" stroke-width="1.9" stroke-linejoin="round"><title>Haiku 4.5 · −6 tools · KG named: 7 correct, cheapest $0.219096</title></polyline>
+<text x="500.0" y="336.0" text-anchor="middle" font-size="11" fill="#52514e">token budget per attempt (US dollars, log scale)</text>
+<text x="14" y="186.0" text-anchor="middle" font-size="11" fill="#52514e" transform="rotate(-90 14 186.0)">answers correct</text>
+</svg>

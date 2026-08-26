@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_single",
+  "wall_s": 59.2,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've submitted the CSV file containing 87 protein-to-protein relationships from the ncipidkg knowledge graph whose annotated biological process is protein SUMOylation (GO:0016925). The results are ordered by descending evidence count, then alphabetically by source protein symbol, then by target protein symbol.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

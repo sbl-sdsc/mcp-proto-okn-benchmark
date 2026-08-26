@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The twelve single-graph questions, across three models</title>
+<style>
+:root { --ink:#0b0b0b; --muted:#52514e; --rule:#e1e0d9; --surface:#fcfcfb; }
+* { box-sizing: border-box; }
+body { margin:0 auto; padding:40px 24px 80px; max-width:1080px; background:#fff;
+  color:var(--ink); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 1rem; text-wrap:balance; }
+h2 { font-size:1.4rem; margin:3rem 0 .75rem; padding-top:.5rem; }
+h3 { font-size:1.1rem; margin:2rem 0 .5rem; }
+p { margin:0 0 1rem; }
+hr { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+a { color:#1c5cab; }
+code { font:0.9em ui-monospace,Menlo,monospace; background:#f4f3ef;
+  padding:.1em .35em; border-radius:3px; }
+pre { background:#f7f6f2; border:1px solid var(--rule); border-radius:4px;
+  padding:.9rem 1rem; overflow-x:auto; margin:0 0 1.25rem; }
+pre code { background:none; padding:0; font-size:.82rem; line-height:1.5;
+  white-space:pre; }
+figure { margin:1.5rem 0 2rem; }
+figure svg { display:block; border:1px solid var(--rule); border-radius:4px;
+  background:var(--surface); }
+figcaption { color:var(--muted); font-size:.875rem; line-height:1.55; margin-top:.7rem; }
+figcaption p { margin:0 0 .55rem; }
+figcaption p:last-child { margin-bottom:0; }
+blockquote { margin:0 0 1.25rem; padding:.1rem 0 .1rem 1rem;
+  border-left:3px solid var(--rule); color:var(--muted); }
+blockquote p:last-child { margin-bottom:0; }
+table { border-collapse:collapse; margin:0 0 1.5rem; font-size:.9rem;
+  font-variant-numeric:tabular-nums; display:block; overflow-x:auto; }
+th,td { border-bottom:1px solid var(--rule); padding:.45rem .8rem; text-align:left;
+  white-space:nowrap; }
+th { font-weight:600; border-bottom:1.5px solid #c3c2b7; }
+ul { margin:0 0 1rem; padding-left:1.3rem; }
+li { margin:0 0 .4rem; }
+@media print { body { max-width:none; padding:0; } figure { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<h1>The twelve single-graph questions, across three models</h1>
+<p>This corpus is the <strong>floor</strong>. Each record asks one question of one knowledge graph: no cross-graph join, no ontology expansion, no ablation. It exists so the other two studies can be read properly — a model that cannot answer here has not failed at joins or hierarchies, it has failed at plain SPARQL against a schema it was handed.</p>
+<p>Every figure here is derived from <code>runs-*-single/conditions/*.json</code> and can be recomputed from <code>summary.csv</code> in the same directories.</p>
+<h2>The matrix</h2>
+<p>Attempts answered exactly, out of 3, one arm (<code>KG named</code>, full toolkit). <em>Exactly</em> here means right rows <strong>and</strong> right order — <code>ordered_exact</code>, the criterion the figures count and the <a href="../results-cross/QUESTIONS.html">cross-graph study</a> uses.</p>
+<table><thead><tr>
+<th>Question (graph)</th>
+<th>Opus 5</th>
+<th>Sonnet 5</th>
+<th>Haiku 4.5</th>
+<th>Total</th>
+</tr></thead><tbody>
+<tr><td><code>gene-expression-atlas-okn</code></td><td>3</td><td>3</td><td>3</td><td><strong>9/9</strong></td></tr>
+<tr><td><code>ncipidkg</code></td><td>3</td><td>3</td><td>3</td><td><strong>9/9</strong></td></tr>
+<tr><td><code>oard-kg</code></td><td>3</td><td>3</td><td>3</td><td><strong>9/9</strong></td></tr>
+<tr><td><code>spoke-okn</code></td><td>3</td><td>3</td><td>3</td><td><strong>9/9</strong></td></tr>
+<tr><td><code>digcfdekg</code></td><td>3</td><td>3</td><td>2</td><td>8/9</td></tr>
+<tr><td><code>spoke-genelab</code></td><td>3</td><td>3</td><td>2</td><td>8/9</td></tr>
+<tr><td><code>pankgraph</code></td><td>3</td><td>2</td><td>2</td><td>7/9</td></tr>
+<tr><td><code>biobricks-aopwiki</code></td><td>3</td><td>3</td><td>0</td><td>6/9</td></tr>
+<tr><td><code>biomarkerkg</code></td><td>3</td><td>1</td><td>2</td><td>6/9</td></tr>
+<tr><td><code>nde</code></td><td>3</td><td>3</td><td>0</td><td>6/9</td></tr>
+<tr><td><code>prokn</code></td><td>3</td><td>3</td><td>0</td><td>6/9</td></tr>
+<tr><td><code>rdkg</code></td><td>3</td><td>1</td><td>2</td><td>6/9</td></tr>
+</tbody></table>
+<table><thead><tr>
+<th></th>
+<th>Opus 5</th>
+<th>Sonnet 5</th>
+<th>Haiku 4.5</th>
+</tr></thead><tbody>
+<tr><td>attempts exact</td><td><strong>36/36</strong></td><td>31/36</td><td>22/36</td></tr>
+<tr><td>records always exact</td><td>12/12</td><td>9/12</td><td>4/12</td></tr>
+<tr><td>records ever exact</td><td>12/12</td><td>12/12</td><td>9/12</td></tr>
+<tr><td>mean F1</td><td>1.0000</td><td>0.9667</td><td>0.6663</td></tr>
+</tbody></table>
+<p><strong>F1</strong> is partial credit over the answer's rows as a multiset: <code>precision</code> = matching rows ÷ rows returned, <code>recall</code> = matching rows ÷ rows in the key, <code>F1 = 2PR/(P+R)</code>. A row matches only if it agrees cell for cell, with IRIs compared by local name where unambiguous and decimals at 6 significant digits. Where a table reports a <em>mean</em>, F1 is averaged across a question's attempts first and then across questions. Full definition in <a href="SUMMARY.html"><code>SUMMARY.md</code></a>.</p>
+<h2>What the rows say</h2>
+<p><strong>Opus is perfect: 36 of 36, mean F1 1.0000, nothing flaky.</strong> This is the single most important number for reading the other two corpora. Every failure Opus records against the cross-graph and ontology corpora is a failure at joining, at expanding a hierarchy, or at species discipline — not at reading a schema and writing a query. The floor holds, so the ceiling is measuring what it claims to.</p>
+<p><strong>Sonnet loses five attempts, and they are not distributed noise.</strong> Two are <code>biomarkerkg</code>, two are <code>rdkg</code>, one is <code>pankgraph</code> — and the first pair fails differently from the rest. The <code>biomarkerkg</code> misses score F1 <strong>1.0</strong> and the figure marks them <em>right rows, wrong order</em>: an ordering failure on a question whose prose states the sort explicitly. The <code>rdkg</code> misses score F1 0.9 and the <code>pankgraph</code> miss 0.0; those are wrong rows. A sort error and a data error are different defects, and only the second means the model misread the graph.</p>
+<p><strong>Haiku fails 14 of 36 on questions with no join and no ontology.</strong> Three of the twelve records defeat it completely — <code>biobricks-aopwiki</code>, <code>nde</code> and <code>prokn</code>, 0 for 9 between them — and <code>prokn</code> scores 0.0 on all three attempts. This is the finding that reframes its results elsewhere: Haiku's 7/36 on the ontology corpus and 0/18 on that corpus's question arms cannot be read as an ontology-specific weakness, because it is already missing more than a third of the floor.</p>
+<p><strong>Four questions separate nobody.</strong> <code>gene-expression-atlas-okn</code>, <code>ncipidkg</code>, <code>oard-kg</code> and <code>spoke-okn</code> are 9/9. They are worth keeping precisely because they are easy: a corpus with no question that everyone answers cannot distinguish "this model is weak" from "this record is broken."</p>
+<h2>Cost</h2>
+<table><thead><tr>
+<th></th>
+<th>Opus 5</th>
+<th>Sonnet 5</th>
+<th>Haiku 4.5</th>
+</tr></thead><tbody>
+<tr><td>total cost</td><td>$11.48</td><td>$4.95</td><td>$3.54</td></tr>
+<tr><td>server time</td><td>536s</td><td>633s</td><td>2357s</td></tr>
+<tr><td>queries run</td><td>201</td><td>184</td><td>322</td></tr>
+</tbody></table>
+<p><strong>Haiku spends 4.4× Opus's server time and runs 60% more queries, for 22 correct answers against 36.</strong> The pattern holds across all three corpora: it is cheap per attempt and expensive per correct answer. Note also that no attempt in this corpus hit the agent timeout and none failed to submit — these are clean measurements, unlike the ontology sweep, where several attempts were degraded by upstream 120s timeouts.</p>
+<h2>What this corpus does not test</h2>
+<p>No cross-graph join, so nothing here exercises identifier crosswalks, and nothing here can catch the <code>get_join_strategy</code> defect the cross-graph and ontology corpora both surface. No <em>unprompted</em> ontology expansion — <code>nde_single</code> does walk a subclass hierarchy, but its prompt asks for one explicitly, so recognizing the need for a hierarchy is never tested. No ablation, so the value of the toolkit is not measured. Those are the other two studies' jobs; this one establishes only that the models can query a single graph correctly when nothing else is in the way.</p>
+</body>
+</html>

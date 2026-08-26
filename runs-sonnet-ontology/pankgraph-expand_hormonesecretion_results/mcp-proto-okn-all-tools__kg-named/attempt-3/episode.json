@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 125.55,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted the CSV with the top 15 islet genes annotated to hormone secretion (GO_0046879) that show ≥|6| log2FC and adjusted p < 1e-20 in human Gene Expression Atlas contrasts, ranked by contrast count (ties broken alphabetically).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

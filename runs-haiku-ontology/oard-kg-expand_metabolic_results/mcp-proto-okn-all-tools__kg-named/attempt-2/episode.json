@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-expand_metabolic",
+  "wall_s": 198.97,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "I've completed the analysis. The search revealed that while there are 13 inborn errors of metabolism with EHR-derived phenotype data in oard-kg, none of these diseases have curated phenotype descriptions in rdkg. Although all 13 IEM diseases exist in rdkg, they only contain information about associated genes and related diseases—not phenotypic features. Therefore, there is no overlap of IEM diseases with both types of phenotype information, resulting in an empty result set.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

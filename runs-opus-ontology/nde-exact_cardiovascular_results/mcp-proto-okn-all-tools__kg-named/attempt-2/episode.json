@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 68.61,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: header row only (empty result).\n\n- **nde**: \"cardiovascular disease\" = `http://purl.obolibrary.org/obo/MONDO_0004995` (447 datasets); alternate `NCIT_C2931` unused.\n- **oard-kg**: neither `MONDO_0004995` nor `NCIT_C2931` exists as a disease node, so there are zero EHR-derived DiseaseToPhenotypicFeature associations for the term as given (the only \"cardiovascular\" nodes there are HP phenotypic features, which are not the requested condition and only carry phenotype-to-phenotype associations).\n\nWith no expansion to subtypes or descendants, the intersection is empty.",
+  "timed_out": false,
+  "agent_timeout_s": 480.0,
+  "source": "measured"
+}

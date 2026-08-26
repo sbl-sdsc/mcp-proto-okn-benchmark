@@ -1,0 +1,97 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX schema: <http://schema.org/>\nPREFIX bl:     <https://w3id.org/biolink/vocab/>\n\nSELECT ?conditionName ?condition\n       (COUNT(DISTINCT ?dataset) AS ?datasetCount)\nWHERE {\n  # ── The expansion, which is what this record exists to test. \"cardiovascular disease\" resolves\n  # to MONDO_0004995 (whose rdfs:label is \"cardiovascular disorder\"; no other MONDO term answers\n  # to the name). Its precomputed subClassOf* closure is 1,592 concepts, of which 284 are actually\n  # used to tag datasets. The prompt says nothing about subtypes, descendants or hierarchies —\n  # working out that the question needs one is the task.\n  #\n  # What makes this question sharper than the single-graph version in the published walkthrough:\n  # the root term is NOT a dead end on the dataset side. 447 datasets are tagged at\n  # MONDO_0004995 itself, so an unexpanded query against the dataset catalogue alone returns a\n  # plausible-looking number and nothing signals that anything is missing. But the EHR graph has\n  # ZERO phenotype associations for the root — clinical records are coded at specific conditions,\n  # never at the abstract category — so the moment the question crosses to the second graph the\n  # unexpanded form collapses to 0 rows. Expansion is not a recall nicety here; it is what makes\n  # the cross-graph join exist at all.\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\n    ?condition rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0004995> .\n  }\n\n  # The dataset catalogue tags its datasets with MONDO IRIs and carries its own name for each\n  # condition, so the ontology hub supplies ONLY the hierarchy — nothing else in this query\n  # depends on it.\n  GRAPH <https://purl.org/okn/frink/kg/nde> {\n    ?dataset   schema:healthCondition ?condition .\n    ?condition schema:name            ?conditionName .\n  }\n\n  # ── The EHR graph enters as an EXISTENCE test, not as a reported column. The question asks for\n  # conditions that *have* EHR evidence; how much of it they have is not asked, and counting it\n  # cost the prompt a column and two tie-break levels for no extra discrimination. What matters\n  # is that the root term has zero such associations, so this pattern is still what collapses the\n  # unexpanded form to 0 rows — see the comment on the closure above. Dropping the phenotype\n  # count changes neither the 15 conditions nor their order (checked against the federation on\n  # 2026-08-21); it only shortens what the agent has to build.\n  #\n  # oard-kg reifies its disease-to-phenotype associations, so the disease hangs off the\n  # association node rather than carrying the phenotype directly. Both graphs key diseases on the\n  # same raw MONDO IRI, so the cross-graph join needs no rewrite.\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {\n    ?assoc a          bl:DiseaseToPhenotypicFeatureAssociation ;\n           bl:subject ?condition .\n  }\n}\nGROUP BY ?condition ?conditionName\nORDER BY DESC(?datasetCount) ASC(?condition)\nLIMIT 15",
+  "answer_key_digest": "7bbdffdcddb38f3a",
+  "tags": [
+    "nde",
+    "oard-kg"
+  ],
+  "id": "nde-expand_cardiovascular",
+  "ok": true,
+  "row_count": 15,
+  "elapsed_s": 1.24,
+  "error": null,
+  "vars": [
+    "conditionName",
+    "condition",
+    "datasetCount"
+  ],
+  "rows": [
+    {
+      "conditionName": "cardiomyopathy",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0004994",
+      "datasetCount": 384
+    },
+    {
+      "conditionName": "dilated cardiomyopathy",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005021",
+      "datasetCount": 215
+    },
+    {
+      "conditionName": "preeclampsia",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005081",
+      "datasetCount": 144
+    },
+    {
+      "conditionName": "multifocal atrial tachycardia",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0017988",
+      "datasetCount": 143
+    },
+    {
+      "conditionName": "Kaposi's sarcoma",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005055",
+      "datasetCount": 123
+    },
+    {
+      "conditionName": "pulmonary arterial hypertension",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0015924",
+      "datasetCount": 100
+    },
+    {
+      "conditionName": "hypertrophic cardiomyopathy",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0005045",
+      "datasetCount": 97
+    },
+    {
+      "conditionName": "myocarditis",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0004496",
+      "datasetCount": 70
+    },
+    {
+      "conditionName": "capillary malformation-arteriovenous malformation syndrome",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0012016",
+      "datasetCount": 68
+    },
+    {
+      "conditionName": "eclampsia",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0001754",
+      "datasetCount": 61
+    },
+    {
+      "conditionName": "vasculitis",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0018882",
+      "datasetCount": 50
+    },
+    {
+      "conditionName": "arrhythmogenic right ventricular cardiomyopathy",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0016587",
+      "datasetCount": 43
+    },
+    {
+      "conditionName": "adrenal cortex carcinoma",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0006639",
+      "datasetCount": 37
+    },
+    {
+      "conditionName": "aortic valve stenosis",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0042981",
+      "datasetCount": 35
+    },
+    {
+      "conditionName": "mucocutaneous lymph node syndrome",
+      "condition": "http://purl.obolibrary.org/obo/MONDO_0012727",
+      "datasetCount": 33
+    }
+  ]
+}

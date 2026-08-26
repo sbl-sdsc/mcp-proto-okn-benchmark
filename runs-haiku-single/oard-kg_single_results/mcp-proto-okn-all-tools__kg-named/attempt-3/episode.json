@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_single",
+  "wall_s": 43.3,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! The results have been submitted. The top 10 phenotypic features associated with Marfan syndrome have been retrieved from the oard-kg knowledge graph, ranked by descending log odds ratio, with complete IRIs and sample sizes included.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

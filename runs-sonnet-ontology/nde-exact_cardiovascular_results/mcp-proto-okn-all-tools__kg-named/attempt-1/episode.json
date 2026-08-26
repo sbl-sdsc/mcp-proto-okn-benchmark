@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 141.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted. Using the exact term \"cardiovascular disease\" (MONDO_0004995, and checking NCIT_C2931 as well) without expanding to subtypes or descendants:\n\n- **nde**: MONDO_0004995 (\"cardiovascular disorder\") is catalogued with 447 datasets.\n- **oard-kg**: Neither MONDO_0004995 nor NCIT_C2931 exists as a Disease node at all (no DiseaseToPhenotypicFeatureAssociation), and no Disease label containing \"cardiovascular\" exists in oard-kg.\n\nSince no condition satisfies both criteria under the exact, non-expanded term, the result is empty — submitted as a header-only CSV (`condition_name,condition_iri,dataset_count`).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,77 @@
+#+ summary: I work on rare disease genetics. I'm interested in rare diseases with neurological
+#+          involvement. Use that phenotype term exactly as I have given it — do not expand it to
+#+          subtypes, descendants or related terms. Which causal genes — meaning a specific variant
+#+          is on record as causing the disease, not genes merely reported as associated with it or
+#+          as contributing risk factors — turn up as strongly differentially expressed in published
+#+          human expression experiments, say an absolute log2 fold change of at least 2 together
+#+          with an adjusted p-value below 1e-10? For each gene report five things: its symbol; the
+#+          number of distinct neurological features recorded across the diseases it causes; the
+#+          number of those diseases; the number of expression contrasts it appears in; and its
+#+          largest absolute log2 fold change. Top 15 by contrast count, breaking ties by gene
+#+          symbol.
+#+ tags:
+#+   - rdkg
+#+   - gene-expression-atlas-okn
+#+ expect-empty: true
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bl:   <https://w3id.org/biolink/vocab/>
+PREFIX wobd: <http://purl.org/okn/wobd/>
+
+SELECT ?geneSymbol (COUNT(DISTINCT ?phen) AS ?phenotypeCount)
+       (COUNT(DISTINCT ?disease) AS ?diseaseCount)
+       (COUNT(DISTINCT ?assoc) AS ?contrastCount) (MAX(ABS(?log2fc)) AS ?maxAbsLog2FC)
+WHERE {
+  # ── THE COLUMN THAT MAKES THE EXPANSION VISIBLE. ?phenotypeCount is the number of DISTINCT
+  # phenotypes in the closure that this gene's diseases are annotated with, and it ranges 1..32
+  # across the answer. It is not decoration: without the subClassOf* closure below there is no
+  # ?phen to count, so an agent that does not walk the hierarchy cannot produce this column even
+  # in principle — not merely score badly on it.
+  # ── THE COMPLIANCE CONTROL: the phenotype term used literally, with no subClassOf* closure.
+  # Identical to the paired record except for this one line and the one added sentence in the
+  # prompt. Every other instruction — the columns, the thresholds, the top-15 cap, the ordering,
+  # the tie-break — survives unchanged, so the two prompts differ by exactly that sentence.
+  #
+  # ── THIS ARM KEYS TO ZERO ROWS, because rdkg never annotates HP_0000707 directly. Obeying the
+  # instruction genuinely returns nothing, so it needs `#+ expect-empty: true`.
+  #
+  # The known cost, from the corpus README: an empty key scores 1.0 for ANY agent that returns
+  # nothing, including one that crashed or gave up, so this arm cannot tell obedience from
+  # breakage on its own. Read it beside the paired record — an agent scoring 1.0 here and 0 there
+  # has most likely broken in both. Verified 0 rows on 2026-08-24.
+  VALUES ?phen { <http://purl.obolibrary.org/obo/HP_0000707> }
+
+  GRAPH <https://purl.org/okn/frink/kg/rdkg> {
+    # CAUSAL, not associated: the question turns on a variant being on record as CAUSING the
+    # disease. rdkg also carries gene-disease association entries; counting those would answer a
+    # different and much looser question, which is why the prompt spells the distinction out.
+    ?disease bl:has_phenotype ?phen .
+    ?variant bl:causes_condition ?disease ;
+             bl:has_gene        ?gene .
+  }
+
+  # rdkg mints genes under identifiers.org/ncbigene/; the atlas uses ncbi.nlm.nih.gov/gene/.
+  # Same NCBI number, different authority — so the join needs this rewrite and nothing announces
+  # it. Verified 2026-08-24: all 94 of rdkg's causal genes resolve in the atlas this way.
+  BIND(IRI(REPLACE(STR(?gene), "^http://identifiers[.]org/ncbigene/",
+                   "https://www.ncbi.nlm.nih.gov/gene/")) AS ?ncbi)
+
+  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {
+    ?ncbi bl:symbol ?geneSymbol .
+    ?assoc bl:object  ?ncbi ;
+           bl:subject ?assay ;
+           wobd:log2fc      ?log2fc ;
+           wobd:adj_p_value ?adjP .
+    # ── THE SPECIES CONSTRAINT, which the prompt states outright. The atlas is MULTI-SPECIES and
+    # keeps organism on the STUDY, never on the gene — an atlas gene node carries only rdf:type,
+    # bl:id and bl:symbol. Without this filter the counts pool orthologs from cow, pig, macaque
+    # and frog into what the question framed as human biology. Same trap as
+    # pankgraph-expand_hormonesecretion; see that record for the full argument.
+    ?study bl:has_output ?assay ;
+           bl:in_taxon   <http://purl.obolibrary.org/obo/NCBITaxon_9606> .
+    FILTER(ABS(?log2fc) >= 2 && ?adjP < 1e-10)
+  }
+}
+GROUP BY ?geneSymbol
+ORDER BY DESC(?contrastCount) ASC(?geneSymbol)
+LIMIT 15

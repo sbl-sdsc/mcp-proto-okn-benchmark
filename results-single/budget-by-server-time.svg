@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 432" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Answers Affordable at a Given Server-Time Budget — Single Graph Corpus">
+<desc>Correct answers within a server-time budget of x per attempt, three models, 36 attempts each.</desc>
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="22" y="26" font-size="15" font-weight="600" fill="#0b0b0b">Answers Affordable at a Given Server-Time Budget — Single Graph Corpus</text>
+<rect x="66.0" y="44" width="11" height="11" rx="2.5" fill="#2a78d6"/>
+<text x="83.0" y="54" font-size="12" fill="#0b0b0b">Opus 5</text>
+<rect x="148.6" y="44" width="11" height="11" rx="2.5" fill="#eb6834"/>
+<text x="165.6" y="54" font-size="12" fill="#0b0b0b">Sonnet 5</text>
+<rect x="244.4" y="44" width="11" height="11" rx="2.5" fill="#1baf7a"/>
+<text x="261.4" y="54" font-size="12" fill="#0b0b0b">Haiku 4.5</text>
+<line x1="66" x2="928.0" y1="374.0" y2="374.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="58.0" y="378.0" text-anchor="end" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">0</text>
+<line x1="66" x2="928.0" y1="324.0" y2="324.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="58.0" y="328.0" text-anchor="end" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">6</text>
+<line x1="66" x2="928.0" y1="274.0" y2="274.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="58.0" y="278.0" text-anchor="end" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">12</text>
+<line x1="66" x2="928.0" y1="224.0" y2="224.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="58.0" y="228.0" text-anchor="end" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">18</text>
+<line x1="66" x2="928.0" y1="174.0" y2="174.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="58.0" y="178.0" text-anchor="end" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">24</text>
+<line x1="66" x2="928.0" y1="124.0" y2="124.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="58.0" y="128.0" text-anchor="end" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">30</text>
+<line x1="66" x2="928.0" y1="74.0" y2="74.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="58.0" y="78.0" text-anchor="end" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">36</text>
+<line x1="235.0" x2="235.0" y1="74.0" y2="374.0" stroke="#e1e0d9" stroke-width="0.6"/>
+<line x1="351.9" x2="351.9" y1="74.0" y2="374.0" stroke="#e1e0d9" stroke-width="0.6"/>
+<line x1="528.9" x2="528.9" y1="74.0" y2="374.0" stroke="#e1e0d9" stroke-width="0.6"/>
+<line x1="645.8" x2="645.8" y1="74.0" y2="374.0" stroke="#e1e0d9" stroke-width="0.6"/>
+<line x1="822.7" x2="822.7" y1="74.0" y2="374.0" stroke="#e1e0d9" stroke-width="0.6"/>
+<line x1="146.5" x2="146.5" y1="74.0" y2="374.0" stroke="#c3c2b7" stroke-width="1"/>
+<text x="146.5" y="391.0" text-anchor="middle" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">1s</text>
+<line x1="440.4" x2="440.4" y1="74.0" y2="374.0" stroke="#c3c2b7" stroke-width="1"/>
+<text x="440.4" y="391.0" text-anchor="middle" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">10s</text>
+<line x1="734.2" x2="734.2" y1="74.0" y2="374.0" stroke="#c3c2b7" stroke-width="1"/>
+<text x="734.2" y="391.0" text-anchor="middle" font-size="10.5" fill="#52514e" font-family="ui-monospace, Menlo, monospace">100s</text>
+<polyline points="66.0,374.0 131.5,374.0 131.5,365.7 159.5,365.7 159.5,357.3 212.2,357.3 212.2,349.0 237.8,349.0 237.8,340.7 237.8,340.7 237.8,332.3 251.9,332.3 251.9,324.0 264.9,324.0 264.9,315.7 268.3,315.7 268.3,307.3 278.8,307.3 278.8,299.0 284.5,299.0 284.5,290.7 287.9,290.7 287.9,282.3 288.4,282.3 288.4,274.0 292.5,274.0 292.5,265.7 299.6,265.7 299.6,257.3 304.2,257.3 304.2,249.0 307.0,249.0 307.0,240.7 309.5,240.7 309.5,232.3 321.1,232.3 321.1,224.0 333.0,224.0 333.0,215.7 335.0,215.7 335.0,207.3 355.2,207.3 355.2,199.0 390.9,199.0 390.9,190.7 398.5,190.7 398.5,182.3 406.9,182.3 406.9,174.0 447.2,174.0 447.2,165.7 453.2,165.7 453.2,157.3 498.0,157.3 498.0,149.0 591.8,149.0 591.8,140.7 600.6,140.7 600.6,132.3 603.0,132.3 603.0,124.0 606.6,124.0 606.6,115.7 609.3,115.7 609.3,107.3 609.8,107.3 609.8,99.0 638.3,99.0 638.3,90.7 686.5,90.7 686.5,82.3 711.4,82.3 711.4,74.0 928.0,74.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"><title>Opus 5: 36 correct, cheapest 0.889s, dearest 83.597s</title></polyline>
+<text x="935.0" y="78.0" font-size="11" font-weight="600" fill="#2a78d6" font-family="ui-monospace, Menlo, monospace">36</text>
+<polyline points="66.0,374.0 94.5,374.0 94.5,365.7 138.5,365.7 138.5,357.3 211.5,357.3 211.5,349.0 238.0,349.0 238.0,340.7 239.7,340.7 239.7,332.3 241.8,332.3 241.8,324.0 251.6,324.0 251.6,315.7 253.1,315.7 253.1,307.3 261.6,307.3 261.6,299.0 275.5,299.0 275.5,290.7 278.8,290.7 278.8,282.3 281.7,282.3 281.7,274.0 287.1,274.0 287.1,265.7 289.5,265.7 289.5,257.3 290.2,257.3 290.2,249.0 310.5,249.0 310.5,240.7 325.7,240.7 325.7,232.3 346.5,232.3 346.5,224.0 355.4,224.0 355.4,215.7 371.0,215.7 371.0,207.3 381.5,207.3 381.5,199.0 437.7,199.0 437.7,190.7 447.0,190.7 447.0,182.3 447.9,182.3 447.9,174.0 475.0,174.0 475.0,165.7 615.5,165.7 615.5,157.3 620.8,157.3 620.8,149.0 633.9,149.0 633.9,140.7 650.0,140.7 650.0,132.3 760.2,132.3 760.2,124.0 831.1,124.0 831.1,115.7 928.0,115.7" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round"><title>Sonnet 5: 31 correct, cheapest 0.665s, dearest 213.68s</title></polyline>
+<text x="935.0" y="119.7" font-size="11" font-weight="600" fill="#eb6834" font-family="ui-monospace, Menlo, monospace">31</text>
+<polyline points="66.0,374.0 104.1,374.0 104.1,365.7 224.5,365.7 224.5,357.3 252.2,357.3 252.2,349.0 267.2,349.0 267.2,340.7 272.1,340.7 272.1,332.3 291.4,332.3 291.4,324.0 291.8,324.0 291.8,315.7 292.6,315.7 292.6,307.3 295.3,307.3 295.3,299.0 380.7,299.0 380.7,290.7 409.8,290.7 409.8,282.3 420.9,282.3 420.9,274.0 445.0,274.0 445.0,265.7 451.8,265.7 451.8,257.3 472.3,257.3 472.3,249.0 548.4,249.0 548.4,240.7 552.1,240.7 552.1,232.3 560.1,232.3 560.1,224.0 671.8,224.0 671.8,215.7 760.0,215.7 760.0,207.3 812.8,207.3 812.8,199.0 899.5,199.0 899.5,190.7 928.0,190.7" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round"><title>Haiku 4.5: 22 correct, cheapest 0.717s, dearest 365.136s</title></polyline>
+<text x="935.0" y="194.7" font-size="11" font-weight="600" fill="#1baf7a" font-family="ui-monospace, Menlo, monospace">22</text>
+<text x="497.0" y="414.0" text-anchor="middle" font-size="11" fill="#52514e">server-time budget per attempt (seconds, log scale)</text>
+<text x="14" y="224.0" text-anchor="middle" font-size="11" fill="#52514e" transform="rotate(-90 14 224.0)">answers correct</text>
+</svg>

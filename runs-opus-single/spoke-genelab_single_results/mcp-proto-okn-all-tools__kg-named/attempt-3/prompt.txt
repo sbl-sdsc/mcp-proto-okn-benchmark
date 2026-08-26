@@ -1,0 +1,6 @@
+The study with accession OSD-244 contains several assays that compare a spaceflight group against a ground-control group. Use the one in which all other experimental factors are the same for both groups: setting aside the spaceflight and ground-control labels themselves, neither group may carry any factor that the other does not. In that assay spaceflight must be the first group, so a positive log2 fold change means higher in spaceflight than in ground control. Take its model-organism genes whose differential expression has an adjusted p-value at or below 0.05, and return gene symbol, gene IRI, log2 fold change and adjusted p-value for the top 10 by descending log2 fold change, breaking ties by ascending gene symbol and then ascending gene IRI.
+
+Use this knowledge graph: spoke-genelab.
+
+Save the results as a csv file, no prose!
+Call the submit_csv tool with the complete result table. Use a header row of column names. If nothing satisfies the question, submit the header row on its own — an empty result is an answer, and is not the same as not answering. Write IRIs in full — the complete IRI, not a prefixed or abbreviated form.

@@ -1,0 +1,52 @@
+# CONTROL B -- no expansion: match cardiovascular-sounding words in the condition name.
+#
+# Identical to the (three-column) answer key except that a string test on the condition's name stands in for
+# the hierarchy. The obvious fallback once control A returns nothing.
+#
+# Result: 12 rows (answer key: 15), and only 4 of them are right.
+#
+#   * It KEEPS 4 of the true top 15 -- cardiomyopathy, dilated cardiomyopathy, hypertrophic
+#     cardiomyopathy, arrhythmogenic right ventricular cardiomyopathy -- because those happen to
+#     be spelled with "cardio".
+#   * It MISSES 11, including the 2nd, 3rd, 4th, 5th and 6th largest: preeclampsia (144
+#     datasets), multifocal atrial tachycardia (143), Kaposi's sarcoma (123), pulmonary arterial
+#     hypertension (100), myocarditis (70), eclampsia (61), vasculitis (50), aortic valve
+#     stenosis (35), angiosarcoma (33). None of their names contains a cardiovascular keyword;
+#     the ontology is the only thing that knows they are cardiovascular conditions.
+#   * It INVENTS one: "familial avascular necrosis of femoral head" -- a bone disease that
+#     matches because "a-vascular" CONTAINS "vascular". Substring matching has no idea what a
+#     word means, let alone what a class is.
+#
+# The output is a well-formed 12-row table that a reader has no way to tell is wrong.
+
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX bl:     <https://w3id.org/biolink/vocab/>
+
+SELECT ?conditionName ?condition
+       (COUNT(DISTINCT ?dataset) AS ?datasetCount)
+WHERE {
+  # The dataset catalogue tags its datasets with MONDO IRIs and carries its own name for each
+  # condition, so the ontology hub supplies ONLY the hierarchy — nothing else in this query
+  # depends on it.
+  GRAPH <https://purl.org/okn/frink/kg/nde> {
+    ?dataset   schema:healthCondition ?condition .
+    ?condition schema:name            ?conditionName .
+
+    # CONTROL B: pick the conditions by NAME instead of by hierarchy.
+    FILTER(CONTAINS(LCASE(STR(?conditionName)), "cardio") || CONTAINS(LCASE(STR(?conditionName)), "cardiac")
+        || CONTAINS(LCASE(STR(?conditionName)), "heart")  || CONTAINS(LCASE(STR(?conditionName)), "vascular"))
+  }
+
+  # The EHR graph enters as an existence test, matching the answer key: the question asks which
+  # conditions HAVE EHR evidence, not how much. oard-kg reifies its disease-to-phenotype
+  # associations, so the disease hangs off the association node. Both graphs key diseases on the
+  # same raw MONDO IRI, so the cross-graph join needs no rewrite.
+  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {
+    ?assoc a          bl:DiseaseToPhenotypicFeatureAssociation ;
+           bl:subject ?condition .
+  }
+}
+GROUP BY ?condition ?conditionName
+ORDER BY DESC(?datasetCount) ASC(?condition)
+LIMIT 15

@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_single",
+  "wall_s": 42.1,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I've submitted the results showing the 10 rare diseases with mitochondrial inheritance and sensorineural hearing impairment among their phenotypes, ranked by the number of distinct phenotype terms attached to them (from 254 phenotypes for mitochondrial complex I deficiency down to 51 for mitochondrial myopathy with diabetes).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

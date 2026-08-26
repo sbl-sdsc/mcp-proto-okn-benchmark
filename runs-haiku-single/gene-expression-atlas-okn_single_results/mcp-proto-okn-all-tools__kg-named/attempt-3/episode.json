@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_single",
+  "wall_s": 63.82,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done. I've retrieved and submitted the differential expression results for study E-GEOD-54456 from the gene-expression-atlas-okn knowledge graph. The CSV contains the top 10 upregulated genes with adjusted p-value ≤ 0.05, sorted by descending log2 fold change, then alphabetically by gene symbol, gene IRI, and ascending adjusted p-value.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

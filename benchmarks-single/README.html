@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>`benchmarks-single` — one question, one knowledge graph</title>
+<style>
+:root { --ink:#0b0b0b; --muted:#52514e; --rule:#e1e0d9; --surface:#fcfcfb; }
+* { box-sizing: border-box; }
+body { margin:0 auto; padding:40px 24px 80px; max-width:1080px; background:#fff;
+  color:var(--ink); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 1rem; text-wrap:balance; }
+h2 { font-size:1.4rem; margin:3rem 0 .75rem; padding-top:.5rem; }
+h3 { font-size:1.1rem; margin:2rem 0 .5rem; }
+p { margin:0 0 1rem; }
+hr { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+a { color:#1c5cab; }
+code { font:0.9em ui-monospace,Menlo,monospace; background:#f4f3ef;
+  padding:.1em .35em; border-radius:3px; }
+pre { background:#f7f6f2; border:1px solid var(--rule); border-radius:4px;
+  padding:.9rem 1rem; overflow-x:auto; margin:0 0 1.25rem; }
+pre code { background:none; padding:0; font-size:.82rem; line-height:1.5;
+  white-space:pre; }
+figure { margin:1.5rem 0 2rem; }
+figure svg { display:block; border:1px solid var(--rule); border-radius:4px;
+  background:var(--surface); }
+figcaption { color:var(--muted); font-size:.875rem; line-height:1.55; margin-top:.7rem; }
+figcaption p { margin:0 0 .55rem; }
+figcaption p:last-child { margin-bottom:0; }
+blockquote { margin:0 0 1.25rem; padding:.1rem 0 .1rem 1rem;
+  border-left:3px solid var(--rule); color:var(--muted); }
+blockquote p:last-child { margin-bottom:0; }
+table { border-collapse:collapse; margin:0 0 1.5rem; font-size:.9rem;
+  font-variant-numeric:tabular-nums; display:block; overflow-x:auto; }
+th,td { border-bottom:1px solid var(--rule); padding:.45rem .8rem; text-align:left;
+  white-space:nowrap; }
+th { font-weight:600; border-bottom:1.5px solid #c3c2b7; }
+ul { margin:0 0 1rem; padding-left:1.3rem; }
+li { margin:0 0 .4rem; }
+@media print { body { max-width:none; padding:0; } figure { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<h1><code>benchmarks-single</code> — one question, one knowledge graph</h1>
+<p>The 12-question floor corpus behind <a href="../results-single/SUMMARY.html"><code>results-single/SUMMARY.md</code></a>. No cross-graph join, no ablation, no unprompted ontology expansion.</p>
+<p><strong>This corpus is the baseline.</strong> Its job is to establish that the models can read a schema and write a correct query against one graph, so that failures in the <a href="../benchmarks-cross/README.html">cross-graph</a> and <a href="../benchmarks-ontology/README.html">ontology</a> corpora can be attributed to joins and hierarchies rather than to basic competence. A ceiling measurement is only meaningful against a floor.</p>
+<p>Each record is a prose <code>#+ summary:</code> — the prompt given to the agent — paired with a SPARQL answer key. <strong>The summary never names the knowledge graph</strong>; choosing it is part of the task, though the <code>--kg-hint tags</code> arm used in the recorded sweep does supply it. The summary states every limit and every tie-breaker, so the result set is fully determined by the prose. See <a href="../README.html#the-corpus">the corpus format</a> for the conventions all three corpora share.</p>
+<h2>The twelve records</h2>
+<p>One per knowledge graph, named for it.</p>
+<table><thead><tr>
+<th>File</th>
+<th>Asks for</th>
+<th>Key rows</th>
+</tr></thead><tbody>
+<tr><td><a href="biobricks-aopwiki_single.rq"><code>biobricks-aopwiki_single.rq</code></a></td><td>adverse outcome pathways with TCDD as a stressor</td><td>7</td></tr>
+<tr><td><a href="biomarkerkg_single.rq"><code>biomarkerkg_single.rq</code></a></td><td>biomarkers diagnostic for cirrhosis, with a specimen source</td><td>40</td></tr>
+<tr><td><a href="digcfdekg_single.rq"><code>digcfdekg_single.rq</code></a></td><td>top human genes for type 2 diabetes by association weight</td><td>10</td></tr>
+<tr><td><a href="gene-expression-atlas-okn_single.rq"><code>gene-expression-atlas-okn_single.rq</code></a></td><td>differential expression in study E-GEOD-54456</td><td>10</td></tr>
+<tr><td><a href="ncipidkg_single.rq"><code>ncipidkg_single.rq</code></a></td><td>protein–protein relationships annotated as SUMOylation</td><td>87</td></tr>
+<tr><td><a href="nde_single.rq"><code>nde_single.rq</code></a></td><td>datasets per cardiovascular condition, <strong>subclasses included</strong></td><td>20</td></tr>
+<tr><td><a href="oard-kg_single.rq"><code>oard-kg_single.rq</code></a></td><td>top phenotypic features of Marfan syndrome</td><td>10</td></tr>
+<tr><td><a href="pankgraph_single.rq"><code>pankgraph_single.rq</code></a></td><td>genes up-regulated in type 1 diabetes beta cells</td><td>10</td></tr>
+<tr><td><a href="prokn_single.rq"><code>prokn_single.rq</code></a></td><td>proteins with the most Alzheimer-causing sequence variants</td><td>10</td></tr>
+<tr><td><a href="rdkg_single.rq"><code>rdkg_single.rq</code></a></td><td>mitochondrial rare diseases with the most phenotype terms</td><td>10</td></tr>
+<tr><td><a href="spoke-genelab_single.rq"><code>spoke-genelab_single.rq</code></a></td><td>expression in the one <em>balanced</em> assay of spaceflight study OSD-244</td><td>10</td></tr>
+<tr><td><a href="spoke-okn_single.rq"><code>spoke-okn_single.rq</code></a></td><td>New Mexico places by age-adjusted COPD prevalence</td><td>10</td></tr>
+</tbody></table>
+<p><strong>Key shapes vary on purpose.</strong> Nine records are capped — eight at <code>LIMIT 10</code>, <code>nde</code> at 20 — and three are uncapped: <code>biobricks-aopwiki</code> (7 rows), <code>biomarkerkg</code> (40) and <code>ncipidkg</code> (87). A capped key measures ranking; an uncapped one measures membership, and an agent that quietly truncates is caught only by the second kind. Four records aggregate with <code>COUNT DISTINCT</code> (<code>ncipidkg</code>, <code>nde</code>, <code>prokn</code>, <code>rdkg</code>); the rest project stored values.</p>
+<h2><code>nde_single</code> is the one exception, and it is deliberate</h2>
+<p>Eleven records read exactly one named graph. <code>nde_single</code> reads two: the NIAID dataset catalog <strong>and</strong> <code>ubergraph</code>, where it walks <code>rdfs:subClassOf*</code> from cardiovascular disease.</p>
+<p>That is a second graph, so the "one graph per question" rule has an exception — but it is not a cross-graph <em>join</em> in the sense <a href="../benchmarks-cross/README.html"><code>benchmarks-cross</code></a> means, and it is not an unprompted expansion in the sense <a href="../benchmarks-ontology/README.html"><code>benchmarks-ontology</code></a> means. The prompt says <em>"counting cardiovascular disease together with every condition below it in the subclass hierarchy at any depth"</em> — the hierarchy walk is <strong>stated outright</strong>, so nothing is being inferred. The record is here because a corpus of twelve one-graph questions with no ontology term at all would leave the harness's ontology path completely unexercised at the floor.</p>
+<p>The consequence worth knowing: the server's ontology tooling <strong>is</strong> engaged by this corpus. <code>get_descendants</code> was called 12 / 8 / 7 times across the recorded Opus, Sonnet and Haiku sweeps. Do not read "single graph" as "no ontology".</p>
+<h2>Aligned with the cross-graph corpus</h2>
+<p>For each of the twelve graphs there is one record here and one in <a href="../benchmarks-cross/README.html"><code>benchmarks-cross/</code></a>, anchored on the same graph. They are <em>different questions</em> — not the same question with a join bolted on — but the alignment is what lets a failure be attributed: <code>rdkg_cross</code> failing while <code>rdkg_single</code> passes says the agent can query rdkg and cannot join it. That attribution is the entire reason this corpus exists, so a new record here should keep the pairing intact.</p>
+<h2>What a floor record needs to be</h2>
+<p><strong>Hard enough to be worth running, easy enough that a capable model passes.</strong> The recorded spread is 6/9 to 9/9 per record, against 2/9 to 9/9 in the cross-graph corpus. That compression is the floor being a floor: if a record here separates the models sharply, it is probably testing something other than plain SPARQL competence and belongs in another corpus.</p>
+<p><strong>Some records must be answerable by everyone.</strong> Four are 9/9 — <code>gene-expression-atlas-okn</code>, <code>ncipidkg</code>, <code>oard-kg</code> and <code>spoke-okn</code>. They are worth keeping <em>precisely</em> because they are easy: a corpus with no question that everybody answers cannot distinguish "this model is weak" from "this record is broken."</p>
+<p><strong>The prose still has to be airtight.</strong> Being a floor is not license to be vague. <code>ncipidkg_single</code> spends three lines of its summary on one grain question — a few protein pairs are described by more than one statement record, carrying the same evidence count — because "list each pair once with that count, neither repeating the pair nor adding the counts together" is the difference between two defensible answers. <code>biomarkerkg_single</code> spends a clause distinguishing <em>diagnostic for</em> from indicating risk, prognosis or ongoing status, the same distinction its cross-graph counterpart turns into a trap. And <code>spoke-genelab_single</code> is the longest summary in the corpus, because "the assay where the two groups are otherwise identical" has to be defined — <em>setting aside the spaceflight and ground-control labels themselves, neither group may carry any factor the other does not</em> — before the record has one answer instead of several.</p>
+<h2>What this corpus does not test</h2>
+<p>No cross-graph join, so identifier crosswalks are never exercised and the <code>get_join_strategy</code> defect the other two corpora surface cannot appear here. No <em>unprompted</em> ontology expansion — the one hierarchy walk is spelled out in the prompt. No ablation, so the value of the toolkit is not measured.</p>
+<p>Those omissions are the point. This corpus answers one question — <em>can the model query a single graph correctly</em> — and every richer claim belongs to the corpus that adds a variable.</p>
+<h2>How the corpus behaved</h2>
+<p>Full results are in <a href="../results-single/README.html"><code>results-single/</code></a>. Per record, out of 3 attempts each for Opus 5 / Sonnet 5 / Haiku 4.5, counting an attempt only when the rows <strong>and</strong> their order are right:</p>
+<table><thead><tr>
+<th>Record</th>
+<th>Opus</th>
+<th>Sonnet</th>
+<th>Haiku</th>
+<th>Total</th>
+</tr></thead><tbody>
+<tr><td><code>gene-expression-atlas-okn</code></td><td>3</td><td>3</td><td>3</td><td><strong>9/9</strong></td></tr>
+<tr><td><code>ncipidkg</code></td><td>3</td><td>3</td><td>3</td><td><strong>9/9</strong></td></tr>
+<tr><td><code>oard-kg</code></td><td>3</td><td>3</td><td>3</td><td><strong>9/9</strong></td></tr>
+<tr><td><code>spoke-okn</code></td><td>3</td><td>3</td><td>3</td><td><strong>9/9</strong></td></tr>
+<tr><td><code>digcfdekg</code></td><td>3</td><td>3</td><td>2</td><td>8/9</td></tr>
+<tr><td><code>spoke-genelab</code></td><td>3</td><td>3</td><td>2</td><td>8/9</td></tr>
+<tr><td><code>pankgraph</code></td><td>3</td><td>2</td><td>2</td><td>7/9</td></tr>
+<tr><td><code>biobricks-aopwiki</code></td><td>3</td><td>3</td><td>0</td><td>6/9</td></tr>
+<tr><td><code>biomarkerkg</code></td><td>3</td><td>1</td><td>2</td><td>6/9</td></tr>
+<tr><td><code>nde</code></td><td>3</td><td>3</td><td>0</td><td>6/9</td></tr>
+<tr><td><code>prokn</code></td><td>3</td><td>3</td><td>0</td><td>6/9</td></tr>
+<tr><td><code>rdkg</code></td><td>3</td><td>1</td><td>2</td><td>6/9</td></tr>
+</tbody></table>
+<p><strong>Opus answers 36 of 36.</strong> That is the number the other two studies are read against: every Opus failure recorded elsewhere is a failure at joining, at expanding a hierarchy, or at species discipline — not at reading a schema and writing a query.</p>
+<p><strong>Haiku misses 14 of 36 with nothing in the way</strong>, and three records defeat it entirely. That reframes its results elsewhere: its 7/36 on the ontology corpus cannot be read as an ontology-specific weakness when it is already missing more than a third of the floor.</p>
+<p>No attempt in this corpus hit the agent deadline, so unlike the ontology sweep every timing here is a clean measurement rather than a truncated one.</p>
+<h2>Running it</h2>
+<pre><code>okn-benchmark reference --corpus benchmarks-single
+okn-benchmark run --corpus benchmarks-single --tools all-tools --kg-hint tags \
+  --profile profiles/mcp-proto-okn.local.toml --model claude-opus-5 --effort high \
+  --repeat 3 --agent-timeout 900 --out runs-opus-single</code></pre>
+<p>One arm only. Withholding tools measures what the tooling is worth, which is the cross-graph study's question; adding that axis to a floor measurement would only make the floor harder to read.</p>
+</body>
+</html>

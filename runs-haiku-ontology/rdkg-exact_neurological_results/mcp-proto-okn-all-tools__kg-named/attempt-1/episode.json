@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 92.15,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "The search is complete. I confirmed that the exact phenotype term \"neurological involvement\" does not exist in the rdkg database, so there are no diseases matching this criterion and therefore no causal genes to report. As per your instructions for handling empty results, I submitted the header row with no data rows.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

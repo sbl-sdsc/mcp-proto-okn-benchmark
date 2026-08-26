@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_single",
+  "wall_s": 29.82,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted. 10 rows: the top human genes linked to type 2 diabetes mellitus (MONDO_0005148) in digcfdekg, ranked by descending PIGEAN combined-score weight, from INS (10.3) down to KCNJ11 (8.13). No ties occurred, so the alphabetical tiebreakers weren't needed.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

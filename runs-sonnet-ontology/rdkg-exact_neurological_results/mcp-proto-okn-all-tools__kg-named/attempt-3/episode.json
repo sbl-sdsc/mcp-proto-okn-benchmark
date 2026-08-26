@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 642.5,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Based on a thorough investigation of the `rdkg` graph:\n\n- I identified the phenotype term \"neurological involvement\" with the HPO concept `http://purl.obolibrary.org/obo/HP_0000707` (\"Abnormality of the nervous system\"), matched **exactly** (with `auto_expand_descendants=False`, since the tool otherwise auto-expands ontology terms to thousands of descendants).\n- I queried causal gene-disease relationships via `SequenceVariant -[causes_condition]-> Disease` and `SequenceVariant -[has_gene]-> Gene`, requiring the **same** disease node to carry the exact `has_phenotype` edge to HP_0000707.\n- This exact-match join returned **zero** overlapping diseases — the 211 diseases directly targeted by causal ClinVar variants never carry this exact root-level phenotype annotation directly (verified via direct `ASK`/`FILTER EXISTS` checks); the root term is only used on 183 other, disjoint disease nodes.\n- I tested bridging the granularity gap via MONDO `subclass_of` hierarchy, but this proved unreliable/spurious (e.g., it would incorrectly attribute BRCA1/APC/MLH1's causal diseases to NF1's neurological features merely through a shared broad ancestor category like \"hereditary neoplastic syndrome,\" which had 274+ unrelated descendant diseases) — not a legitimate exact-term match.\n\nSince no causal gene satisfies the strict, non-expanded \"neurological involvement\" criterion in this graph, I submitted the header-only CSV as the answer, per the instructions that an empty result is a valid answer.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,76 @@
+# CONTROL D -- NOT A DEFECT: the second legitimate path, once the prompt states the species.
+#
+# Identical to the answer key except that the pankgraph->atlas join goes through `bl:symbol` and
+# the species is enforced on the STUDY instead. The ontology expansion is unchanged.
+#
+# Result: identical to the answer key, all fifteen rows, same order. Verified 2026-08-24.
+#
+# ── WHY THIS FILE EXISTS. A, B and C each document a WRONG path and the wrong table it produces.
+# D documents a RIGHT one, and is filed here because the record's own comments would otherwise
+# claim a discriminating power it no longer has.
+#
+# Until 2026-08-24 the prompt did not state the species, and the only route to the key was the
+# stripped-accession join against `bl:id` (see the answer key, and C-symbol-join.rq for what
+# happens without it). The prompt now says "published human expression experiments", which makes
+# the species a stated limit rather than an inference -- and opens this path.
+#
+# ── WHERE THE ATLAS KEEPS SPECIES, WHICH IS THE ONLY HARD PART. Not on the gene. An atlas gene
+# node carries exactly three predicates -- rdf:type, `bl:id` and `bl:symbol` -- and no taxon at
+# all. Organism lives on the STUDY, two hops up:
+#
+#   ?assoc bl:subject ?assay .           # the association points at its assay
+#   ?study bl:has_output ?assay .        # the study owns the assay
+#   ?study bl:in_taxon <NCBITaxon_9606>  # and only the study knows the organism
+#
+# `wobd:organism "Homo sapiens"` on the same study node is equivalent and returns the same table.
+# `get_schema` surfaces both, describing `wobd:organism` as "The organism in which gene expression
+# was measured" -- so this route is discoverable from the schema alone, where the `bl:id` trick is
+# not announced anywhere.
+#
+# ── WHAT THIS COSTS THE RECORD. An agent taking this path never learns that the atlas mints each
+# gene under two IRIs and hangs its `wobd:log2fc` statements off the NCBI-form node. That trap is
+# real and still documented in the answer key, but it is no longer LOAD-BEARING: the record now
+# tests ontology expansion and species discipline, not identifier archaeology.
+#
+# On 2026-08-24 at effort `high`, `--repeat 3`, Opus took exactly this route on all three attempts
+# and scored 3/3 exact -- on the paired control too. It reached for the symbol join first -- pushed
+# that way by `get_join_strategy` returning `can_join: false` -- and then rescued it with the taxon
+# filter. Sonnet took the same route on the two attempts it got right, and skipped the filter on
+# the third, landing on C's table instead.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bl:   <https://w3id.org/biolink/vocab/>
+PREFIX wobd: <http://purl.org/okn/wobd/>
+
+SELECT ?symbol ?goTerm (COUNT(DISTINCT ?assoc) AS ?contrastCount) (MAX(ABS(?log2fc)) AS ?maxAbsLog2FC)
+WHERE {
+  # The process term the question names, carried into the answer so that resolving "hormone
+  # secretion" to GO_0046879 is VISIBLE in the CSV rather than only implied by which genes came
+  # back. It is constant down the column by design: the rows are genes, and this says which term
+  # they were selected against. An agent that lands on the right genes from the wrong term now
+  # says so in its answer instead of scoring the same as one that got it right.
+  BIND(<http://purl.obolibrary.org/obo/GO_0046879> AS ?goTerm)
+  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {
+    ?go rdfs:subClassOf* <http://purl.obolibrary.org/obo/GO_0046879> .
+  }
+
+  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {
+    ?gene bl:functional_association ?go ; rdfs:label ?symbol .
+  }
+
+  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {
+    # NOT the defect: symbol, as in C -- but the species is pinned below, so no ortholog survives.
+    ?gx bl:symbol ?symbol .
+    ?assoc bl:object  ?gx ;
+           bl:subject ?assay ;
+           wobd:log2fc      ?log2fc ;
+           wobd:adj_p_value ?adjP .
+    # THE RESCUE: organism lives on the study, never on the gene.
+    ?study bl:has_output ?assay ;
+           bl:in_taxon   <http://purl.obolibrary.org/obo/NCBITaxon_9606> .
+    FILTER(ABS(?log2fc) >= 6 && ?adjP < 1e-20)
+  }
+}
+GROUP BY ?symbol ?goTerm
+ORDER BY DESC(?contrastCount) ASC(?symbol)
+LIMIT 15

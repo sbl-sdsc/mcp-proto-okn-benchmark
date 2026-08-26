@@ -2,8 +2,8 @@
   "meta": {
     "condition": "mcp-proto-okn-all-tools__kg-not-named",
     "corpus": {
-      "source": "benchmarks",
-      "root": "/Users/peter/GitRepositories/mcp-proto-okn-benchmark/benchmarks",
+      "source": "benchmarks-cross",
+      "root": "/Users/peter/GitRepositories/mcp-proto-okn-benchmark/benchmarks-cross",
       "ref": null
     },
     "tier": "cross",

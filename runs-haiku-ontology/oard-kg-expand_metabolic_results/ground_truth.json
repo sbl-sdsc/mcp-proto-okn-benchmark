@@ -1,0 +1,113 @@
+{
+  "endpoint": "https://apps.okn.us/federation/sparql",
+  "engine": "QLever",
+  "answer_key": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX bl:   <https://w3id.org/biolink/vocab/>\n\nSELECT ?diseaseName ?disease\n       (COUNT(DISTINCT ?ehrPhenotype)     AS ?ehrPhenotypeCount)\n       (COUNT(DISTINCT ?curatedPhenotype) AS ?curatedPhenotypeCount)\nWHERE {\n  # ── The expansion, which is what this record exists to test. \"inborn errors of metabolism\"\n  # resolves to MONDO_0019052. The prompt says nothing about subtypes, descendants or\n  # hierarchies; working out that the question needs one is the task. 156 diseases qualify; the\n  # record reports the top 15.\n  #\n  # This category earns its place on the third criterion — that a category's members must NOT be\n  # named after it, or a substring test reproduces the answer and the ontology is decorative.\n  # NOT ONE of the true top 15 contains \"metabolism\", \"metabolic\" or \"inborn\". Better, several\n  # are named for how they present rather than for their biochemistry: histiocytoid\n  # cardiomyopathy, Leber hereditary optic neuropathy, Waldenstrom macroglobulinemia,\n  # maturity-onset diabetes of the young. No reader scanning disease names would file those under\n  # metabolism. The hierarchy is the only thing that knows.\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\n    ?disease rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0019052> .\n  }\n\n  # The EHR side. oard-kg reifies its disease-to-phenotype associations — disease as subject,\n  # feature as object — and carries its own label for each disease, so the ontology hub supplies\n  # ONLY the hierarchy and nothing else here depends on it. 259 associations hang off\n  # MONDO_0019052 itself, so the root is NOT a dead end and a single-graph query returns a\n  # plausible number with nothing to signal what is missing.\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {\n    ?assoc a          bl:DiseaseToPhenotypicFeatureAssociation ;\n           bl:subject ?disease ;\n           bl:object  ?ehrPhenotype .\n    ?disease rdfs:label ?diseaseName .\n  }\n\n  # ── The second graph, and the one that collapses. rdkg records ZERO curated phenotypes for\n  # MONDO_0019052 — curation attaches to a specific diagnosis, never to a category — so the\n  # cross-graph join has nothing to meet on and the unexpanded form returns 0 rows.\n  # See controls-ontology/metabolic/A-root-term-only.rq.\n  #\n  # CRITERION 7, checked BEFORE this record was written rather than after it failed: both graphs\n  # reach a disease exactly ONE way. rdkg diseases ARE the MONDO IRI (the node itself) and\n  # oard-kg names them as the subject of its association; neither carries an alternative route\n  # through a separate node and a skos:exactMatch. A partner graph that models the same\n  # relationship two ways cannot be scored, because agents pick one route, answer consistently\n  # within it, and disagree with any key that picked the other — which is what retired this\n  # record's predecessor. See \"The seventh criterion\" in the corpus README.\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\n    ?disease bl:has_phenotype ?curatedPhenotype .\n  }\n}\nGROUP BY ?disease ?diseaseName\nORDER BY DESC(?ehrPhenotypeCount) ASC(?disease)\nLIMIT 15",
+  "answer_key_digest": "255c20e182221f9f",
+  "tags": [
+    "oard-kg",
+    "rdkg"
+  ],
+  "id": "oard-kg-expand_metabolic",
+  "ok": true,
+  "row_count": 15,
+  "elapsed_s": 1.19,
+  "error": null,
+  "vars": [
+    "diseaseName",
+    "disease",
+    "ehrPhenotypeCount",
+    "curatedPhenotypeCount"
+  ],
+  "rows": [
+    {
+      "diseaseName": "mucolipidosis type II",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0009650",
+      "ehrPhenotypeCount": 2880,
+      "curatedPhenotypeCount": 143
+    },
+    {
+      "diseaseName": "abetalipoproteinemia",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0008692",
+      "ehrPhenotypeCount": 1035,
+      "curatedPhenotypeCount": 74
+    },
+    {
+      "diseaseName": "maturity-onset diabetes of the young type 1",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0007452",
+      "ehrPhenotypeCount": 791,
+      "curatedPhenotypeCount": 3
+    },
+    {
+      "diseaseName": "Fabry disease",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0010526",
+      "ehrPhenotypeCount": 754,
+      "curatedPhenotypeCount": 94
+    },
+    {
+      "diseaseName": "familial renal glucosuria",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0009297",
+      "ehrPhenotypeCount": 714,
+      "curatedPhenotypeCount": 20
+    },
+    {
+      "diseaseName": "carbamoyl phosphate synthetase I deficiency disease",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0009376",
+      "ehrPhenotypeCount": 695,
+      "curatedPhenotypeCount": 22
+    },
+    {
+      "diseaseName": "GM1 gangliosidosis type 1",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0009260",
+      "ehrPhenotypeCount": 641,
+      "curatedPhenotypeCount": 80
+    },
+    {
+      "diseaseName": "propionic acidemia",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0011628",
+      "ehrPhenotypeCount": 566,
+      "curatedPhenotypeCount": 42
+    },
+    {
+      "diseaseName": "hereditary fructose intolerance",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0009249",
+      "ehrPhenotypeCount": 560,
+      "curatedPhenotypeCount": 44
+    },
+    {
+      "diseaseName": "glycine encephalopathy",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0011612",
+      "ehrPhenotypeCount": 548,
+      "curatedPhenotypeCount": 28
+    },
+    {
+      "diseaseName": "histidinemia",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0009345",
+      "ehrPhenotypeCount": 496,
+      "curatedPhenotypeCount": 11
+    },
+    {
+      "diseaseName": "pseudohypoparathyroidism type 1A",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0007078",
+      "ehrPhenotypeCount": 442,
+      "curatedPhenotypeCount": 78
+    },
+    {
+      "diseaseName": "histiocytoid cardiomyopathy",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0010771",
+      "ehrPhenotypeCount": 395,
+      "curatedPhenotypeCount": 49
+    },
+    {
+      "diseaseName": "Leber hereditary optic neuropathy",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0010788",
+      "ehrPhenotypeCount": 386,
+      "curatedPhenotypeCount": 35
+    },
+    {
+      "diseaseName": "familial amyloid neuropathy",
+      "disease": "http://purl.obolibrary.org/obo/MONDO_0007100",
+      "ehrPhenotypeCount": 271,
+      "curatedPhenotypeCount": 84
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+gene_symbol,process_iri,contrast_count,max_abs_log2fc
+FFAR4,http://purl.obolibrary.org/obo/GO_0046879,2,7.8
+GLP1R,http://purl.obolibrary.org/obo/GO_0046879,1,7.1

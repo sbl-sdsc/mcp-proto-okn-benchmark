@@ -1,0 +1,4 @@
+question,tier,condition,server,tools,kg_hint,attempt,attempts_total,blocked,exact,ordered,f1,queries,tools_called,wall_s,server_s,notes
+prokn_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,1,3,false,false,false,0.0,28,queryx28 get_schemax1 submit_csvx1,172.97,57.535,"0/2 columns align; no counterpart for protein, variantCount; rows still differ on the remaining 0"
+prokn_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,2,3,false,false,false,0.0,17,queryx17 get_schemax1 submit_csvx1,87.58,23.475,"0/2 columns align; no counterpart for protein, variantCount; rows still differ on the remaining 0"
+prokn_single,single,mcp-proto-okn-all-tools__kg-named,mcp-proto-okn,all,tags,3,3,false,false,false,0.0,15,queryx15 get_schemax1 submit_csvx1,93.45,7.126,"0/2 columns align; no counterpart for protein, variantCount; rows still differ on the remaining 0"

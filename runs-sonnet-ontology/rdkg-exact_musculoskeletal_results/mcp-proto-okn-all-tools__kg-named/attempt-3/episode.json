@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_musculoskeletal",
+  "wall_s": 137.53,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted. The disease \"musculoskeletal disease\" (MONDO_0002081, \"musculoskeletal system disease\") has no directly recorded phenotypic features in rdkg and no curated biomarkers in biomarkerkg for that exact term — only related/child diseases carry those annotations, which per your instructions were excluded. So the result set is empty, and I submitted the header row alone as the answer.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

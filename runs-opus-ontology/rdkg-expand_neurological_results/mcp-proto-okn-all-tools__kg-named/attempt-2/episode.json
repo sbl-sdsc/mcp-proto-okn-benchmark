@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 748.6,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — 15 rows.\n\nMethod: causal genes = `SequenceVariant --causes_condition--> Disease` + `--has_gene-->` in rdkg (94 genes; excludes `gene_associated_with_condition`/`contributes_to`); neurological features = HPO terms under HP:0000707 (verified subtree coverage via HP:0012638/0012639/0012759), leaving 78 genes with ≥1 neuro-involved causal disease; expression side = Gene Expression Atlas human studies, |log2FC| ≥ 2 and adjusted p < 1e-10, contrasts counted as distinct assays, joined on NCBI Gene ID.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
