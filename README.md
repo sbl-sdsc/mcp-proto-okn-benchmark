@@ -10,7 +10,7 @@ is added by writing a profile. The examples throughout use
 or **remotely** over streamable HTTP.
 
 **Results so far** — published at
-**[pwrose.github.io/mcp-proto-okn-benchmark](https://pwrose.github.io/mcp-proto-okn-benchmark/)**,
+**[sbl-sdsc.github.io/mcp-proto-okn-benchmark](https://sbl-sdsc.github.io/mcp-proto-okn-benchmark/)**,
 where the figures render.
 
 **Three corpora ship in this repo, and each has its own completed three-model study** — Opus 5,
@@ -19,9 +19,9 @@ be read in this order, because each one is the control for the next.
 
 | Study | Asks | Episodes | Corpus |
 |---|---|---:|---|
-| [**The single-graph floor**](results-single/SUMMARY.md) ([read it](https://pwrose.github.io/mcp-proto-okn-benchmark/results-single/SUMMARY.html)) | can a model query **one** graph correctly, with nothing in the way? | 108 | [`benchmarks-single/`](benchmarks-single) |
-| [**What the tooling is worth**](results-cross/SUMMARY.md) ([read it](https://pwrose.github.io/mcp-proto-okn-benchmark/results-cross/SUMMARY.html)) | how much of a model's success on **cross-graph joins** comes from the server, not the model? | 324 | [`benchmarks-cross/`](benchmarks-cross) |
-| [**Unprompted ontology expansion**](results-ontology/SUMMARY.md) ([read it](https://pwrose.github.io/mcp-proto-okn-benchmark/results-ontology/SUMMARY.html)) | does a model walk a **hierarchy** when nobody tells it to? | 108 | [`benchmarks-ontology/`](benchmarks-ontology) |
+| [**The single-graph floor**](results-single/SUMMARY.md) ([read it](https://sbl-sdsc.github.io/mcp-proto-okn-benchmark/results-single/SUMMARY.html)) | can a model query **one** graph correctly, with nothing in the way? | 108 | [`benchmarks-single/`](benchmarks-single) |
+| [**What the tooling is worth**](results-cross/SUMMARY.md) ([read it](https://sbl-sdsc.github.io/mcp-proto-okn-benchmark/results-cross/SUMMARY.html)) | how much of a model's success on **cross-graph joins** comes from the server, not the model? | 324 | [`benchmarks-cross/`](benchmarks-cross) |
+| [**Unprompted ontology expansion**](results-ontology/SUMMARY.md) ([read it](https://sbl-sdsc.github.io/mcp-proto-okn-benchmark/results-ontology/SUMMARY.html)) | does a model walk a **hierarchy** when nobody tells it to? | 108 | [`benchmarks-ontology/`](benchmarks-ontology) |
 
 **The floor comes first because it is what makes the other two readable.** Opus answers 36 of 36
 single-graph questions, so every Opus failure recorded in the other two studies is a failure at

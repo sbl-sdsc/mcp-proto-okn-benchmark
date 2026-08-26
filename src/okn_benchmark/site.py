@@ -32,7 +32,7 @@ from pathlib import Path
 
 from .mdhtml import LinkFn
 
-REPO = "https://github.com/pwrose/mcp-proto-okn-benchmark"
+REPO = "https://github.com/sbl-sdsc/mcp-proto-okn-benchmark"
 
 #: Directories holding a corpus and a study, in the order a reader meets them.
 #: Prefixes only — what follows the hyphen is discovered.

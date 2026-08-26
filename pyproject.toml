@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/pwrose/mcp-proto-okn-benchmark"
+Repository = "https://github.com/sbl-sdsc/mcp-proto-okn-benchmark"
 
 [project.scripts]
 okn-benchmark = "okn_benchmark.cli:main"
