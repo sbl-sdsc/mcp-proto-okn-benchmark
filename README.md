@@ -1,5 +1,9 @@
 # mcp-proto-okn-benchmark
 
+[![CI](https://github.com/sbl-sdsc/mcp-proto-okn-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/sbl-sdsc/mcp-proto-okn-benchmark/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)](https://www.python.org/)
+[![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD--3--Clause-green)](LICENSE)
+
 A benchmark harness for MCP servers over the [Proto-OKN](https://github.com/frink-okn)
 knowledge graphs. It measures how well an agent turns a prose question into a correct
 SPARQL answer, and how much of that success comes from the server's tooling.
@@ -756,3 +760,37 @@ turns CI red on its own.
 That last job is why tiers are discovered from filenames. If `"simple"` or `"hard"` were ever
 written into the source, a corpus introducing a new tier would silently stop working, so it
 fails the build rather than waiting to be noticed.
+
+## Citation
+
+If you use this benchmark, please cite the paper describing the server it was
+built to measure:
+
+> Rose, P. W., Good, B. M., Saravia-Butler, A. M., Nelson, C. A., Balhoff, J. P.,
+> Kebede, Y., Whetzel, P. L., Bizon, C., Su, A. I., & Baranzini, S. E. (2026).
+> *mcp-proto-okn: Natural-language access to open scientific knowledge graphs
+> through the Model Context Protocol*. arXiv:2605.30283.
+> <https://arxiv.org/abs/2605.30283>
+
+```bibtex
+@misc{rose2026mcpprotookn,
+  title         = {mcp-proto-okn: Natural-language access to open scientific knowledge graphs through the Model Context Protocol},
+  author        = {Rose, Peter W. and Good, Benjamin M. and Saravia-Butler, Amanda M. and Nelson, Charlotte A. and Balhoff, James P. and Kebede, Yaphet and Whetzel, Patricia L. and Bizon, Christopher and Su, Andrew I. and Baranzini, Sergio E.},
+  year          = {2026},
+  eprint        = {2605.30283},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2605.30283}
+}
+```
+
+## Funding
+
+- **National Science Foundation** Award [#2333819](https://www.nsf.gov/awardsearch/show-award?AWD_ID=2333819): "Proto-OKN Theme 1: Connecting Biomedical information on Earth and in Space via the SPOKE knowledge graph"
+- **National Science Foundation** Award [#2535091](https://www.nsf.gov/awardsearch/show-award?AWD_ID=2535091): "Proto-OKN Theme 2: OKN-Fabric"
+
+## License
+
+BSD 3-Clause. See [LICENSE](LICENSE).
+
+Copyright (c) 2026, Structural Bioinformatics Laboratory

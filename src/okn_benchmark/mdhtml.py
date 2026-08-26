@@ -5,6 +5,10 @@ depends on how the reader's viewer resolves a relative path — which differs
 between GitHub, editor previews and desktop markdown apps. This produces one
 file with the figures *inside* it, so there is nothing left to resolve.
 
+One image is deliberately *not* inlined: a status badge, whose whole point is
+to report the live state of something outside this repository. Those stay remote,
+so a badge is the one thing on these pages that needs the network.
+
 The figures are inlined as SVG rather than as base64 PNG. Inline SVG is legal in
 HTML (unlike markdown, where it is stripped), is a third of the size, stays sharp
 at any zoom or print resolution, and keeps the per-square tooltips.
@@ -39,6 +43,10 @@ _INLINE = (
 _CODE = re.compile(r"`([^`]+)`")
 _LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 _IMAGE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
+
+#: A status badge: a remote image wrapped in a link, ``[![alt](img)](href)``.
+#: The only image this converter does not inline — see the module docstring.
+_BADGE = re.compile(r"\[!\[([^\]]*)\]\((https?://[^)]+)\)\]\(([^)]+)\)")
 
 #: ``(label, target) -> html``. Owned by the caller because where a link should
 #: point depends on what that caller is publishing alongside the document.
@@ -75,17 +83,28 @@ def inline(text: str, *, link: LinkFn) -> str:
     """Escape, then apply the inline constructs outside code spans."""
     out = html.escape(text, quote=False)
     spans: list[str] = []
+    badges: list[str] = []
 
     def stash(m: re.Match[str]) -> str:
         spans.append(m.group(1))
         return f"\x00{len(spans) - 1}\x00"
 
+    def badge(m: re.Match[str]) -> str:
+        alt, src, target = m.groups()
+        # the image is the anchor's label, so the caller's link rules still
+        # decide where a badge points
+        badges.append(link(f'<img src="{src}" alt="{alt}">', target))
+        return f"\x01{len(badges) - 1}\x01"
+
     out = _CODE.sub(stash, out)
+    out = _BADGE.sub(badge, out)
     out = _LINK.sub(lambda m: link(m.group(1), m.group(2)), out)
     for pattern, repl in _INLINE:
         out = pattern.sub(repl, out)
     for i, code in enumerate(spans):
         out = out.replace(f"\x00{i}\x00", f"<code>{code}</code>")
+    for i, anchor in enumerate(badges):
+        out = out.replace(f"\x01{i}\x01", anchor)
     return out
 
 

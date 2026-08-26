@@ -82,6 +82,27 @@ def test_a_link_inside_a_table_cell_is_still_a_link():
     assert f'<td><a href="{PLAIN}">x</a></td>' in out
 
 
+def test_a_badge_stays_a_remote_image_inside_its_link():
+    """The one image that is not inlined: it reports live state, not a figure.
+
+    Read as an ordinary link the whole construct comes out inside out — the
+    ``![CI`` label anchored to the badge URL, the real target left as text.
+    """
+    out = html(f"[![CI]({PLAIN}/b.svg)]({PLAIN}/ci)\n")
+    assert out == (
+        f'<p><a href="{PLAIN}/ci"><img src="{PLAIN}/b.svg" alt="CI"></a></p>'
+    )
+
+
+def test_a_badge_target_is_routed_through_the_link_function():
+    """A badge may point at a file in the repository, so the site rules apply."""
+    out = convert(
+        f"[![L]({PLAIN}/b.svg)](LICENSE)\n",
+        link=lambda label, target: f'<a href="rewritten/{target}">{label}</a>',
+    )
+    assert 'href="rewritten/LICENSE"' in out
+
+
 def test_a_figure_inlines_its_svg_and_takes_the_caption_that_follows(tmp_path):
     (tmp_path / "f.svg").write_text(
         '<?xml?><svg width="10" height="4" viewBox="0 0 10 4"/>'

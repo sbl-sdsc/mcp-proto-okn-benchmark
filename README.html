@@ -42,6 +42,7 @@ li { margin:0 0 .4rem; }
 </head>
 <body>
 <h1>mcp-proto-okn-benchmark</h1>
+<p><a href="https://github.com/sbl-sdsc/mcp-proto-okn-benchmark/actions/workflows/ci.yml"><img src="https://github.com/sbl-sdsc/mcp-proto-okn-benchmark/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.11%20%7C%203.12-blue" alt="Python"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--3--Clause-green" alt="License: BSD-3-Clause"></a></p>
 <p>A benchmark harness for MCP servers over the <a href="https://github.com/frink-okn">Proto-OKN</a> knowledge graphs. It measures how well an agent turns a prose question into a correct SPARQL answer, and how much of that success comes from the server's tooling.</p>
 <p>It is server-agnostic by design: nothing here is specific to one server, and a second one is added by writing a profile. The examples throughout use <a href="https://github.com/sbl-sdsc/mcp-proto-okn"><code>mcp-proto-okn</code></a>, running <strong>locally</strong> over stdio or <strong>remotely</strong> over streamable HTTP.</p>
 <p><strong>Results so far</strong> — published at <strong><a href="https://sbl-sdsc.github.io/mcp-proto-okn-benchmark/">sbl-sdsc.github.io/mcp-proto-okn-benchmark</a></strong>, where the figures render.</p>
@@ -378,5 +379,25 @@ Use --label NAME to keep them apart, or --force to replace.</code></pre>
 <pre><code>uv run ruff check . &amp;&amp; uv run ruff format --check . &amp;&amp; uv run mypy &amp;&amp; uv run pytest</code></pre>
 <p>CI runs three jobs: lint (<code>ruff check</code>, <code>ruff format --check</code>, then <code>mypy</code> over <code>src/okn_benchmark</code>), tests across the supported Python versions, and a guard that <strong>no tier name may appear in code</strong>. Run both ruff commands locally — a formatting-only difference turns CI red on its own.</p>
 <p>That last job is why tiers are discovered from filenames. If <code>"simple"</code> or <code>"hard"</code> were ever written into the source, a corpus introducing a new tier would silently stop working, so it fails the build rather than waiting to be noticed.</p>
+<h2>Citation</h2>
+<p>If you use this benchmark, please cite the paper describing the server it was built to measure:</p>
+<blockquote><p>Rose, P. W., Good, B. M., Saravia-Butler, A. M., Nelson, C. A., Balhoff, J. P., Kebede, Y., Whetzel, P. L., Bizon, C., Su, A. I., &amp; Baranzini, S. E. (2026). <em>mcp-proto-okn: Natural-language access to open scientific knowledge graphs through the Model Context Protocol</em>. arXiv:2605.30283. &lt;https://arxiv.org/abs/2605.30283&gt;</p></blockquote>
+<pre><code>@misc{rose2026mcpprotookn,
+  title         = {mcp-proto-okn: Natural-language access to open scientific knowledge graphs through the Model Context Protocol},
+  author        = {Rose, Peter W. and Good, Benjamin M. and Saravia-Butler, Amanda M. and Nelson, Charlotte A. and Balhoff, James P. and Kebede, Yaphet and Whetzel, Patricia L. and Bizon, Christopher and Su, Andrew I. and Baranzini, Sergio E.},
+  year          = {2026},
+  eprint        = {2605.30283},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2605.30283}
+}</code></pre>
+<h2>Funding</h2>
+<ul>
+<li><strong>National Science Foundation</strong> Award <a href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=2333819">#2333819</a>: "Proto-OKN Theme 1: Connecting Biomedical information on Earth and in Space via the SPOKE knowledge graph"</li>
+<li><strong>National Science Foundation</strong> Award <a href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=2535091">#2535091</a>: "Proto-OKN Theme 2: OKN-Fabric"</li>
+</ul>
+<h2>License</h2>
+<p>BSD 3-Clause. See <a href="LICENSE">LICENSE</a>.</p>
+<p>Copyright (c) 2026, Structural Bioinformatics Laboratory</p>
 </body>
 </html>
